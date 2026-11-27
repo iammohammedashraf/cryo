@@ -180,7 +180,11 @@ private data class Part3(
 )
 
 /** O que foi gravado numa ação, para o botão "Desfazer". */
-data class Undo(val txs: List<Tx> = emptyList(), val adjustments: List<DebtAdjustment> = emptyList())
+data class Undo(
+    val txs: List<Tx> = emptyList(),
+    val adjustments: List<DebtAdjustment> = emptyList(),
+    val createdDebtIds: List<Long> = emptyList(),
+)
 
 class FinanceRepository(private val db: CryoDatabase, scope: CoroutineScope) {
     private val dao = db.dao()
@@ -489,19 +493,15 @@ class FinanceRepository(private val db: CryoDatabase, scope: CoroutineScope) {
      * Registers money lent to another person. The advance reduces account cash and increases the receivable asset;
      * it is linked to the receivable so reports never treat principal as an expense.
      */
-    suspend fun createReceivable(d: Debt, lent: Long, accountId: Long, date: LocalDate): Long = db.withTransaction {
+    suspend fun createReceivable(d: Debt, lent: Long, accountId: Long, date: LocalDate): Undo = db.withTransaction {
         require(d.direction == DebtDirection.RECEIVABLE) { "A receivable must use RECEIVABLE direction." }
-        require(lent >= 0) { "Lent amount cannot be negative." }
+        require(lent > 0) { "Lent amount must be positive." }
         val id = dao.putDebt(d)
-        if (lent > 0) {
-            dao.putTx(
-                Tx(
-                    type = TxType.EXPENSE, amount = lent, date = date,
-                    description = d.name, accountId = accountId, debtId = id,
-                ),
-            )
-        }
-        id
+        val tx = Tx(
+            type = TxType.EXPENSE, amount = lent, date = date,
+            description = d.name, accountId = accountId, debtId = id,
+        )
+        Undo(txs = listOf(tx.copy(id = dao.putTx(tx))), createdDebtIds = listOf(id))
     }
 
     /** Adds another advance to an existing receivable. */
@@ -618,6 +618,7 @@ class FinanceRepository(private val db: CryoDatabase, scope: CoroutineScope) {
     suspend fun undo(u: Undo) = db.withTransaction {
         u.txs.forEach { dao.deleteTx(it.id) }
         u.adjustments.forEach { dao.deleteDebtAdjustment(it.id) }
+        u.createdDebtIds.forEach { id -> dao.deleteAdjustmentsOf(id); dao.deleteDebt(id) }
     }
 
     /* ------------------------------- backup ------------------------------ */
