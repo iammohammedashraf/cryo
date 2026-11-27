@@ -588,6 +588,7 @@ fun AccountDetailScreen(id: Long) {
                     Modifier.padding(vertical = 12.dp),
                 )
             }
+            item { BalanceFixRow(l, a) }
             item { SectionTitle(Res.s(R.string.acc_extrato), Modifier.padding(horizontal = 16.dp)) }
             if (searching) {
                 item {
