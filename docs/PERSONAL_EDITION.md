@@ -79,3 +79,22 @@ A polished, English-first personal finance planner for one person, used primaril
 - Manual entry and all core screens work offline.
 - Backup/restore retains all new fields.
 - Existing automated tests pass, with new tests for every changed financial rule.
+
+
+## Upstream implementation audit
+
+Verified against the Kotlin source on the fork's base revision:
+
+- **Debt tracking:** the existing `Debt` model, `DebtMath`, payment history, reminders and payoff planner represent amounts payable by the app user. The model has no direction field, and its payment path records repayments as expenses. Receivables therefore need a distinct direction-aware ledger treatment; simply reusing the current debt screen would misstate cash flow.
+- **Expected income:** recurring bills can be configured as income and are included in forecasts. They represent expected scheduled income, not a person-by-person receivable with an outstanding principal and partial collections.
+- **Forecasting:** the engine already projects account balances for up to 12 months using scheduled transactions, recurring items, card bills, debt instalments and a statistical variable-spending model. This is a useful foundation, but it is not yet the requested rolling three-month cash-flow statement: the projection exposes balance bands, not reconciled monthly opening balance, income/expense line items and closing balance for each of the next three months.
+- **Current-month reporting:** the month-end summary is an actual-plus-committed current-month view. It should remain distinct from the future monthly forecast.
+- **Data safety:** the debt model is persisted by Room and included in JSON backup/restore. Any direction/receivable extension must include a Room migration, backup compatibility, repository operations and tests—not only UI labels.
+
+### Implementation constraints from the audit
+
+1. Keep payable debts and receivables distinguishable in storage and in the UI.
+2. For a receivable, the initial principal is an asset, money collected reduces the outstanding receivable and increases the selected account balance, and collection principal is not salary or ordinary income.
+3. For a payable debt, preserve the current expense and liability behavior.
+4. Include future dated collections/payments in the forecast only once; do not duplicate amounts already represented by scheduled transactions.
+5. The three-month report must reconcile each month's opening balance + inflows − outflows = closing balance, while clearly separating confirmed commitments from statistical estimates.
