@@ -14,6 +14,7 @@ import io.github.h3yk0.cryo.data.db.CreditCard
 import io.github.h3yk0.cryo.data.db.Debt
 import io.github.h3yk0.cryo.data.db.DebtAdjustment
 import io.github.h3yk0.cryo.data.db.DebtKind
+import io.github.h3yk0.cryo.data.db.DebtDirection
 import io.github.h3yk0.cryo.data.db.Goal
 import io.github.h3yk0.cryo.data.db.Investment
 import io.github.h3yk0.cryo.data.db.InvestmentKind
@@ -108,7 +109,7 @@ object Backup {
             JSONObject().put("categoryId", it.categoryId).put("limitAmount", it.limitAmount)
         })
         root.put("debts", s.debts.toJson {
-            JSONObject().put("id", it.id).put("name", it.name).put("creditor", it.creditor).put("kind", it.kind.name)
+            JSONObject().put("id", it.id).put("name", it.name).put("creditor", it.creditor).put("kind", it.kind.name).put("direction", it.direction.name)
                 .put("color", it.color).put("initialBalance", it.initialBalance)
                 .put("installmentAmount", it.installmentAmount).put("installmentCount", it.installmentCount)
                 .put("paidBefore", it.paidBefore).put("dueDay", it.dueDay).put("startYm", it.startYm)
@@ -307,7 +308,9 @@ object Backup {
             debts = root.optJSONArray("debts")?.mapObj {
                 Debt(
                     id = it.getLong("id"), name = it.getString("name"), creditor = it.optString("creditor"),
-                    kind = DebtKind.valueOf(it.getString("kind")), color = it.getInt("color"),
+                    kind = DebtKind.valueOf(it.getString("kind")),
+                    direction = runCatching { DebtDirection.valueOf(it.optString("direction", "PAYABLE")) }.getOrDefault(DebtDirection.PAYABLE),
+                    color = it.getInt("color"),
                     initialBalance = it.getLong("initialBalance"), installmentAmount = it.optLong("installmentAmount"),
                     installmentCount = it.optInt("installmentCount"), paidBefore = it.optInt("paidBefore"),
                     dueDay = it.optInt("dueDay", 10), startYm = it.getInt("startYm"),
