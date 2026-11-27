@@ -265,7 +265,7 @@ suspend fun saveDraft(d: TxDraft, repo: FinanceRepository, l: Ledger): SaveResul
     val accId = (d.source as? Source.Acc)?.id
     val cardId = (d.source as? Source.Card)?.id
     val base = (o ?: Tx(type = d.type, amount = d.amount, date = d.date)).copy(
-        type = d.type, amount = d.amount, date = d.date, description = d.description.trim(), note = d.note.trim(),
+        type = d.type, amount = (if (d.type == TxType.EXPENSE) d.amount + d.fee else if (d.type == TxType.INCOME) (d.amount - d.fee).coerceAtLeast(0L) else d.amount), date = d.date, description = d.description.trim(), note = d.note.trim(),
         categoryId = if (d.type == TxType.EXPENSE || d.type == TxType.INCOME) d.categoryId else null,
         accountId = accId,
         toAccountId = if (d.type == TxType.TRANSFER) d.toAccountId else null,
