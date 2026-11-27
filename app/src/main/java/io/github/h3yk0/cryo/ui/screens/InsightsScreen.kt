@@ -224,7 +224,7 @@ private fun ThreeMonthPlanCard(months: List<io.github.h3yk0.cryo.domain.engine.C
                 Text(Dates.monthYear(month.ym, month.ym.atDay(1)), style = MaterialTheme.typography.titleSmall)
                 PlanLine("Opening balance", month.openingBalance, hide)
                 PlanLine("Expected income", month.income, hide, CryoTheme.colors.income)
-                if (month.otherInflows != 0L) PlanLine("Other inflows (collections / transfers)", month.otherInflows, hide)
+                if (month.otherInflows != 0L) PlanLine("Other cash inflows (collections / borrowing)", month.otherInflows, hide)
                 PlanLine("Committed payments", -month.committedOutflows, hide, CryoTheme.colors.expense)
                 PlanLine("Day-to-day spending", -month.variableOutflows, hide, CryoTheme.colors.expense)
                 if (month.otherOutflows != 0L) PlanLine("Lending, savings and investments", -month.otherOutflows, hide)
@@ -238,11 +238,9 @@ private fun ThreeMonthPlanCard(months: List<io.github.h3yk0.cryo.domain.engine.C
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                if (index < months.lastIndex) {
-                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 6.dp)) {
-                        Text("Safe to spend after next month's scheduled payments", style = MaterialTheme.typography.labelMedium, modifier = Modifier.weight(1f))
-                        MoneyText(month.safeToSpend, style = MaterialTheme.typography.titleSmall, color = if (month.safeToSpend >= 0) CryoTheme.colors.income else CryoTheme.colors.expense)
-                    }
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 6.dp)) {
+                    Text("Safe to spend after next month's scheduled payments", style = MaterialTheme.typography.labelMedium, modifier = Modifier.weight(1f))
+                    MoneyText(month.safeToSpend, style = MaterialTheme.typography.titleSmall, color = if (month.safeToSpend >= 0) CryoTheme.colors.income else CryoTheme.colors.expense)
                 }
             }
         }
