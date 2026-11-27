@@ -135,3 +135,10 @@ The receivable accounting layer is now implemented on the personal branch:
 - A ledger regression test covers cash balances, outstanding receivables, income/expense classification, net worth, and payable totals.
 
 Still outstanding: receivable-specific list/detail/editor screens, collection UI, reminder behavior, and a full end-to-end test/build. The new repository operations are not yet exposed through the app UI, so this is not yet a user-ready receivables feature.
+
+
+## Receivables UI progress
+
+The Debt screen now has a separate **Money owed to me** section. It supports creating a receivable with the initial amount lent, choosing the source account and date, recording additional advances, and recording partial or full collections into an account. Fully collected receivables remain visible as settled records. Creating a receivable can be undone, and collections are validated against the balance on the selected transaction date to prevent over-collection.
+
+The receivables flow is currently available from the Debt list. A dedicated receivable detail/edit screen, richer receivable history presentation, translations through all supported locales, and build/test verification remain outstanding. The existing payable debt editor and payoff planner remain payable-only.
