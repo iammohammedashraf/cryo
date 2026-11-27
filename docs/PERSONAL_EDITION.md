@@ -148,7 +148,7 @@ The receivables flow is currently available from the Debt list. A dedicated rece
 
 The Insights screen now includes a three-month cash-flow plan sourced from the existing projection engine. Each month shows opening balance, expected ordinary income, other cash inflows (such as receivable collections and borrowing), committed payments, day-to-day spending, other outflows (such as lending advances and savings/investment transfers), and the projected closing balance range (P10/P50/P90).
 
-Opening balances roll forward from the preceding month's median projected close. The safe-to-spend estimate subtracts the following month's known scheduled commitments and other scheduled outflows from the projected closing balance. It does not yet apply a user-configurable emergency cash buffer; this should be added before treating the figure as a personal spending limit.
+Opening balances roll forward from the preceding month's median projected close. The safe-to-spend estimate subtracts the following month's forecast outflows (scheduled commitments, card bills, debt instalments, and estimated day-to-day spending) from the projected closing balance. It does not yet apply a user-configurable emergency cash buffer; this should be added before treating the figure as a personal spending limit.
 
 Receivable principal remains separate from ordinary income and expense: advances are classified as other cash outflows, collections as other cash inflows, and receivable principal is excluded from the statistical variable-spending and irregular-income models. This preserves cash-balance effects without distorting earnings or spending reports.
 
