@@ -6,6 +6,7 @@ import io.github.h3yk0.cryo.data.DefaultData
 import io.github.h3yk0.cryo.data.db.Category
 import io.github.h3yk0.cryo.data.db.CategoryKind
 import io.github.h3yk0.cryo.data.db.Debt
+import io.github.h3yk0.cryo.data.db.DebtDirection
 import io.github.h3yk0.cryo.data.db.DebtAdjustment
 import io.github.h3yk0.cryo.data.db.Tx
 import io.github.h3yk0.cryo.data.db.TxType
@@ -76,9 +77,14 @@ object DebtMath {
 
     fun info(d: Debt, txs: List<Tx>, adjustments: List<DebtAdjustment>, today: LocalDate): DebtInfo {
         val past = txs.filter { !it.date.isAfter(today) }
-        val payments = past.filter { it.type == TxType.EXPENSE }
+        // Payables: repayments reduce the balance; further borrowing increases it.
+        // Receivables: collections reduce the asset; further advances increase it.
+        val receivable = d.direction == DebtDirection.RECEIVABLE
+        val payments = past.filter { it.type == if (receivable) TxType.INCOME else TxType.EXPENSE }
         val paid = payments.sumOf { it.amount }
-        val borrowed = past.filter { it.type == TxType.DEBT_IN }.sumOf { it.amount }
+        val borrowed = past.filter {
+            it.type == if (receivable) TxType.EXPENSE else TxType.DEBT_IN
+        }.sumOf { it.amount }
         val adjusted = adjustments.filter { !it.date.isAfter(today) }.sumOf { it.amount }
         val outstanding = d.initialBalance + borrowed + adjusted - paid
         val paidOff = outstanding <= TOLERANCE
