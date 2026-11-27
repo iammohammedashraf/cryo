@@ -679,6 +679,7 @@ fun CategoryEditorScreen(id: Long?, kindArg: CategoryKind) {
     var icon by rememberSaveable { mutableStateOf(existing?.icon ?: "star") }
     var color by rememberSaveable { mutableIntStateOf(existing?.color ?: Palette.pick(l.s.categories.size)) }
     var keywords by rememberSaveable { mutableStateOf(existing?.keywords?.replace(",", ", ") ?: "") }
+    var parentId by rememberSaveable { mutableStateOf(existing?.parentId) }
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     val kind = existing?.kind ?: kindArg
 
