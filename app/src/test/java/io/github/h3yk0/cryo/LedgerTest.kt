@@ -125,6 +125,23 @@ class LedgerTest {
         assertEquals(0L, l.debtOverview.total)
     }
 
+    @Test fun fullyCollectedReceivableRemainsInHistoryButNotOutstandingAssets() {
+        val account = Account(id = 1, name = "Wallet", initialBalance = 0, color = 0)
+        val receivable = Debt(
+            id = 12, name = "Repaid loan", kind = DebtKind.PERSON, direction = DebtDirection.RECEIVABLE,
+            color = 0, initialBalance = 4_000, startYm = 202609,
+        )
+        val collection = Tx(
+            type = TxType.INCOME, amount = 4_000, date = today, accountId = 1, debtId = 12,
+        )
+        val l = Ledger(Snapshot(accounts = listOf(account), debts = listOf(receivable), txs = listOf(collection)), today)
+
+        assertEquals(0L, l.receivableTotal)
+        assertTrue(l.receivableOpen.isEmpty())
+        assertEquals(1, l.receivables.size)
+        assertTrue(l.receivables.single().isPaidOff)
+    }
+
     @Test fun contasFixasEPrevisao() {
         val acc = Account(id = 1, name = "Conta", initialBalance = 0, color = 0)
         val day10 = LocalDate.of(2026, 9, 10)
