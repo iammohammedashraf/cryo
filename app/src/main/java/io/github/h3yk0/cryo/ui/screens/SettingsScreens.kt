@@ -652,7 +652,7 @@ fun CategoriesScreen() {
                 Tab(tab == 1, { tab = 1 }, text = { Text(Res.s(R.string.settings_receitas)) })
             }
             LazyColumn(contentPadding = PaddingValues(bottom = 96.dp)) {
-                items(l.categories(kind), key = { it.id }) { cat ->
+                items(CategoryTree.flatten(l.categories(kind)), key = { it.first.id }) { (cat, isChild) ->
                     ListItem(
                         headlineContent = { Text(cat.name) },
                         supportingContent = {
