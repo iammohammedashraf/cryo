@@ -31,9 +31,9 @@ data class DebtInfo(
     val debt: Debt,
     /** Quanto falta pagar (pode ser ≤ 0 se quitada). */
     val outstanding: Long,
-    /** Quanto foi pago pelo Cryo. */
+    /** Principal repaid (payable) or collected (receivable) through Cryo. */
     val paid: Long,
-    /** Dinheiro emprestado depois do cadastro (DEBT_IN). */
+    /** Additional principal borrowed (payable) or lent (receivable) after registration. */
     val borrowed: Long,
     /** Juros/encargos (+) e descontos (−). */
     val adjusted: Long,
