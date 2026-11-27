@@ -38,7 +38,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Run unit tests and build debug APK
-        run: ./gradlew testDebugUnitTest assembleDebug --stacktrace
+        run: ./gradlew testDebugUnitTest assembleDebug --stacktrace || (grep -h -B1 '<failure message=' app/build/test-results/testDebugUnitTest/*.xml | cut -c1-600; exit 1)
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
