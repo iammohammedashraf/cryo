@@ -333,7 +333,7 @@ fun SettingsScreen() {
             item { Header(Res.s(R.string.settings_group_voice)) }
             item {
                 SettingsGroup {
-                    SettingLink(Icons.Rounded.Mic, Res.s(R.string.settings_voice_title), voiceSummary(ctx)) { nav.go(Routes.VOICE_SETTINGS) }
+                    // voice settings removed
                 }
             }
 
