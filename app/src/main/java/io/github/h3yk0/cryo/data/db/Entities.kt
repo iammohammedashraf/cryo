@@ -38,6 +38,9 @@ enum class InvestmentKind { SAVINGS, FIXED_INCOME, TREASURY, STOCKS, REITS, FUND
 /** Empréstimo, financiamento, cartão ou cheque especial, acordo, pessoa (amigo/família), outra. */
 enum class DebtKind { LOAN, FINANCING, CARD, AGREEMENT, PERSON, OTHER }
 
+/** Whether this balance is a liability (money owed) or an asset (money to collect). */
+enum class DebtDirection { PAYABLE, RECEIVABLE }
+
 @Entity(tableName = "accounts")
 data class Account(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -223,6 +226,8 @@ data class Debt(
     /** Com quem é a dívida (banco, loja, pessoa). */
     val creditor: String = "",
     val kind: DebtKind = DebtKind.LOAN,
+    /** Existing records migrate as PAYABLE; RECEIVABLE represents principal owed to the user. */
+    @ColumnInfo(defaultValue = "'PAYABLE'") val direction: DebtDirection = DebtDirection.PAYABLE,
     val color: Int,
     /** Quanto faltava pagar no dia do cadastro, em centavos. */
     val initialBalance: Long,
