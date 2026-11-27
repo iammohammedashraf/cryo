@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.sp
 import io.github.h3yk0.cryo.data.AppSettings
 import io.github.h3yk0.cryo.domain.GoalArt
 import java.io.File
-import java.text.BreakIterator
+import android.icu.text.BreakIterator
 
 /** RF-PRF-01: o que a bolinha do perfil mostra. */
 sealed interface AvatarKind {
