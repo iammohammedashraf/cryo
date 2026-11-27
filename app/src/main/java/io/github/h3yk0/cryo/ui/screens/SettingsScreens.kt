@@ -660,7 +660,7 @@ fun CategoriesScreen() {
                             Text(if (n > 0) Res.p(R.plurals.category_keywords, n, n) else Res.s(R.string.settings_sem_palavras_chave))
                         },
                         leadingContent = { IconBadge(categoryIcon(cat.icon), Color(cat.color)) },
-                        modifier = Modifier.clickable { nav.go(Routes.categoryEdit(cat.id, kind)) },
+                        modifier = Modifier.padding(start = if (isChild) 32.dp else 0.dp).clickable { nav.go(Routes.categoryEdit(cat.id, kind)) },
                     )
                     HorizontalDivider(Modifier.padding(start = 72.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                 }
