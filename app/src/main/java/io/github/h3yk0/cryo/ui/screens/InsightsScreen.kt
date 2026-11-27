@@ -214,7 +214,7 @@ private fun ThreeMonthPlanCard(months: List<io.github.h3yk0.cryo.domain.engine.C
         Column(Modifier.fillMaxWidth()) {
             Text("3-month cash-flow plan", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             Text(
-                "Expected income, commitments and day-to-day spending. Closing balances use the forecast range.",
+                "Expected income, commitments and day-to-day spending. Safe-to-spend reserves next month's known payments; no separate emergency buffer is applied yet.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 3.dp, bottom = 10.dp),
@@ -239,7 +239,7 @@ private fun ThreeMonthPlanCard(months: List<io.github.h3yk0.cryo.domain.engine.C
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 6.dp)) {
-                    Text("Safe to spend after next month's scheduled payments", style = MaterialTheme.typography.labelMedium, modifier = Modifier.weight(1f))
+                    Text("Safe-to-spend estimate", style = MaterialTheme.typography.labelMedium, modifier = Modifier.weight(1f))
                     MoneyText(month.safeToSpend, style = MaterialTheme.typography.titleSmall, color = if (month.safeToSpend >= 0) CryoTheme.colors.income else CryoTheme.colors.expense)
                 }
             }
