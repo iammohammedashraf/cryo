@@ -97,6 +97,7 @@ import io.github.h3yk0.cryo.data.SafFiles
 import io.github.h3yk0.cryo.data.ThemeMode
 import io.github.h3yk0.cryo.data.db.Category
 import io.github.h3yk0.cryo.data.db.CategoryKind
+import io.github.h3yk0.cryo.domain.CategoryTree
 import io.github.h3yk0.cryo.notify.Reminders
 import io.github.h3yk0.cryo.domain.Money
 import io.github.h3yk0.cryo.ui.LocalNav
