@@ -463,6 +463,7 @@ fun TxForm(d: TxDraft, l: Ledger, compact: Boolean, modifier: Modifier = Modifie
             else -> MaterialTheme.colorScheme.onSurface
         }
         AmountField(d.amount, { d.amount = it }, color = amountColor, autoFocus = autoFocusAmount)
+        FeeBox(d)
 
         // Descrição + sugestões do histórico
         Spacer(Modifier.height(12.dp))
