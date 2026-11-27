@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 package io.github.h3yk0.cryo
 
 import io.github.h3yk0.cryo.data.db.Category
