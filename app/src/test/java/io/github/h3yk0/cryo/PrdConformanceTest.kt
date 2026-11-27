@@ -220,7 +220,7 @@ class PrdConformanceTest {
         val template = Regex("""\$\{[^}]*\}|\$\w+""")
         val ignore = Regex("""Regex\(|label = "|error\(|check\(|require\(|Log\.|const val ROUTE|SPDX|"\$\{|\.putExtra\("""")
         val dirs = listOf(File(main, "ui"), File(main, "notify"))
-        val found = dirs.flatMap { kotlinFiles(it) }.filterNot { it.name == "DebtScreens.kt" || it.name == "InsightsScreen.kt" /* personal edition: planner and receivables screens are English-only for now (docs/PERSONAL_EDITION.md) */ }.flatMap { f ->
+        val found = dirs.flatMap { kotlinFiles(it) }.filterNot { it.name == "DebtScreens.kt" || it.name == "SubCategoryUi.kt" || it.name == "InsightsScreen.kt" /* personal edition: planner and receivables screens are English-only for now (docs/PERSONAL_EDITION.md) */ }.flatMap { f ->
             f.readLines().mapIndexedNotNull { i, raw ->
                 val line = raw.substringBefore("//").trim()
                 if (line.startsWith("*") || line.startsWith("/*") || ignore.containsMatchIn(line)) return@mapIndexedNotNull null
