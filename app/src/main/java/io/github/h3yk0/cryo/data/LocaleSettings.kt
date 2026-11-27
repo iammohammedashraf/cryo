@@ -32,7 +32,13 @@ object LocaleSettings {
      */
     private fun ensureFirstRunDefaults(ctx: Context) {
         val p = prefs(ctx)
-        if (!p.contains(KEY_LANGUAGE) || !p.contains(KEY_CURRENCY)) {
+        // Missing keys on an older installation mean "follow the phone". Do not reinterpret that as a new install.
+        // Android preserves firstInstallTime across app updates and refreshes lastUpdateTime.
+        val freshInstall = runCatching {
+            val info = ctx.packageManager.getPackageInfo(ctx.packageName, 0)
+            info.firstInstallTime == info.lastUpdateTime
+        }.getOrDefault(false)
+        if (freshInstall && (!p.contains(KEY_LANGUAGE) || !p.contains(KEY_CURRENCY))) {
             p.edit().apply {
                 if (!p.contains(KEY_LANGUAGE)) putString(KEY_LANGUAGE, AppLanguage.EN.tag)
                 if (!p.contains(KEY_CURRENCY)) putString(KEY_CURRENCY, "EGP")
