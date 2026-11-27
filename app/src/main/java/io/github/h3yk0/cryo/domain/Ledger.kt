@@ -303,23 +303,19 @@ class Ledger(val s: Snapshot, val today: LocalDate) {
             when (it) { is Tx -> it.date; is DebtAdjustment -> it.date; else -> LocalDate.MIN }
         }
 
-    /** Outstanding money owed to the user; treated as an asset, not income. */
-    val receivableTotal: Long by lazy {
+    /** Active receivables, including fully collected records for history and auditability. */
+    val receivables: List<DebtInfo> by lazy {
         activeDebts.asSequence()
             .filter { it.direction == DebtDirection.RECEIVABLE }
             .map { debtInfo(it) }
-            .filter { !it.isPaidOff }
-            .sumOf { it.remaining }
-    }
-
-    val receivableOpen: List<DebtInfo> by lazy {
-        activeDebts.asSequence()
-            .filter { it.direction == DebtDirection.RECEIVABLE }
-            .map { debtInfo(it) }
-            .filter { !it.isPaidOff }
-            .sortedBy { it.nextDue ?: LocalDate.MAX }
+            .sortedWith(compareBy<DebtInfo>({ it.isPaidOff }, { it.nextDue ?: LocalDate.MAX }))
             .toList()
     }
+
+    /** Outstanding money owed to the user; treated as an asset, not income. */
+    val receivableTotal: Long by lazy { receivables.filter { !it.isPaidOff }.sumOf { it.remaining } }
+
+    val receivableOpen: List<DebtInfo> by lazy { receivables.filter { !it.isPaidOff } }
 
     val debtOverview: DebtOverview by lazy {
         val infos = activeDebts.filter { it.direction == DebtDirection.PAYABLE }.map { debtInfo(it) }
