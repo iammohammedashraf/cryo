@@ -215,7 +215,7 @@ class Migration3To4 : AutoMigrationSpec {
         // Versão 5 → 6 (Cryo 1.6): os meses pulados das contas fixas (DAD-16, RF-FIX-12). Só cria a tabela nova.
         AutoMigration(from = 5, to = 6),
         // Personal edition: direction defaults to PAYABLE, preserving every existing debt as-is.
-        AutoMigration(from = 6, to = 7),
+        // 6 to 7 (debts.direction) is a manual migration in CryoDatabase.build, because no 7.json schema was committed.
         // Personal edition: categories.parentId (nullable, no default needed): existing categories stay top-level.
         // 7 to 8 is a manual migration added in CryoDatabase.build (no 7.json schema was committed).
     ],
