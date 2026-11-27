@@ -522,9 +522,13 @@ class FinanceRepository(private val db: CryoDatabase, scope: CoroutineScope) {
         val stored = dao.debtsOnce().firstOrNull { it.id == debt.id }
             ?: error("Receivable no longer exists.")
         require(stored.direction == DebtDirection.RECEIVABLE) { "Only receivables can be collected." }
-        val today = LocalDate.now()
-        val info = DebtMath.info(stored, dao.txsOnce().filter { it.debtId == stored.id }, dao.debtAdjustmentsOnce().filter { it.debtId == stored.id }, today)
-        require(amount <= info.remaining) { "Collection cannot exceed the outstanding receivable." }
+        val info = DebtMath.info(
+            stored,
+            dao.txsOnce().filter { it.debtId == stored.id },
+            dao.debtAdjustmentsOnce().filter { it.debtId == stored.id },
+            date,
+        )
+        require(amount <= info.remaining) { "Collection cannot exceed the outstanding receivable on the selected date." }
         val t = Tx(
             type = TxType.INCOME, amount = amount, date = date,
             description = stored.name, accountId = accountId, debtId = stored.id,
