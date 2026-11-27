@@ -231,6 +231,8 @@ abstract class CryoDatabase : RoomDatabase() {
         const val TEST_NAME = "cryo-teste.db"
 
         fun build(context: Context, name: String = NAME): CryoDatabase =
-            Room.databaseBuilder(context, CryoDatabase::class.java, name).build()
+            Room.databaseBuilder(context, CryoDatabase::class.java, name)
+                .addMigrations(object : androidx.room.migration.Migration(7, 8) { override fun migrate(db: SupportSQLiteDatabase) { db.execSQL("ALTER TABLE categories ADD COLUMN parentId INTEGER") } })
+                .build()
     }
 }
