@@ -217,7 +217,7 @@ class Migration3To4 : AutoMigrationSpec {
         // Personal edition: direction defaults to PAYABLE, preserving every existing debt as-is.
         AutoMigration(from = 6, to = 7),
         // Personal edition: categories.parentId (nullable, no default needed): existing categories stay top-level.
-        AutoMigration(from = 7, to = 8),
+        // 7 to 8 is a manual migration added in CryoDatabase.build (no 7.json schema was committed).
     ],
 )
 @TypeConverters(Converters::class)
