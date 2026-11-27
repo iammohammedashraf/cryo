@@ -225,7 +225,7 @@ fun DebtsScreen() {
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 96.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            if (ov.open.isEmpty() && closed.isEmpty()) {
+            if (ov.open.isEmpty() && closed.isEmpty() && l.receivables.isEmpty()) {
                 item {
                     EmptyState(
                         Icons.Rounded.RequestQuote, Res.s(R.string.debt_organize_suas_dividas),
@@ -287,7 +287,7 @@ fun DebtsScreen() {
                     if (showClosed) items(closed, key = { "c${it.debt.id}" }) { info -> ClosedDebtRow(info, hide) }
                 }
             }
-            if (l.receivableOpen.isNotEmpty() || l.receivableTotal > 0) {
+            if (l.receivables.isNotEmpty()) {
                 item {
                     Spacer(Modifier.height(10.dp))
                     SectionTitle("Money owed to me")
@@ -297,7 +297,7 @@ fun DebtsScreen() {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                items(l.receivableOpen, key = { "receivable-${it.debt.id}" }) { info ->
+                items(l.receivables, key = { "receivable-${it.debt.id}" }) { info ->
                     ReceivableCard(
                         info = info,
                         hide = hide,
@@ -357,9 +357,13 @@ private fun ReceivableCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilledTonalButton(onClick = onCollect, modifier = Modifier.weight(1f)) { Text("Record collection") }
-                OutlinedButton(onClick = onLendMore, modifier = Modifier.weight(1f)) { Text("Lend more") }
+            if (info.isPaidOff) {
+                Pill("Fully collected", CryoTheme.colors.incomeContainer, CryoTheme.colors.onIncomeContainer)
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilledTonalButton(onClick = onCollect, modifier = Modifier.weight(1f)) { Text("Record collection") }
+                    OutlinedButton(onClick = onLendMore, modifier = Modifier.weight(1f)) { Text("Lend more") }
+                }
             }
         }
     }
