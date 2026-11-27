@@ -33,7 +33,7 @@ class YearOutlookTest {
     private fun projection(days: Int, start: Long, perDay: Long, dropAt: Int = -1, drop: Long = 0): Projection {
         val mid = (0..days).map { i -> start + perDay * i - (if (dropAt in 1..i) drop else 0L) }
         return Projection(
-            today, days, start, mid.map { it - 10_000 }, mid, mid.map { it + 10_000 }, emptyList(),
+            today, days, start, mid.map { it - 10_000 }, mid, mid.map { it + 10_000 }, emptyList(), emptyList(),
             today, mid.min(), 0.0, null, 1, Certainty.HIGH,
         )
     }
