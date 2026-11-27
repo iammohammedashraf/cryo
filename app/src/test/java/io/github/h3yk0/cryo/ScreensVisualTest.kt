@@ -204,7 +204,7 @@ class ScreensVisualTest {
     @Test fun ajustesPorTipo() {
         show { SettingsScreen() }
         waitText("Lançamentos")
-        waitText("Reconhecimento de voz")
+        // voice settings row removed from Settings
         assertTrue(gone("Whisper, dentro do Cryo"))
         captureScreenRoboImage("screenshots/124_ajustes.png")
     }
