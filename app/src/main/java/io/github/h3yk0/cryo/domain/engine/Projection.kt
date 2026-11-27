@@ -258,8 +258,8 @@ object Projections {
         val exclude = HashSet<Long>()
         val excludeIncome = HashSet<Long>()
         for (r in recurrences) if (r.type == TxType.EXPENSE) exclude += r.txIds else excludeIncome += r.txIds
-        val model = SpendingModel.build(l.s.txs, SpendingModel.spending(exclude), end = today, ref = today)
         val receivableDebtIds = l.s.debts.filter { it.direction == DebtDirection.RECEIVABLE }.mapTo(HashSet()) { it.id }
+        val model = SpendingModel.build(l.s.txs, SpendingModel.spending(exclude, receivableDebtIds), end = today, ref = today)
         val incomeModel = SpendingModel.build(
             l.s.txs, SpendingModel.extraIncome(excludeIncome, receivableDebtIds), end = today, ref = today,
         )
@@ -271,7 +271,7 @@ object Projections {
         var onCard = 0.0; var total = 0.0
         val perCard = HashMap<Long, Double>()
         for (t in l.s.txs) {
-            if (!Recurrences.isVariable(t) || t.id in exclude || t.date.isBefore(since) || t.date.isAfter(today)) continue
+            if (!Recurrences.isVariable(t) || t.id in exclude || t.debtId in receivableDebtIds || t.date.isBefore(since) || t.date.isAfter(today)) continue
             total += t.amount
             val cid = t.cardId
             if (cid != null && cid in cardById) { onCard += t.amount; perCard[cid] = (perCard[cid] ?: 0.0) + t.amount }
