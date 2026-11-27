@@ -166,6 +166,30 @@ class I18nTest {
         assertTrue(Dates.longDate(d).startsWith("10月5日"))
     }
 
+    /** A edição pessoal começa em inglês + EGP, sem sobrescrever preferências já gravadas. */
+    @Test fun padraoDaEdicaoPessoalEPreferenciasPersistentes() {
+        val prefs = app.getSharedPreferences("cryo_locale", Context.MODE_PRIVATE)
+        prefs.edit().clear().commit()
+
+        val fresh = LocaleSettings.effective(app, Locale.forLanguageTag("ar-EG"))
+        assertEquals(AppLanguage.EN, fresh.language)
+        assertEquals("EGP", fresh.currency)
+
+        // Uma escolha explícita de "seguir o celular" continua sendo respeitada.
+        LocaleSettings.setLanguage(app, null)
+        LocaleSettings.setCurrency(app, null)
+        val device = LocaleSettings.effective(app, Locale.forLanguageTag("ar-EG"))
+        assertEquals(AppLanguage.AR, device.language)
+        assertEquals("EGP", device.currency)
+
+        // As escolhas explícitas do usuário também sobrevivem a novas inicializações.
+        LocaleSettings.setLanguage(app, AppLanguage.DE)
+        LocaleSettings.setCurrency(app, "USD")
+        val chosen = LocaleSettings.effective(app, Locale.forLanguageTag("ar-EG"))
+        assertEquals(AppLanguage.DE, chosen.language)
+        assertEquals("USD", chosen.currency)
+    }
+
     @Test fun escolherLinguaEMoedaNosAjustes() {
         LocaleSettings.setLanguage(app, AppLanguage.DE)
         LocaleSettings.setCurrency(app, "CHF")
