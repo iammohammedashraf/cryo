@@ -221,7 +221,7 @@ private fun ThreeMonthPlanCard(months: List<io.github.h3yk0.cryo.domain.engine.C
     var reserveSaved by rememberSaveable { mutableStateOf(settings.minimumCashReserve) }
     LaunchedEffect(settings.minimumCashReserve) {
         reserveSaved = settings.minimumCashReserve
-        if (Money.parse(reserveText) == null || reserveText == Money.typed(reserveSaved)) reserveText = Money.typed(reserveSaved)
+        reserveText = Money.typed(settings.minimumCashReserve)
     }
     val reserveValue = Money.parse(reserveText)
     FlatItem {
