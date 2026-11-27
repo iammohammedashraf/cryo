@@ -19,6 +19,29 @@ import kotlin.math.roundToLong
 /** Saldo no fim de um mês da projeção (P10, P50 e P90 dos cenários). */
 data class MonthEnd(val ym: YearMonth, val low: Long, val mid: Long, val high: Long)
 
+/** Month-by-month cash-flow plan derived from the same projection scenarios. */
+data class CashFlowMonth(
+    val ym: YearMonth,
+    val openingBalance: Long,
+    val income: Long,
+    val otherInflows: Long,
+    val committedOutflows: Long,
+    val variableOutflows: Long,
+    val otherOutflows: Long,
+    val closingLow: Long,
+    val closingMid: Long,
+    val closingHigh: Long,
+    /** Next month's scheduled obligations held back before calling the remainder safe to spend. */
+    val reservedNextMonth: Long = 0,
+) {
+    val totalInflows: Long get() = income + otherInflows
+    val totalOutflows: Long get() = committedOutflows + variableOutflows + otherOutflows
+    val netChange: Long get() = totalInflows - totalOutflows
+    val safeToSpend: Long get() = closingMid - reservedNextMonth
+}
+
+private enum class FlowBucket { INCOME, OTHER, COMMITTED, VARIABLE, OTHER_OUT }
+
 /**
  * RF-MOT-04: o saldo das contas (as que entram no total) dia a dia nos próximos meses. Índice 0 = hoje.
  * [chanceNegative] = parte dos cenários em que o saldo fica negativo em algum dia.
@@ -31,6 +54,7 @@ data class Projection(
     val mid: List<Long>,
     val high: List<Long>,
     val monthEnds: List<MonthEnd>,
+    val cashFlow: List<CashFlowMonth>,
     val tightestDate: LocalDate,
     val tightestMid: Long,
     val chanceNegative: Double,
@@ -85,16 +109,39 @@ object Projections {
         fun index(date: LocalDate): Int = ChronoUnit.DAYS.between(today, date).toInt().coerceAtLeast(1)
 
         val det = DoubleArray(h + 2)
-        fun add(date: LocalDate, v: Double) { val i = index(date); if (i <= h) det[i] += v }
+        val flowIncome = DoubleArray(h + 2)
+        val flowOtherIn = DoubleArray(h + 2)
+        val flowCommittedOut = DoubleArray(h + 2)
+        val flowVariableOut = DoubleArray(h + 2)
+        val flowOtherOut = DoubleArray(h + 2)
+        fun add(date: LocalDate, v: Double, bucket: FlowBucket = FlowBucket.COMMITTED) {
+            val i = index(date)
+            if (i > h) return
+            det[i] += v
+            when (bucket) {
+                FlowBucket.INCOME -> if (v > 0) flowIncome[i] += v else flowCommittedOut[i] += -v
+                FlowBucket.OTHER -> if (v > 0) flowOtherIn[i] += v else flowOtherOut[i] += -v
+                FlowBucket.COMMITTED -> if (v > 0) flowIncome[i] += v else flowCommittedOut[i] += -v
+                FlowBucket.VARIABLE -> if (v < 0) flowVariableOut[i] += -v else flowIncome[i] += v
+                FlowBucket.OTHER_OUT -> if (v < 0) flowOtherOut[i] += -v else flowOtherIn[i] += v
+            }
+        }
 
         // 1. O que já está lançado para depois de hoje.
         for (t in l.s.txs) {
             if (!t.date.isAfter(today) || t.date.isAfter(end)) continue
             val a = t.amount.toDouble()
+            val receivablePrincipal = t.debtId?.let { id -> l.debt[id]?.direction == DebtDirection.RECEIVABLE } == true
             when (t.type) {
-                TxType.EXPENSE, TxType.CARD_PAYMENT, TxType.INVEST_IN, TxType.GOAL_IN -> if (inc(t.accountId)) add(t.date, -a)
-                TxType.INCOME, TxType.INVEST_OUT, TxType.GOAL_OUT, TxType.DEBT_IN -> if (inc(t.accountId)) add(t.date, a)
-                TxType.TRANSFER -> { if (inc(t.accountId)) add(t.date, -a); if (inc(t.toAccountId)) add(t.date, a) }
+                TxType.EXPENSE -> if (inc(t.accountId)) add(t.date, -a, if (receivablePrincipal) FlowBucket.OTHER_OUT else FlowBucket.COMMITTED)
+                TxType.CARD_PAYMENT -> if (inc(t.accountId)) add(t.date, -a)
+                TxType.INVEST_IN, TxType.GOAL_IN -> if (inc(t.accountId)) add(t.date, -a, FlowBucket.OTHER_OUT)
+                TxType.INCOME -> if (inc(t.accountId)) add(t.date, a, if (receivablePrincipal) FlowBucket.OTHER else FlowBucket.INCOME)
+                TxType.INVEST_OUT, TxType.GOAL_OUT, TxType.DEBT_IN -> if (inc(t.accountId)) add(t.date, a, FlowBucket.OTHER)
+                TxType.TRANSFER -> {
+                    if (inc(t.accountId)) add(t.date, -a, FlowBucket.OTHER)
+                    if (inc(t.toAccountId)) add(t.date, a, FlowBucket.OTHER)
+                }
             }
         }
 
@@ -106,7 +153,7 @@ object Projections {
                 val inv = l.invoice(c, ym)
                 if (inv.remaining <= 0 || inv.due.isAfter(end)) continue
                 if (inv.due.isBefore(today.minusDays(OLD_INVOICE_DAYS))) continue
-                add(inv.due, -inv.remaining.toDouble())
+                add(inv.due, -inv.remaining.toDouble(), FlowBucket.COMMITTED)
             }
         }
         fun cardDueDate(c: CreditCard, purchase: LocalDate) = CardMath.dueDate(c, CardMath.invoiceFor(c, purchase))
@@ -123,7 +170,7 @@ object Projections {
                 when {
                     card != null && b.kind == CategoryKind.EXPENSE -> add(cardDueDate(card, maxOf(bs.due, today.plusDays(1))), -b.amount.toDouble())
                     b.cardId != null -> {}
-                    b.accountId == null || inc(b.accountId) -> add(bs.due, sign * b.amount)
+                    b.accountId == null || inc(b.accountId) -> add(bs.due, sign * b.amount, if (b.kind == CategoryKind.INCOME) FlowBucket.INCOME else FlowBucket.COMMITTED)
                 }
             }
             m = m.plusMonths(1)
@@ -163,7 +210,7 @@ object Projections {
             }
             for (k in 0 until n) {
                 if (dues[k].isAfter(end)) break
-                if (open[k] > 0) add(dues[k], -open[k].toDouble())
+                if (open[k] > 0) add(dues[k], -open[k].toDouble(), FlowBucket.COMMITTED)
             }
         }
 
@@ -179,7 +226,7 @@ object Projections {
                     val days = ChronoUnit.DAYS.between(first, last).toInt() + 1
                     if (days > 0) {
                         var d = first
-                        while (!d.isAfter(last)) { add(d, -extra.toDouble() / days); d = d.plusDays(1) }
+                        while (!d.isAfter(last)) { add(d, -extra.toDouble() / days, FlowBucket.VARIABLE); d = d.plusDays(1) }
                     }
                 }
                 bm = bm.plusMonths(1)
@@ -200,6 +247,11 @@ object Projections {
                 else -> Int.MAX_VALUE
             }
             recAmt[i] = if (r.type == TxType.INCOME) r.amount.toDouble() else -r.amount.toDouble()
+            if (recIdx[i] in 1..h) {
+                val expectedAmount = recAmt[i] * e.probability
+                if (expectedAmount > 0) flowIncome[recIdx[i]] += expectedAmount
+                else flowCommittedOut[recIdx[i]] += -expectedAmount
+            }
         }
 
         // 6. Gasto do dia a dia: a parte no cartão vai para a fatura do cartão mais usado.
@@ -227,6 +279,18 @@ object Projections {
         val mainCard = perCard.maxByOrNull { it.value }?.key?.let { cardById[it] }
         val cardShare = if (total > 0 && mainCard != null) onCard / total else 0.0
         val dueIdx = IntArray(h + 1) { i -> if (i == 0 || mainCard == null) 0 else index(cardDueDate(mainCard, today.plusDays(i.toLong()))) }
+        // Expected-value daily flows for the planner; balance bands still use all stochastic paths.
+        for (i in 1..h) {
+            val expectedSpend = if (model.isEmpty) 0.0 else model.level * model.weekdayFactor[weekdays[i]]
+            val cashSpend = expectedSpend * (1.0 - cardShare)
+            val cardSpend = expectedSpend - cashSpend
+            flowVariableOut[i] += cashSpend
+            val due = dueIdx[i]
+            if (cardSpend > 0 && due in (i + 1)..h) flowVariableOut[due] += cardSpend
+            val expectedExtraIncome = if (incomeModel.isEmpty || !incomeCounts) 0.0
+                else incomeModel.level * incomeModel.weekdayFactor[weekdays[i]]
+            flowIncome[i] += expectedExtraIncome
+        }
         val monthOf = IntArray(h + 1) { i -> val dt = today.plusDays(i.toLong()); (dt.year - today.year) * 12 + dt.monthValue - today.monthValue }
         val weekdays = IntArray(h + 1) { SpendingModel.weekday(today.plusDays(it.toLong())) }
 
@@ -283,8 +347,40 @@ object Projections {
         }
         var ti = 0
         for (i in 1..h) if (mid[i] < mid[ti]) ti = i
+        val rawCashFlow = ArrayList<CashFlowMonth>()
+        var previousIndex = 0
+        var opening = start
+        for (monthEnd in monthEnds) {
+            val endIndex = ChronoUnit.DAYS.between(today, minOf(monthEnd.ym.atEndOfMonth(), end)).toInt().coerceIn(0, h)
+            var income = 0.0; var otherIn = 0.0; var committedOut = 0.0; var variableOut = 0.0; var otherOut = 0.0
+            for (i in (previousIndex + 1)..endIndex) {
+                income += flowIncome[i]
+                otherIn += flowOtherIn[i]
+                committedOut += flowCommittedOut[i]
+                variableOut += flowVariableOut[i]
+                otherOut += flowOtherOut[i]
+            }
+            rawCashFlow += CashFlowMonth(
+                ym = monthEnd.ym,
+                openingBalance = opening,
+                income = income.roundToLong(),
+                otherInflows = otherIn.roundToLong(),
+                committedOutflows = committedOut.roundToLong(),
+                variableOutflows = variableOut.roundToLong(),
+                otherOutflows = otherOut.roundToLong(),
+                closingLow = monthEnd.low,
+                closingMid = monthEnd.mid,
+                closingHigh = monthEnd.high,
+            )
+            opening = monthEnd.mid
+            previousIndex = endIndex
+        }
+        val cashFlow = rawCashFlow.mapIndexed { i, month ->
+            val next = rawCashFlow.getOrNull(i + 1)
+            month.copy(reservedNextMonth = next?.let { it.committedOutflows + it.otherOutflows } ?: 0L)
+        }
         return Projection(
-            start = today, horizonDays = h, startBalance = start, low = low, mid = mid, high = high, monthEnds = monthEnds,
+            start = today, horizonDays = h, startBalance = start, low = low, mid = mid, high = high, monthEnds = monthEnds, cashFlow = cashFlow,
             tightestDate = today.plusDays(ti.toLong()), tightestMid = mid[ti],
             chanceNegative = negatives.toDouble() / n,
             firstNegativeMonth = monthEnds.firstOrNull { it.mid < 0 }?.ym,
