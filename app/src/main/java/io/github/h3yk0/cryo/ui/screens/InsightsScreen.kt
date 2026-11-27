@@ -133,6 +133,12 @@ fun InsightsScreen() {
                 Block("fim", Res.s(R.string.insights_previsao_fim_mes)) {
                     item(key = "fim") { if (isCurrent) MonthEndCard(end) else MonthResultCard(summary) }
                 },
+                // Personal edition: rolling three-month cash-flow planner from the same projection engine.
+                engine?.projection?.cashFlow?.takeIf { isCurrent && it.isNotEmpty() }?.let { months ->
+                    Block("plan3", "3-month cash-flow plan") {
+                        item(key = "plan3") { ThreeMonthPlanCard(months.take(3)) }
+                    }
+                },
                 // DS-PSI-02: a comparação rápida logo abaixo do mês.
                 Block("seis", Res.s(R.string.insights_ultimos_6_meses)) {
                     item(key = "seis_titulo") { SectionTitle(Res.s(R.string.insights_ultimos_6_meses)) }
@@ -191,12 +197,68 @@ fun InsightsScreen() {
 private val INSIGHTS_BLOCKS = listOf(
     "saude" to R.string.engine_health_title,
     "fim" to R.string.insights_previsao_fim_mes,
+    "plan3" to R.string.insights_previsao_fim_mes,
     "seis" to R.string.insights_ultimos_6_meses,
     "ano" to R.string.yr_title,
     "fluxo" to R.string.insights_fluxo_dinheiro,
     "categorias" to R.string.insights_gastos_por_categoria_2,
     "calendario" to R.string.insights_calendario_calor,
 )
+
+
+/** Rolling cash-flow planner: projected closing balance comes from the engine's P10/P50/P90 scenarios. */
+@Composable
+private fun ThreeMonthPlanCard(months: List<io.github.h3yk0.cryo.domain.engine.CashFlowMonth>) {
+    val hide = LocalSettings.current.hideValues
+    FlatItem {
+        Column(Modifier.fillMaxWidth()) {
+            Text("3-month cash-flow plan", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+            Text(
+                "Expected income, commitments and day-to-day spending. Closing balances use the forecast range.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 3.dp, bottom = 10.dp),
+            )
+            months.forEachIndexed { index, month ->
+                if (index > 0) HorizontalDivider(Modifier.padding(vertical = 10.dp))
+                Text(Dates.monthYear(month.ym, month.ym.atDay(1)), style = MaterialTheme.typography.titleSmall)
+                PlanLine("Opening balance", month.openingBalance, hide)
+                PlanLine("Expected income", month.income, hide, CryoTheme.colors.income)
+                if (month.otherInflows != 0L) PlanLine("Other inflows (collections / transfers)", month.otherInflows, hide)
+                PlanLine("Committed payments", -month.committedOutflows, hide, CryoTheme.colors.expense)
+                PlanLine("Day-to-day spending", -month.variableOutflows, hide, CryoTheme.colors.expense)
+                if (month.otherOutflows != 0L) PlanLine("Lending, savings and investments", -month.otherOutflows, hide)
+                Spacer(Modifier.height(6.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Projected closing", style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+                    MoneyText(month.closingMid, style = MaterialTheme.typography.titleMedium)
+                }
+                Text(
+                    "Range: " + money(month.closingLow, hide) + " – " + money(month.closingHigh, hide),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (index < months.lastIndex) {
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 6.dp)) {
+                        Text("Safe to spend after next month's scheduled payments", style = MaterialTheme.typography.labelMedium, modifier = Modifier.weight(1f))
+                        MoneyText(month.safeToSpend, style = MaterialTheme.typography.titleSmall, color = if (month.safeToSpend >= 0) CryoTheme.colors.income else CryoTheme.colors.expense)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlanLine(label: String, amount: Long, hide: Boolean, color: Color = MaterialTheme.colorScheme.onSurfaceVariant) {
+    Row(
+        Modifier.fillMaxWidth().padding(top = 5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+        Text(money(amount, hide), style = MaterialTheme.typography.bodySmall, color = color)
+    }
+}
 
 /** RF-ANA-02: o calendário de calor do mês, o dia tocado e quantos dias tiveram gasto. */
 @Composable
