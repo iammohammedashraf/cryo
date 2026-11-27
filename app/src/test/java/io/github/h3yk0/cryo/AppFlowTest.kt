@@ -30,7 +30,7 @@ class AppFlowTest {
 
     /** RF-GUI-07: o guia fica desligado nos fluxos (uma dica por cima mudaria o que estes testes procuram na tela). */
     @org.junit.Before fun guideOff() {
-        io.github.h3yk0.cryo.data.GuideStore(androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()).enabled = false
+        io.github.h3yk0.cryo.data.GuideStore(androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>()).enabled = false; val lc = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>(); io.github.h3yk0.cryo.data.LocaleSettings.setLanguage(lc, null); io.github.h3yk0.cryo.data.LocaleSettings.setCurrency(lc, null); io.github.h3yk0.cryo.data.LocaleSettings.install(lc)
     }
 
     private fun back() {
