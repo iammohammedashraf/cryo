@@ -114,3 +114,12 @@ A safe receivable implementation must be end-to-end, not a UI-only toggle:
 
 The current debt UI's form and repayment sheet are tightly coupled to payable semantics. The next code change should therefore land the database migration, domain rules, repository operations, ledger/report exclusions and tests together before exposing receivable creation in the UI. This avoids a period where users can create receivables that are then reported as expenses/income or omitted from backups.
 
+### Implementation progress: receivable data foundation
+
+- Added `DebtDirection` (`PAYABLE` / `RECEIVABLE`) to the persisted debt model.
+- Bumped Room from version 6 to 7 with an automatic migration. The new column has the SQL default `PAYABLE`, so existing debt rows retain their original meaning and existing installations are not reset.
+- Extended JSON backup export/import to retain direction. Backups without the field default to `PAYABLE`, preserving compatibility with older files.
+- Added focused backup round-trip and legacy-backup tests.
+
+**Not yet implemented:** receivable creation/collection actions, direction-aware debt math, cash-flow classification, net-worth treatment, forecast integration, and receivable-specific screens/reminders. A receivable imported into this intermediate build is stored, but the current payable-only UI/domain logic is not yet ready to manage it. Do not use this intermediate build for live receivable tracking. Build and migration tests have not yet been run.
+
