@@ -98,3 +98,19 @@ Verified against the Kotlin source on the fork's base revision:
 3. For a payable debt, preserve the current expense and liability behavior.
 4. Include future dated collections/payments in the forecast only once; do not duplicate amounts already represented by scheduled transactions.
 5. The three-month report must reconcile each month's opening balance + inflows − outflows = closing balance, while clearly separating confirmed commitments from statistical estimates.
+
+### Receivables implementation design (verified against current source)
+
+The current Room database is version 6. The debt record is stored in `debts`; its history is shared through `transactions.debtId` and `debt_adjustments`. JSON backup/restore explicitly serializes debt fields and debt-linked transactions. The repository's `payDebt`, `borrowMore`, `adjustDebt`, `undo` and `replaceAll` methods are the write boundary. The debt UI currently assumes every record is payable, including its list totals, installment planner, reminders and payment sheet.
+
+A safe receivable implementation must be end-to-end, not a UI-only toggle:
+
+1. Add an explicit persisted direction with a migration that maps every existing row to `PAYABLE`. Do not reinterpret historical debt transactions.
+2. Define the receivable lifecycle independently: record principal lent (cash outflow + receivable asset), record partial/full collections (cash inflow + reduction of receivable), and record non-cash adjustments separately. Principal is never ordinary spending or salary.
+3. Make transaction classification direction-aware in the ledger, category totals, monthly summaries, cash-flow analytics, variable-spending/income models and daily projection. The account balance must still reflect the real cash movement.
+4. Separate payable and receivable overviews, payoff/collection actions, reminders and histories. Payable-only installment and payoff-optimization logic must not run against receivables unless a receivable-specific schedule is explicitly supported.
+5. Preserve backup compatibility: older backups import all existing debts as payable; new backups write the direction and restore it. Keep validation for nonnegative principal and bounded monetary values.
+6. Add regression tests for old payable behavior, initial lending, partial and final collections, adjustments, cash balances, monthly income/expense/category totals, net worth, future-dated events, reminders and backup round trips.
+
+The current debt UI's form and repayment sheet are tightly coupled to payable semantics. The next code change should therefore land the database migration, domain rules, repository operations, ledger/report exclusions and tests together before exposing receivable creation in the UI. This avoids a period where users can create receivables that are then reported as expenses/income or omitted from backups.
+
