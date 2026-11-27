@@ -205,6 +205,8 @@ fun DebtsScreen() {
     }.map { l.debtInfo(it) }
     var showClosed by rememberSaveable { mutableStateOf(false) }
     var paying by remember { mutableStateOf<DebtInfo?>(null) }
+    var creatingReceivable by rememberSaveable { mutableStateOf(false) }
+    var receivableAction by remember { mutableStateOf<Pair<DebtInfo, Boolean>?>(null) }
 
     Scaffold(
         topBar = { CryoTopBar(Res.s(R.string.home_shortcut_debts), onBack = nav::back) },
@@ -285,9 +287,209 @@ fun DebtsScreen() {
                     if (showClosed) items(closed, key = { "c${it.debt.id}" }) { info -> ClosedDebtRow(info, hide) }
                 }
             }
+            if (l.receivableOpen.isNotEmpty() || l.receivableTotal > 0) {
+                item {
+                    Spacer(Modifier.height(10.dp))
+                    SectionTitle("Money owed to me")
+                    Text(
+                        "Outstanding receivables · " + fmt(l.receivableTotal, hide),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                items(l.receivableOpen, key = { "receivable-${it.debt.id}" }) { info ->
+                    ReceivableCard(
+                        info = info,
+                        hide = hide,
+                        onCollect = { receivableAction = info to false },
+                        onLendMore = { receivableAction = info to true },
+                    )
+                }
+            }
+            item {
+                OutlinedButton(
+                    onClick = { creatingReceivable = true },
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                ) {
+                    Icon(Icons.Rounded.Add, null)
+                    Spacer(Modifier.width(8.dp))
+                    Text("Add money owed to me")
+                }
+            }
         }
     }
     paying?.let { info -> DebtPaySheet(info, l, payoff = false, onDismiss = { paying = null }) }
+    if (creatingReceivable) ReceivableCreateSheet(l, onDismiss = { creatingReceivable = false })
+    receivableAction?.let { (info, lendMore) ->
+        ReceivableMoneySheet(info = info, ledger = l, lendMore = lendMore, onDismiss = { receivableAction = null })
+    }
+}
+
+
+@Composable
+private fun ReceivableCard(
+    info: DebtInfo,
+    hide: Boolean,
+    onCollect: () -> Unit,
+    onLendMore: () -> Unit,
+) {
+    val d = info.debt
+    FlatItem {
+        Column {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconBadge(Icons.Rounded.People, Color(d.color))
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(d.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (d.creditor.isNotBlank()) {
+                        Text(d.creditor, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                Column(horizontalAlignment = Alignment.End) {
+                    MoneyText(info.remaining, style = MaterialTheme.typography.titleMedium)
+                    Text("Still owed", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            Spacer(Modifier.height(10.dp))
+            Text(
+                "Collected " + fmt(info.paid, hide) + " · Lent " + fmt(info.borrowed + d.initialBalance, hide),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilledTonalButton(onClick = onCollect, modifier = Modifier.weight(1f)) { Text("Record collection") }
+                OutlinedButton(onClick = onLendMore, modifier = Modifier.weight(1f)) { Text("Lend more") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReceivableCreateSheet(ledger: Ledger, onDismiss: () -> Unit) {
+    val container = LocalContainer.current
+    val settings = LocalSettings.current
+    var name by rememberSaveable { mutableStateOf("") }
+    var person by rememberSaveable { mutableStateOf("") }
+    var amount by rememberSaveable { mutableLongStateOf(0L) }
+    var accountId by rememberSaveable {
+        mutableStateOf(settings.defaultAccountId?.takeIf { id -> ledger.activeAccounts.any { it.id == id } }
+            ?: ledger.activeAccounts.firstOrNull()?.id)
+    }
+    var date by remember { mutableStateOf(ledger.today) }
+    CryoSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        Column(
+            Modifier.verticalScroll(rememberScrollState()).imePadding()
+                .padding(horizontal = 20.dp).padding(bottom = 28.dp),
+        ) {
+            Text("Add money owed to me", style = MaterialTheme.typography.titleLarge)
+            Text("Record money you lend. It becomes an asset, not an expense.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(16.dp))
+            OutlinedTextField(
+                value = name, onValueChange = { name = it }, label = { Text("Name / reference") },
+                singleLine = true, modifier = Modifier.fillMaxWidth(),
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+            )
+            OutlinedTextField(
+                value = person, onValueChange = { person = it }, label = { Text("Person (optional)") },
+                singleLine = true, modifier = Modifier.fillMaxWidth(),
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
+            )
+            Spacer(Modifier.height(12.dp))
+            AmountField(amount, { amount = it }, label = "Amount lent", color = CryoTheme.colors.expense)
+            FieldLabel("Paid from account")
+            AccountChips(ledger.activeAccounts, accountId, { accountId = it })
+            FieldLabel("Date lent")
+            DateChooser(date, ledger.today, { date = it })
+            Spacer(Modifier.height(18.dp))
+            CryoButton(
+                onClick = {
+                    val account = accountId ?: return@CryoButton
+                    onDismiss()
+                    container.launch {
+                        val debt = Debt(
+                            name = name.trim(),
+                            creditor = person.trim(),
+                            kind = DebtKind.PERSON,
+                            direction = DebtDirection.RECEIVABLE,
+                            color = Palette.pick(ledger.s.debts.size * 3 + 2),
+                            initialBalance = 0,
+                            startYm = date.key(),
+                            accountId = account,
+                        )
+                        container.repo.createReceivable(debt, amount, account, date)
+                        container.message("Receivable created")
+                    }
+                },
+                enabled = name.isNotBlank() && amount > 0 && accountId != null,
+                modifier = Modifier.fillMaxWidth().height(54.dp),
+            ) { Text("Save receivable") }
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth().height(50.dp)) { Text("Cancel") }
+        }
+    }
+}
+
+@Composable
+private fun ReceivableMoneySheet(
+    info: DebtInfo,
+    ledger: Ledger,
+    lendMore: Boolean,
+    onDismiss: () -> Unit,
+) {
+    val container = LocalContainer.current
+    val settings = LocalSettings.current
+    val debt = info.debt
+    var amount by rememberSaveable { mutableLongStateOf(if (lendMore) 0L else info.remaining) }
+    var accountId by rememberSaveable {
+        mutableStateOf(settings.defaultAccountId?.takeIf { id -> ledger.activeAccounts.any { it.id == id } }
+            ?: ledger.activeAccounts.firstOrNull()?.id)
+    }
+    var date by remember { mutableStateOf(ledger.today) }
+    CryoSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        Column(
+            Modifier.verticalScroll(rememberScrollState()).imePadding()
+                .padding(horizontal = 20.dp).padding(bottom = 28.dp),
+        ) {
+            Text(if (lendMore) "Lend more to " + debt.name else "Record collection from " + debt.name, style = MaterialTheme.typography.titleLarge)
+            Text(
+                "Outstanding: " + Money.format(info.remaining),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(16.dp))
+            AmountField(amount, { amount = it }, label = if (lendMore) "Additional amount lent" else "Amount collected", color = if (lendMore) CryoTheme.colors.expense else CryoTheme.colors.income)
+            FieldLabel(if (lendMore) "Paid from account" else "Received into account")
+            AccountChips(ledger.activeAccounts, accountId, { accountId = it })
+            FieldLabel("Date")
+            DateChooser(date, ledger.today, { date = it })
+            if (!lendMore && amount > info.remaining) {
+                Text("Collection cannot exceed the outstanding balance.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+            }
+            Spacer(Modifier.height(18.dp))
+            CryoButton(
+                onClick = {
+                    val account = accountId ?: return@CryoButton
+                    onDismiss()
+                    container.launch {
+                        val undo = if (lendMore) {
+                            container.repo.lendMore(debt, amount, account, date)
+                        } else {
+                            container.repo.collectReceivable(debt, amount, account, date)
+                        }
+                        container.message(
+                            if (lendMore) "Additional lending recorded" else "Collection recorded",
+                            Res.s(R.string.wallet_desfazer),
+                        ) { container.repo.undo(undo) }
+                    }
+                },
+                enabled = amount > 0 && accountId != null && (lendMore || amount <= info.remaining),
+                modifier = Modifier.fillMaxWidth().height(54.dp),
+            ) { Text(if (lendMore) "Record lending" else "Record collection") }
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth().height(50.dp)) { Text("Cancel") }
+        }
+    }
 }
 
 @Composable
