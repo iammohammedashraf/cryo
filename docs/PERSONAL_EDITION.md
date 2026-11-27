@@ -153,3 +153,10 @@ Opening balances roll forward from the preceding month's median projected close.
 Receivable principal remains separate from ordinary income and expense: advances are classified as other cash outflows, collections as other cash inflows, and receivable principal is excluded from the statistical variable-spending and irregular-income models. This preserves cash-balance effects without distorting earnings or spending reports.
 
 The planner is currently visible in Insights when the current month is selected. It uses expected-value estimates for variable spending and irregular income, while the closing balance range comes from the engine's stochastic projection. It is a forecast, not a guarantee. UI localization, more detailed category-level forecast breakdowns, configurable reserve/buffer, and build/test verification remain in progress.
+
+
+### Category forecast and cash reserve
+
+The planner now breaks its estimated day-to-day spending into categories using the user's recent 180-day variable-expense mix. This is an allocation of the aggregate daily-spending forecast, not an independent prediction for each category; the category amounts add up exactly to the monthly variable-spending estimate. It displays up to five leading categories in the planner.
+
+A minimum cash reserve is configurable directly in the planner and persisted in the app's existing local settings store (separate in developer test mode). The safe-to-spend figure now subtracts both the next month's full forecast outflows and this user-defined reserve. The default reserve is zero. The estimate remains a planning aid, not a guarantee; category allocation is approximate and the forecast depends on the quality and recency of entered transactions.
