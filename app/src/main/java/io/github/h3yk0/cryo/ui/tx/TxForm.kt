@@ -128,6 +128,8 @@ class TxDraft(
     var investmentId by mutableStateOf(investmentId)
     var goalId by mutableStateOf(goalId)
     var debtId by mutableStateOf(debtId)
+    /** Personal edition: optional extra fee typed in the form (cents); applied when saving. */
+    var fee by mutableLongStateOf(0L)
 
     val isEditing get() = original != null
 
