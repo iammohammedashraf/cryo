@@ -68,7 +68,7 @@ object Backup {
         })
         root.put("categories", s.categories.toJson {
             JSONObject().put("id", it.id).put("name", it.name).put("kind", it.kind.name).put("icon", it.icon)
-                .put("color", it.color).put("keywords", it.keywords).put("archived", it.archived).put("sortOrder", it.sortOrder)
+                .put("color", it.color).put("keywords", it.keywords).also { j -> it.parentId?.let { p -> j.put("parentId", p) } }.put("archived", it.archived).put("sortOrder", it.sortOrder)
         })
         root.put("transactions", s.txs.toJson {
             JSONObject().put("id", it.id).put("type", it.type.name).put("amount", it.amount)
