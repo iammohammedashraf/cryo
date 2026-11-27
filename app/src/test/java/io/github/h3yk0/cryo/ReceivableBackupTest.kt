@@ -8,10 +8,10 @@ import io.github.h3yk0.cryo.data.db.DebtDirection
 import io.github.h3yk0.cryo.data.db.DebtKind
 import io.github.h3yk0.cryo.domain.Snapshot
 import org.junit.Assert.assertEquals
-import org.junit.Test
+import org.junit.Test; import org.junit.runner.RunWith; import org.robolectric.RobolectricTestRunner; import org.robolectric.annotation.Config
 
 /** Backup compatibility for the new payable/receivable distinction. */
-class ReceivableBackupTest {
+@RunWith(RobolectricTestRunner::class) @Config(sdk = [35], application = TestApp::class) class ReceivableBackupTest {
     @Test fun receivableDirectionSurvivesBackupRoundTrip() {
         val receivable = Debt(
             id = 42,
