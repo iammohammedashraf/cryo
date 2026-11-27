@@ -214,7 +214,7 @@ private fun ThreeMonthPlanCard(months: List<io.github.h3yk0.cryo.domain.engine.C
         Column(Modifier.fillMaxWidth()) {
             Text("3-month cash-flow plan", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             Text(
-                "Expected income, commitments and day-to-day spending. Safe-to-spend reserves next month's known payments; no separate emergency buffer is applied yet.",
+                "Expected income, commitments and day-to-day spending. Safe-to-spend reserves next month's scheduled payments and estimated day-to-day spending; no separate emergency buffer is applied yet.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 3.dp, bottom = 10.dp),
