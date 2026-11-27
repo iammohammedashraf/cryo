@@ -689,7 +689,7 @@ fun CategoryEditorScreen(id: Long?, kindArg: CategoryKind) {
         onSave = {
             val kw = keywords.split(',').map { it.trim() }.filter { it.isNotEmpty() }.joinToString(",")
             val cat = (existing ?: Category(name = name, kind = kind, icon = icon, color = color, sortOrder = 100))
-                .copy(name = name.trim(), icon = icon, color = color, keywords = kw)
+                .copy(name = name.trim(), icon = icon, color = color, keywords = kw, parentId = parentId)
             c.launch { c.repo.saveCategory(cat) }
             nav.back()
         },
