@@ -89,6 +89,8 @@ A polished, English-first personal finance planner for one person, used primaril
 - Database is now version 8. The 6 to 7 and 7 to 8 migrations are written by hand in `CryoDatabase.build` (Room auto-migrations need a committed schema JSON for both versions and 7.json was never committed).
 - CI: a "Quick compile check" workflow runs when a commit message contains [quick] (compiles app and tests without running them, about 4 minutes). The full test and APK workflow skips those commits.
 
+- Extra fees: a tick box under the amount on a new transaction. Ticked, a fee field appears. Expense: fee is added to the amount. Income: fee is taken off the amount received. Transfer: the fee is saved as a separate expense on the source account (undo removes both). Editing an existing transaction does not show the box (the fee is already in its amount).
+
 ## Upstream implementation audit
 
 Verified against the Kotlin source on the fork's base revision:
