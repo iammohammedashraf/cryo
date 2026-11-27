@@ -78,6 +78,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.h3yk0.cryo.data.Palette
 import io.github.h3yk0.cryo.data.db.Debt
+import io.github.h3yk0.cryo.data.db.DebtDirection
 import io.github.h3yk0.cryo.data.db.DebtAdjustment
 import io.github.h3yk0.cryo.data.db.DebtKind
 import io.github.h3yk0.cryo.data.db.Tx
@@ -198,7 +199,10 @@ fun DebtsScreen() {
     val nav = LocalNav.current
     val hide = LocalSettings.current.hideValues
     val ov = l.debtOverview
-    val closed = l.s.debts.filter { it.archived || l.debtInfo(it).isPaidOff }.map { l.debtInfo(it) }
+    // Receivables have their own collection flow; never expose them to payable-only actions.
+    val closed = l.s.debts.filter {
+        it.direction == DebtDirection.PAYABLE && (it.archived || l.debtInfo(it).isPaidOff)
+    }.map { l.debtInfo(it) }
     var showClosed by rememberSaveable { mutableStateOf(false) }
     var paying by remember { mutableStateOf<DebtInfo?>(null) }
 
