@@ -3,6 +3,7 @@
 package io.github.h3yk0.cryo
 
 import io.github.h3yk0.cryo.data.db.Account
+import io.github.h3yk0.cryo.data.db.CreditCard
 import io.github.h3yk0.cryo.data.db.Debt
 import io.github.h3yk0.cryo.data.db.DebtDirection
 import io.github.h3yk0.cryo.data.db.Tx
@@ -119,6 +120,22 @@ class DebtProjectionTest {
         assertEquals(november.closingMid, december.openingBalance)
         assertEquals(50000L, december.committedOutflows)
         assertEquals(50000L, december.closingMid)
+    }
+
+    @Test fun cardInvoiceIsSeparatedFromOtherCommittedPayments() {
+        val card = CreditCard(
+            id = 1, name = "Credit card", limitAmount = 500000,
+            closingDay = 3, dueDay = 10, color = 0, payAccountId = 1,
+        )
+        val purchase = Tx(
+            id = 30, type = TxType.EXPENSE, amount = 20000, date = d(4, 11),
+            description = "Card purchase", cardId = 1, invoiceYm = 202612,
+        )
+        val snapshot = Snapshot(accounts = listOf(account), cards = listOf(card), txs = listOf(purchase))
+        val p = Projections.project(Ledger(snapshot, today), emptyList(), 1, months = 3, scenarios = 10)
+        val december = p.cashFlow.first { it.ym == java.time.YearMonth.of(2026, 12) }
+        assertEquals(20000L, december.cardOutflows)
+        assertEquals(0L, december.committedOutflows)
     }
 
     @Test fun receivableAdvanceIsShownAsOtherCashOutflowNotAnExpenseCommitment() {
