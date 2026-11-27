@@ -602,7 +602,7 @@ private fun VoiceTabBar(currentPattern: String?, navigator: Navigator, onListen:
                 .semantics { contentDescription = label },
             contentAlignment = Alignment.Center,
         ) {
-            Icon(Icons.Rounded.Mic, null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(30.dp))
+            Icon(Icons.Rounded.Add, null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(30.dp))
         }
     }
 }
