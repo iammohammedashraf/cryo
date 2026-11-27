@@ -455,7 +455,7 @@ fun FieldLabel(text: String) {
     )
 }
 
-fun defaultColor(seed: Int) = Palette.pick(seed)
+fun defaultColor(seed: Int) = Palette.pick(seed); @Composable private fun HexField(selected: Int, onSelect: (Int) -> Unit) { var t by remember(selected) { mutableStateOf("%06X".format(selected and 0xFFFFFF)) }; androidx.compose.material3.OutlinedTextField(value = t, onValueChange = { v -> val s = v.trimStart(Char(35)).uppercase().filter { it in "0123456789ABCDEF" }.take(6); t = s; if (s.length == 6) onSelect((0xFF000000L or s.toLong(16)).toInt()) }, label = { Text("Hex") }, prefix = { Text("#") }, singleLine = true, modifier = Modifier.width(150.dp)) }
 
 /** Opção de escolha única com título e explicação (botão redondo à esquerda). */
 @Composable
