@@ -46,7 +46,7 @@ fun BalanceFixRow(l: Ledger, a: Account) {
                 )
                 AmountField(target, { target = it }, label = "Real balance")
                 Text("Difference: " + Money.format(target - current), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
-                Button(
+                CryoButton(
                     onClick = {
                         c.launch { c.repo.saveAccount(a.copy(initialBalance = BalanceFix.newInitialBalance(a.initialBalance, current, target))) }
                         open = false
