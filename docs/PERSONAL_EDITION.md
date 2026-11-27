@@ -81,6 +81,14 @@ A polished, English-first personal finance planner for one person, used primaril
 - Existing automated tests pass, with new tests for every changed financial rule.
 
 
+## Changes after the first APK
+
+- Voice entry removed from the UI: the bottom-bar centre button is now a "+" that opens a new transaction (long press still opens the written-phrase entry). The voice settings row is gone. The old voice code is still in the project but unused; it can be deleted later.
+- Colours: the colour chooser now has a hex field (6 digits, no alpha) next to the palette.
+- Sub-categories: `categories.parentId` (nullable, one level). Existing categories stay top-level. The category editor has a parent picker, and the category list shows sub-categories under their parent. Backup writes `parentId` only when set, so old backups still restore and new backups stay readable by older code that ignores it. Pure logic is in `domain/CategoryTree.kt` with tests. Reports and budgets still work per category (no parent roll-up yet).
+- Database is now version 8. The 6 to 7 and 7 to 8 migrations are written by hand in `CryoDatabase.build` (Room auto-migrations need a committed schema JSON for both versions and 7.json was never committed).
+- CI: a "Quick compile check" workflow runs when a commit message contains [quick] (compiles app and tests without running them, about 4 minutes). The full test and APK workflow skips those commits.
+
 ## Upstream implementation audit
 
 Verified against the Kotlin source on the fork's base revision:
