@@ -421,8 +421,8 @@ private fun ReceivableCreateSheet(ledger: Ledger, onDismiss: () -> Unit) {
                             startYm = date.key(),
                             accountId = account,
                         )
-                        container.repo.createReceivable(debt, amount, account, date)
-                        container.message("Receivable created")
+                        val undo = container.repo.createReceivable(debt, amount, account, date)
+                        container.message("Receivable created", Res.s(R.string.wallet_desfazer)) { container.repo.undo(undo) }
                     }
                 },
                 enabled = name.isNotBlank() && amount > 0 && accountId != null,
