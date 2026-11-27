@@ -64,13 +64,14 @@ object Forecaster {
         val exclude = HashSet<Long>()
         val excludeIncome = HashSet<Long>()
         for (r in recurrences) if (r.type == TxType.EXPENSE) exclude += r.txIds else excludeIncome += r.txIds
-        val spending = DailySeries.of(l.s.txs, today, SpendingModel.spending(exclude))
-        val income = DailySeries.of(l.s.txs, today, SpendingModel.extraIncome(excludeIncome))
+        val receivableDebtIds = l.s.debts.filter { it.direction == io.github.h3yk0.cryo.data.db.DebtDirection.RECEIVABLE }.mapTo(HashSet()) { it.id }
+        val spending = DailySeries.of(l.s.txs, today, SpendingModel.spending(exclude, receivableDebtIds))
+        val income = DailySeries.of(l.s.txs, today, SpendingModel.extraIncome(excludeIncome, receivableDebtIds))
         val fcVar = Ensemble.forecast(spending, spending.n - 1, remaining)
         val fcInc = Ensemble.forecast(income, income.n - 1, remaining)
         // RF-PRV-10: em quantos dos 3 últimos meses entrou dinheiro avulso (receita sem conta fixa e fora do que se repete).
         val extraMonths = (1..3).count { k ->
-            l.monthTxs(ym.minusMonths(k.toLong())).any { it.type == TxType.INCOME && it.billId == null && it.id !in excludeIncome }
+            l.monthTxs(ym.minusMonths(k.toLong())).any { it.type == TxType.INCOME && it.billId == null && it.id !in excludeIncome && it.debtId !in receivableDebtIds }
         }
         val extraAuto = extraMonths >= 2
         val extraOn = extraIncome ?: extraAuto
