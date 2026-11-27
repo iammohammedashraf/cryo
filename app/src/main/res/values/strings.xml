@@ -5,7 +5,7 @@
     -ar e -iw), com os mesmos marcadores.
 -->
 <resources>
-    <string name="app_name" translatable="false">Cryo</string>
+    <string name="app_name" translatable="false">CyroEG</string>
 
     <!-- Datas (domain/Format.kt) -->
     <string name="date_today">Hoje</string>
