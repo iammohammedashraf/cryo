@@ -360,7 +360,7 @@ fun CryoRoot(openOnStart: String?) {
                     Column {
                         // Modo de teste (modo desenvolvedor): sempre à vista nas abas, para ninguém confundir com os dados de verdade.
                         if (c.sandbox) TestModeStrip()
-                        VoiceTabBar(currentPattern, navigator, onListen = voice.listen, onType = voice.type)
+                        VoiceTabBar(currentPattern, navigator, onListen = { navigator.go(Routes.txNew()) }, onType = voice.type)
                     }
                 }
             },
