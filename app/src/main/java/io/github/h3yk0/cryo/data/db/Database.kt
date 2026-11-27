@@ -201,7 +201,7 @@ class Migration3To4 : AutoMigrationSpec {
         InvestmentYield::class, Goal::class, Bill::class, Budget::class, Debt::class, DebtAdjustment::class,
         BudgetAdjustment::class, NoSpendDay::class, BillSkip::class,
     ],
-    version = 6,
+    version = 7,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2, spec = Migration1To2::class),
@@ -214,6 +214,8 @@ class Migration3To4 : AutoMigrationSpec {
         AutoMigration(from = 4, to = 5),
         // Versão 5 → 6 (Cryo 1.6): os meses pulados das contas fixas (DAD-16, RF-FIX-12). Só cria a tabela nova.
         AutoMigration(from = 5, to = 6),
+        // Personal edition: direction defaults to PAYABLE, preserving every existing debt as-is.
+        AutoMigration(from = 6, to = 7),
     ],
 )
 @TypeConverters(Converters::class)
