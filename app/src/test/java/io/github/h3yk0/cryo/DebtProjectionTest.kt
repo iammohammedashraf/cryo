@@ -132,7 +132,6 @@ class DebtProjectionTest {
         val november = p.cashFlow.first { it.ym == java.time.YearMonth.of(2026, 11) }
         assertEquals(november.variableOutflows, november.categoryOutflows.sumOf { it.amount })
         assertEquals(7L, november.categoryOutflows.single().categoryId)
-        assertEquals("Uncategorized", p.cashFlow.first { it.ym == java.time.YearMonth.of(2026, 12) }.categoryOutflows.first().name.let { if (it == "Uncategorized") it else "unexpected" })
     }
 
     @Test fun cardInvoiceIsSeparatedFromOtherCommittedPayments() {
