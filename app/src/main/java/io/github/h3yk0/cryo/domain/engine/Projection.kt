@@ -20,6 +20,9 @@ import kotlin.math.roundToLong
 data class MonthEnd(val ym: YearMonth, val low: Long, val mid: Long, val high: Long)
 
 /** Month-by-month cash-flow plan derived from the same projection scenarios. */
+data class CategoryCashFlow(val categoryId: Long?, val name: String, val amount: Long)
+
+/** Category split of the variable-spending estimate, allocated using recent transaction mix. */
 data class CashFlowMonth(
     val ym: YearMonth,
     val openingBalance: Long,
@@ -28,6 +31,7 @@ data class CashFlowMonth(
     val committedOutflows: Long,
     val cardOutflows: Long,
     val variableOutflows: Long,
+    val categoryOutflows: List<CategoryCashFlow> = emptyList(),
     val otherOutflows: Long,
     val closingLow: Long,
     val closingMid: Long,
@@ -39,6 +43,7 @@ data class CashFlowMonth(
     val totalOutflows: Long get() = committedOutflows + cardOutflows + variableOutflows + otherOutflows
     val netChange: Long get() = totalInflows - totalOutflows
     val safeToSpend: Long get() = closingMid - reservedNextMonth
+    fun safeToSpend(minimumCashReserve: Long): Long = closingMid - reservedNextMonth - minimumCashReserve.coerceAtLeast(0L)
 }
 
 private enum class FlowBucket { INCOME, OTHER, COMMITTED, CARD, VARIABLE, OTHER_OUT }
@@ -275,6 +280,19 @@ object Projections {
         }?.accountId
         val incomeCounts = incomeAccount == null || inc(incomeAccount)
         val since = today.minusDays(180)
+        val categoryNames = l.s.categories.associate { it.id to it.name }
+        val categoryHistory = LinkedHashMap<Long?, Double>()
+        for (t in l.s.txs) {
+            if (!Recurrences.isVariable(t) || t.id in exclude || t.debtId in receivableDebtIds ||
+                t.date.isBefore(since) || t.date.isAfter(today)) continue
+            val category = t.categoryId
+            categoryHistory[category] = (categoryHistory[category] ?: 0.0) + t.amount.toDouble()
+        }
+        val categoryTotal = categoryHistory.values.sum()
+        val categoryShares = if (categoryTotal > 0.0) categoryHistory.entries
+            .sortedByDescending { it.value }
+            .map { (id, amount) -> Triple(id, id?.let { categoryNames[it] } ?: "Uncategorized", amount / categoryTotal) }
+        else emptyList()
         var onCard = 0.0; var total = 0.0
         val perCard = HashMap<Long, Double>()
         for (t in l.s.txs) {
@@ -378,6 +396,15 @@ object Projections {
                 committedOutflows = committedOut.roundToLong(),
                 cardOutflows = cardOut.roundToLong(),
                 variableOutflows = variableOut.roundToLong(),
+                categoryOutflows = if (categoryShares.isEmpty()) emptyList() else {
+                    val totalVariable = variableOut.roundToLong()
+                    var assigned = 0L
+                    categoryShares.mapIndexed { index, (id, name, share) ->
+                        val amount = if (index == categoryShares.lastIndex) totalVariable - assigned
+                            else (totalVariable * share).roundToLong().also { assigned += it }
+                        CategoryCashFlow(id, name, amount)
+                    }.filter { it.amount > 0L }
+                },
                 otherOutflows = otherOut.roundToLong(),
                 closingLow = monthEnd.low,
                 closingMid = monthEnd.mid,
