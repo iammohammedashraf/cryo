@@ -17,7 +17,7 @@ import java.util.Locale
  * Língua e moeda do app (PRD: RF-LNG-02, RF-MOE-02).
  *
  * Ficam num arquivo próprio, lido na hora de abrir o app (antes de qualquer tela), e fora do backup e da transferência para
- * outro celular: no celular novo, o padrão vem do país dele. Vazio = seguir o celular.
+ * outro celular. Na primeira abertura, o padrão é inglês + EGP; escolhas explícitas (inclusive "seguir o celular") ficam salvas.
  */
 object LocaleSettings {
     private const val FILE = "cryo_locale"
@@ -26,7 +26,21 @@ object LocaleSettings {
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
-    /** Língua escolhida em Ajustes, ou null = a do celular. */
+    /**
+     * Inicializa apenas chaves que nunca foram gravadas. Uma string vazia é uma escolha explícita de "seguir o celular",
+     * portanto não é substituída ao abrir o app nem depois de uma atualização.
+     */
+    private fun ensureFirstRunDefaults(ctx: Context) {
+        val p = prefs(ctx)
+        if (!p.contains(KEY_LANGUAGE) || !p.contains(KEY_CURRENCY)) {
+            p.edit().apply {
+                if (!p.contains(KEY_LANGUAGE)) putString(KEY_LANGUAGE, AppLanguage.EN.tag)
+                if (!p.contains(KEY_CURRENCY)) putString(KEY_CURRENCY, "EGP")
+            }.apply()
+        }
+    }
+
+    /** Língua escolhida em Ajustes, ou null = seguir o celular. */
     fun chosenLanguage(ctx: Context): AppLanguage? = AppLanguage.forTag(prefs(ctx).getString(KEY_LANGUAGE, null))
 
     fun setLanguage(ctx: Context, language: AppLanguage?) {
@@ -49,6 +63,7 @@ object LocaleSettings {
      * ou da Espanha); as traduções usam a pasta da língua (`values-zh-rCN` para o chinês, `values/` para o português).
      */
     fun effective(ctx: Context, system: Locale): Effective {
+        ensureFirstRunDefaults(ctx)
         val language = chosenLanguage(ctx) ?: AppLanguage.forLocale(system)
         // O hebraico chega do Android como "iw": compara pelo código novo (RF-LNG-11).
         val sameLanguage = AppLanguage.languageCode(system) == language.code
