@@ -4,6 +4,7 @@ package io.github.h3yk0.cryo.domain.engine
 
 import io.github.h3yk0.cryo.data.db.CategoryKind
 import io.github.h3yk0.cryo.data.db.CreditCard
+import io.github.h3yk0.cryo.data.db.DebtDirection
 import io.github.h3yk0.cryo.data.db.TxType
 import io.github.h3yk0.cryo.domain.CardMath
 import io.github.h3yk0.cryo.domain.Ledger
@@ -133,7 +134,7 @@ object Projections {
         // vencimento mais perto dele; o que sobra vai para as seguintes e, depois da última, para as anteriores. Antes, um
         // pagamento de março "pagava" a parcela de dezembro (o saldo de dezembro a fevereiro saía maior do que vai ser) e um
         // pagamento depois do fim do período tirava uma parcela de dentro dele. A soma não muda: nada conta duas vezes.
-        for (d in l.activeDebts) {
+        for (d in l.activeDebts.filter { it.direction == DebtDirection.PAYABLE }) {
             val info = l.debtInfo(d)
             if (info.isPaidOff || !info.hasInstallments || info.nextDue == null) continue
             if (d.accountId != null && !inc(d.accountId)) continue
@@ -206,8 +207,13 @@ object Projections {
         val excludeIncome = HashSet<Long>()
         for (r in recurrences) if (r.type == TxType.EXPENSE) exclude += r.txIds else excludeIncome += r.txIds
         val model = SpendingModel.build(l.s.txs, SpendingModel.spending(exclude), end = today, ref = today)
-        val incomeModel = SpendingModel.build(l.s.txs, SpendingModel.extraIncome(excludeIncome), end = today, ref = today)
-        val incomeAccount = l.s.txs.lastOrNull { it.type == TxType.INCOME && it.billId == null && it.id !in excludeIncome }?.accountId
+        val receivableDebtIds = l.s.debts.filter { it.direction == DebtDirection.RECEIVABLE }.mapTo(HashSet()) { it.id }
+        val incomeModel = SpendingModel.build(
+            l.s.txs, SpendingModel.extraIncome(excludeIncome, receivableDebtIds), end = today, ref = today,
+        )
+        val incomeAccount = l.s.txs.lastOrNull {
+            it.type == TxType.INCOME && it.billId == null && it.id !in excludeIncome && it.debtId !in receivableDebtIds
+        }?.accountId
         val incomeCounts = incomeAccount == null || inc(incomeAccount)
         val since = today.minusDays(180)
         var onCard = 0.0; var total = 0.0
