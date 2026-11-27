@@ -41,7 +41,7 @@ class ReceivableBackupTest {
             startYm = 202611,
         )
         val legacyJson = Backup.export(Snapshot(debts = listOf(payable)))
-            .replace(", \"direction\": \"PAYABLE\"", "")
+            .replace(Regex(",\\s*\"direction\": \"PAYABLE\""), "")
 
         val restored = Backup.import(legacyJson).snapshot.debts.single()
 
