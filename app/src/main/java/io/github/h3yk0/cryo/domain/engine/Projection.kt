@@ -114,10 +114,11 @@ object Projections {
         val flowCommittedOut = DoubleArray(h + 2)
         val flowVariableOut = DoubleArray(h + 2)
         val flowOtherOut = DoubleArray(h + 2)
-        fun add(date: LocalDate, v: Double, bucket: FlowBucket = FlowBucket.COMMITTED) {
+        fun add(date: LocalDate, v: Double, bucket: FlowBucket = FlowBucket.COMMITTED, track: Boolean = true) {
             val i = index(date)
             if (i > h) return
             det[i] += v
+            if (!track) return
             when (bucket) {
                 FlowBucket.INCOME -> if (v > 0) flowIncome[i] += v else flowCommittedOut[i] += -v
                 FlowBucket.OTHER -> if (v > 0) flowOtherIn[i] += v else flowOtherOut[i] += -v
@@ -139,8 +140,10 @@ object Projections {
                 TxType.INCOME -> if (inc(t.accountId)) add(t.date, a, if (receivablePrincipal) FlowBucket.OTHER else FlowBucket.INCOME)
                 TxType.INVEST_OUT, TxType.GOAL_OUT, TxType.DEBT_IN -> if (inc(t.accountId)) add(t.date, a, FlowBucket.OTHER)
                 TxType.TRANSFER -> {
-                    if (inc(t.accountId)) add(t.date, -a, FlowBucket.OTHER)
-                    if (inc(t.toAccountId)) add(t.date, a, FlowBucket.OTHER)
+                    val fromIncluded = inc(t.accountId)
+                    val toIncluded = inc(t.toAccountId)
+                    if (fromIncluded) add(t.date, -a, FlowBucket.OTHER, track = !toIncluded)
+                    if (toIncluded) add(t.date, a, FlowBucket.OTHER, track = !fromIncluded)
                 }
             }
         }
@@ -353,12 +356,14 @@ object Projections {
         for (monthEnd in monthEnds) {
             val endIndex = ChronoUnit.DAYS.between(today, minOf(monthEnd.ym.atEndOfMonth(), end)).toInt().coerceIn(0, h)
             var income = 0.0; var otherIn = 0.0; var committedOut = 0.0; var variableOut = 0.0; var otherOut = 0.0
-            for (i in (previousIndex + 1)..endIndex) {
-                income += flowIncome[i]
-                otherIn += flowOtherIn[i]
-                committedOut += flowCommittedOut[i]
-                variableOut += flowVariableOut[i]
-                otherOut += flowOtherOut[i]
+            if (endIndex > previousIndex) {
+                for (i in (previousIndex + 1)..endIndex) {
+                    income += flowIncome[i]
+                    otherIn += flowOtherIn[i]
+                    committedOut += flowCommittedOut[i]
+                    variableOut += flowVariableOut[i]
+                    otherOut += flowOtherOut[i]
+                }
             }
             rawCashFlow += CashFlowMonth(
                 ym = monthEnd.ym,
