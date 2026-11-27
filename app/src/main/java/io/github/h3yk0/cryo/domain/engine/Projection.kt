@@ -388,7 +388,7 @@ object Projections {
         }
         val cashFlow = rawCashFlow.mapIndexed { i, month ->
             val next = rawCashFlow.getOrNull(i + 1)
-            month.copy(reservedNextMonth = next?.let { it.committedOutflows + it.cardOutflows + it.otherOutflows } ?: 0L)
+            month.copy(reservedNextMonth = next?.totalOutflows ?: 0L)
         }
         return Projection(
             start = today, horizonDays = h, startBalance = start, low = low, mid = mid, high = high, monthEnds = monthEnds, cashFlow = cashFlow,
