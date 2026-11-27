@@ -22,6 +22,7 @@ import io.github.h3yk0.cryo.data.db.CategoryKind
 import io.github.h3yk0.cryo.data.db.CreditCard
 import io.github.h3yk0.cryo.data.db.CryoDatabase
 import io.github.h3yk0.cryo.data.db.Debt
+import io.github.h3yk0.cryo.data.db.DebtDirection
 import io.github.h3yk0.cryo.data.db.DebtAdjustment
 import io.github.h3yk0.cryo.data.db.Goal
 import io.github.h3yk0.cryo.data.db.Investment
@@ -482,6 +483,47 @@ class FinanceRepository(private val db: CryoDatabase, scope: CoroutineScope) {
     /* ------------------------------- dívidas ------------------------------ */
 
     suspend fun saveDebt(d: Debt): Long = dao.putDebt(d)
+
+    /**
+     * Registers money lent to another person. The advance reduces account cash and increases the receivable asset;
+     * it is linked to the receivable so reports never treat principal as an expense.
+     */
+    suspend fun createReceivable(d: Debt, lent: Long, accountId: Long, date: LocalDate): Long = db.withTransaction {
+        require(d.direction == DebtDirection.RECEIVABLE) { "A receivable must use RECEIVABLE direction." }
+        require(lent >= 0) { "Lent amount cannot be negative." }
+        val id = dao.putDebt(d)
+        if (lent > 0) {
+            dao.putTx(
+                Tx(
+                    type = TxType.EXPENSE, amount = lent, date = date,
+                    description = d.name, accountId = accountId, debtId = id,
+                ),
+            )
+        }
+        id
+    }
+
+    /** Adds another advance to an existing receivable. */
+    suspend fun lendMore(debt: Debt, amount: Long, accountId: Long, date: LocalDate): Undo {
+        require(debt.direction == DebtDirection.RECEIVABLE) { "Only receivables can receive advances." }
+        require(amount > 0)
+        val t = Tx(
+            type = TxType.EXPENSE, amount = amount, date = date,
+            description = debt.name, accountId = accountId, debtId = debt.id,
+        )
+        return Undo(txs = listOf(t.copy(id = dao.putTx(t))))
+    }
+
+    /** Records a partial or full principal collection without counting it as ordinary income. */
+    suspend fun collectReceivable(debt: Debt, amount: Long, accountId: Long, date: LocalDate): Undo {
+        require(debt.direction == DebtDirection.RECEIVABLE) { "Only receivables can be collected." }
+        require(amount > 0)
+        val t = Tx(
+            type = TxType.INCOME, amount = amount, date = date,
+            description = debt.name, accountId = accountId, debtId = debt.id,
+        )
+        return Undo(txs = listOf(t.copy(id = dao.putTx(t))))
+    }
 
     /** Cadastra a dívida. Se o dinheiro do empréstimo entrou numa conta agora, registra essa entrada. */
     suspend fun createDebt(d: Debt, received: Long, accountId: Long?, date: LocalDate): Long = db.withTransaction {
