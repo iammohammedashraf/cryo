@@ -304,6 +304,7 @@ object Projections {
         val mainCard = perCard.maxByOrNull { it.value }?.key?.let { cardById[it] }
         val cardShare = if (total > 0 && mainCard != null) onCard / total else 0.0
         val dueIdx = IntArray(h + 1) { i -> if (i == 0 || mainCard == null) 0 else index(cardDueDate(mainCard, today.plusDays(i.toLong()))) }
+        val weekdays = IntArray(h + 1) { SpendingModel.weekday(today.plusDays(it.toLong())) }
         // Expected-value daily flows for the planner; balance bands still use all stochastic paths.
         for (i in 1..h) {
             val expectedSpend = if (model.isEmpty) 0.0 else model.level * model.weekdayFactor[weekdays[i]]
@@ -317,8 +318,7 @@ object Projections {
             flowIncome[i] += expectedExtraIncome
         }
         val monthOf = IntArray(h + 1) { i -> val dt = today.plusDays(i.toLong()); (dt.year - today.year) * 12 + dt.monthValue - today.monthValue }
-        val weekdays = IntArray(h + 1) { SpendingModel.weekday(today.plusDays(it.toLong())) }
-
+ 
         val n = scenarios.coerceAtLeast(1)
         val start = l.totalBalance
         val paths = Array(h + 1) { DoubleArray(n) }
