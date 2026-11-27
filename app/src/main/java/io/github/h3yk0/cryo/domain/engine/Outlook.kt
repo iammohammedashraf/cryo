@@ -51,7 +51,8 @@ class SpendingModel private constructor(
         fun weekday(d: LocalDate) = d.dayOfWeek.value - 1
 
         /** Gasto do dia a dia, sem as movimentações de [exclude] (as que são recorrências). */
-        fun spending(exclude: Set<Long>): (Tx) -> Boolean = { Recurrences.isVariable(it) && it.id !in exclude }
+        fun spending(exclude: Set<Long>, receivableDebtIds: Set<Long> = emptySet()): (Tx) -> Boolean =
+            { Recurrences.isVariable(it) && it.id !in exclude && it.debtId !in receivableDebtIds }
 
         /** Entradas avulsas (trabalhos, vendas): não são recorrência nem conta fixa a receber. */
         fun extraIncome(exclude: Set<Long>, receivableDebtIds: Set<Long> = emptySet()): (Tx) -> Boolean =
@@ -194,9 +195,10 @@ object Outlook {
         val exclude = HashSet<Long>()
         val excludeIncome = HashSet<Long>()
         for (r in recurrences) if (r.type == TxType.EXPENSE) exclude += r.txIds else excludeIncome += r.txIds
-        val history = SpendingModel.build(l.s.txs, SpendingModel.spending(exclude), end = ym.atDay(1).minusDays(1), ref = today)
-        // Entradas avulsas (freelas, vendas): aprendidas do histórico até ontem, sorteadas nos dias que faltam.
+        // Principal emprestado não é despesa recorrente nem renda: sai dos dois modelos estatísticos.
         val receivableDebtIds = l.s.debts.filter { it.direction == DebtDirection.RECEIVABLE }.mapTo(HashSet()) { it.id }
+        val history = SpendingModel.build(l.s.txs, SpendingModel.spending(exclude, receivableDebtIds), end = ym.atDay(1).minusDays(1), ref = today)
+        // Entradas avulsas (freelas, vendas): aprendidas do histórico até ontem, sorteadas nos dias que faltam.
         val incomeModel = SpendingModel.build(
             l.s.txs, SpendingModel.extraIncome(excludeIncome, receivableDebtIds), end = today, ref = today,
         )
@@ -204,7 +206,7 @@ object Outlook {
 
         // O que já foi gasto no dia a dia neste mês (sem recorrências), com os extremos cortados pelo limite do histórico.
         val cur = DoubleArray(d + 1)
-        for (t in l.monthTxs(ym)) if (Recurrences.isVariable(t) && t.id !in exclude && !t.date.isAfter(today)) cur[t.date.dayOfMonth] += t.amount.toDouble()
+        for (t in l.monthTxs(ym)) if (Recurrences.isVariable(t) && t.id !in exclude && t.debtId !in receivableDebtIds && !t.date.isAfter(today)) cur[t.date.dayOfMonth] += t.amount.toDouble()
         val cap = if (hasHistory) maxOf(history.cap, 1.0) else Double.MAX_VALUE
         var sCur = 0.0; var eCur = 0.0
         for (day in 1..d) {
@@ -216,7 +218,7 @@ object Outlook {
         val level = lambda * levelCur + (1 - lambda) * history.level
 
         // Sem histórico, o próprio mês é o histórico.
-        val model = if (hasHistory) history else SpendingModel.build(l.s.txs, SpendingModel.spending(exclude), end = today, ref = today, minStart = ym.atDay(1))
+        val model = if (hasHistory) history else SpendingModel.build(l.s.txs, SpendingModel.spending(exclude, receivableDebtIds), end = today, ref = today, minStart = ym.atDay(1))
         val scale = when {
             model.isEmpty || model.level <= 0.0 -> 0.0
             hasHistory -> level / model.level
