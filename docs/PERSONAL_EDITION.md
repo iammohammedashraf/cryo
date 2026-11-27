@@ -142,3 +142,14 @@ Still outstanding: receivable-specific list/detail/editor screens, collection UI
 The Debt screen now has a separate **Money owed to me** section. It supports creating a receivable with the initial amount lent, choosing the source account and date, recording additional advances, and recording partial or full collections into an account. Fully collected receivables remain visible as settled records. Creating a receivable can be undone, and collections are validated against the balance on the selected transaction date to prevent over-collection.
 
 The receivables flow is currently available from the Debt list. A dedicated receivable detail/edit screen, richer receivable history presentation, translations through all supported locales, and build/test verification remain outstanding. The existing payable debt editor and payoff planner remain payable-only.
+
+
+## Rolling three-month cash-flow planner
+
+The Insights screen now includes a three-month cash-flow plan sourced from the existing projection engine. Each month shows opening balance, expected ordinary income, other cash inflows (such as receivable collections and borrowing), committed payments, day-to-day spending, other outflows (such as lending advances and savings/investment transfers), and the projected closing balance range (P10/P50/P90).
+
+Opening balances roll forward from the preceding month's median projected close. The safe-to-spend estimate subtracts the following month's known scheduled commitments and other scheduled outflows from the projected closing balance. It does not yet apply a user-configurable emergency cash buffer; this should be added before treating the figure as a personal spending limit.
+
+Receivable principal remains separate from ordinary income and expense: advances are classified as other cash outflows, collections as other cash inflows, and receivable principal is excluded from the statistical variable-spending and irregular-income models. This preserves cash-balance effects without distorting earnings or spending reports.
+
+The planner is currently visible in Insights when the current month is selected. It uses expected-value estimates for variable spending and irregular income, while the closing balance range comes from the engine's stochastic projection. It is a forecast, not a guarantee. UI localization, more detailed category-level forecast breakdowns, configurable reserve/buffer, and build/test verification remain in progress.
