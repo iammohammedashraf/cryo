@@ -703,6 +703,7 @@ fun CategoryEditorScreen(id: Long?, kindArg: CategoryKind) {
         IconChooser(DefaultData.categoryIcons, icon, Color(color)) { icon = it }
         FieldLabel(Res.s(R.string.wallet_cor))
         ColorChooser(color) { color = it }
+        ParentPicker(l.s.categories, existing, parentId) { parentId = it }
         FieldLabel(Res.s(R.string.settings_palavras_chave_registro_rapido))
         OutlinedTextField(
             keywords, { keywords = it }, modifier = Modifier.fillMaxWidth(), minLines = 3,
