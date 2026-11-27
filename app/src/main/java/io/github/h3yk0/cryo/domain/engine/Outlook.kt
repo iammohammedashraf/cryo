@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Hanry Franco
 package io.github.h3yk0.cryo.domain.engine
 
+import io.github.h3yk0.cryo.data.db.DebtDirection
 import io.github.h3yk0.cryo.data.db.Tx
 import io.github.h3yk0.cryo.data.db.TxType
 import io.github.h3yk0.cryo.domain.Ledger
@@ -53,7 +54,8 @@ class SpendingModel private constructor(
         fun spending(exclude: Set<Long>): (Tx) -> Boolean = { Recurrences.isVariable(it) && it.id !in exclude }
 
         /** Entradas avulsas (trabalhos, vendas): não são recorrência nem conta fixa a receber. */
-        fun extraIncome(exclude: Set<Long>): (Tx) -> Boolean = { it.type == TxType.INCOME && it.billId == null && it.id !in exclude }
+        fun extraIncome(exclude: Set<Long>, receivableDebtIds: Set<Long> = emptySet()): (Tx) -> Boolean =
+            { it.type == TxType.INCOME && it.billId == null && it.id !in exclude && it.debtId !in receivableDebtIds }
 
         /** Monta o modelo com o que [include] escolhe, de [start] a [end] (no máximo um ano). */
         fun build(txs: List<Tx>, include: (Tx) -> Boolean, end: LocalDate, ref: LocalDate, minStart: LocalDate? = null): SpendingModel {
@@ -194,7 +196,10 @@ object Outlook {
         for (r in recurrences) if (r.type == TxType.EXPENSE) exclude += r.txIds else excludeIncome += r.txIds
         val history = SpendingModel.build(l.s.txs, SpendingModel.spending(exclude), end = ym.atDay(1).minusDays(1), ref = today)
         // Entradas avulsas (freelas, vendas): aprendidas do histórico até ontem, sorteadas nos dias que faltam.
-        val incomeModel = SpendingModel.build(l.s.txs, SpendingModel.extraIncome(excludeIncome), end = today, ref = today)
+        val receivableDebtIds = l.s.debts.filter { it.direction == DebtDirection.RECEIVABLE }.mapTo(HashSet()) { it.id }
+        val incomeModel = SpendingModel.build(
+            l.s.txs, SpendingModel.extraIncome(excludeIncome, receivableDebtIds), end = today, ref = today,
+        )
         val hasHistory = history.historyDays >= 28 && !history.isEmpty
 
         // O que já foi gasto no dia a dia neste mês (sem recorrências), com os extremos cortados pelo limite do histórico.
