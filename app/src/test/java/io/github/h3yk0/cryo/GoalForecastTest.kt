@@ -27,7 +27,7 @@ class GoalForecastTest {
     /** Uma projeção em que o saldo cresce [perMonth] por mês (por dia, proporcional). */
     private fun projection(perMonth: Long, days: Int = 406): Projection {
         val mid = (0..days).map { i -> 100_000L + (perMonth * i / 30.4375).toLong() }
-        return Projection(today, days, 100_000L, mid, mid, mid, emptyList(), today, mid.min(), 0.0, null, 1, Certainty.HIGH)
+        return Projection(today, days, 100_000L, mid, mid, mid, emptyList(), emptyList(), today, mid.min(), 0.0, null, 1, Certainty.HIGH)
     }
 
     private fun ledger(vararg goals: Goal, saved: Map<Long, Long> = emptyMap()) = Ledger(
