@@ -322,7 +322,7 @@ fun <T> Segmented(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> 
 @Composable
 fun ColorChooser(selected: Int, onSelect: (Int) -> Unit) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Palette.colors.forEachIndexed { i, c ->
+        HexField(selected, onSelect); Palette.colors.forEachIndexed { i, c ->
             val sel = c == selected
             Box(
                 Modifier
