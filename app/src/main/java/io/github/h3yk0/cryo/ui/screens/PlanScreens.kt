@@ -646,6 +646,7 @@ private fun BillsTab(l: Ledger) {
                 Dates.monthYear(ym, l.today), { ymKey = ym.minusMonths(1).key() }, { ymKey = ym.plusMonths(1).key() },
             )
         }
+        item { Gam3yaRow(l) }
         if (statuses.isEmpty() && installments.isEmpty()) {
             item {
                 EmptyState(
