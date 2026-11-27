@@ -138,7 +138,7 @@ object Projections {
             val receivablePrincipal = t.debtId?.let { id -> l.debt[id]?.direction == DebtDirection.RECEIVABLE } == true
             when (t.type) {
                 TxType.EXPENSE -> if (inc(t.accountId)) add(t.date, -a, if (receivablePrincipal) FlowBucket.OTHER_OUT else FlowBucket.COMMITTED)
-                TxType.CARD_PAYMENT -> if (inc(t.accountId)) add(t.date, -a)
+                TxType.CARD_PAYMENT -> if (inc(t.accountId)) add(t.date, -a, FlowBucket.CARD)
                 TxType.INVEST_IN, TxType.GOAL_IN -> if (inc(t.accountId)) add(t.date, -a, FlowBucket.OTHER_OUT)
                 TxType.INCOME -> if (inc(t.accountId)) add(t.date, a, if (receivablePrincipal) FlowBucket.OTHER else FlowBucket.INCOME)
                 TxType.INVEST_OUT, TxType.GOAL_OUT, TxType.DEBT_IN -> if (inc(t.accountId)) add(t.date, a, FlowBucket.OTHER)
