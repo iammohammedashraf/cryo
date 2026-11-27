@@ -123,3 +123,15 @@ The current debt UI's form and repayment sheet are tightly coupled to payable se
 
 **Not yet implemented:** receivable creation/collection actions, direction-aware debt math, cash-flow classification, net-worth treatment, forecast integration, and receivable-specific screens/reminders. A receivable imported into this intermediate build is stored, but the current payable-only UI/domain logic is not yet ready to manage it. Do not use this intermediate build for live receivable tracking. Build and migration tests have not yet been run.
 
+## Implementation progress: receivable accounting
+
+The receivable accounting layer is now implemented on the personal branch:
+
+- Debt balance math is direction-aware: payable repayments reduce liabilities; receivable collections reduce assets; additional advances increase receivables.
+- Repository operations now support creating a receivable with an initial cash advance, recording additional lending, and recording partial/full collections.
+- Lending and collections remain linked to the receivable and affect account cash, but principal is excluded from ordinary income/expense, category, and daily-expense reporting.
+- Net worth adds outstanding receivables as assets while the existing payable overview remains limited to liabilities.
+- Outlook and the long-range projection exclude receivable collections from statistical extra-income assumptions and do not schedule receivables as payable instalments.
+- A ledger regression test covers cash balances, outstanding receivables, income/expense classification, net worth, and payable totals.
+
+Still outstanding: receivable-specific list/detail/editor screens, collection UI, reminder behavior, and a full end-to-end test/build. The new repository operations are not yet exposed through the app UI, so this is not yet a user-ready receivables feature.
