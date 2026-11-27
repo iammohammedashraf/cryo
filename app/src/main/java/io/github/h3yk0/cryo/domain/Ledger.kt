@@ -12,6 +12,7 @@ import io.github.h3yk0.cryo.data.db.Category
 import io.github.h3yk0.cryo.data.db.CategoryKind
 import io.github.h3yk0.cryo.data.db.CreditCard
 import io.github.h3yk0.cryo.data.db.Debt
+import io.github.h3yk0.cryo.data.db.DebtDirection
 import io.github.h3yk0.cryo.data.db.DebtAdjustment
 import io.github.h3yk0.cryo.data.db.Goal
 import io.github.h3yk0.cryo.data.db.Investment
@@ -302,8 +303,26 @@ class Ledger(val s: Snapshot, val today: LocalDate) {
             when (it) { is Tx -> it.date; is DebtAdjustment -> it.date; else -> LocalDate.MIN }
         }
 
+    /** Outstanding money owed to the user; treated as an asset, not income. */
+    val receivableTotal: Long by lazy {
+        activeDebts.asSequence()
+            .filter { it.direction == DebtDirection.RECEIVABLE }
+            .map { debtInfo(it) }
+            .filter { !it.isPaidOff }
+            .sumOf { it.remaining }
+    }
+
+    val receivableOpen: List<DebtInfo> by lazy {
+        activeDebts.asSequence()
+            .filter { it.direction == DebtDirection.RECEIVABLE }
+            .map { debtInfo(it) }
+            .filter { !it.isPaidOff }
+            .sortedBy { it.nextDue ?: LocalDate.MAX }
+            .toList()
+    }
+
     val debtOverview: DebtOverview by lazy {
-        val infos = activeDebts.map { debtInfo(it) }
+        val infos = activeDebts.filter { it.direction == DebtDirection.PAYABLE }.map { debtInfo(it) }
         val open = infos.filter { !it.isPaidOff }
         val ends = open.map { it.payoffYm }
         DebtOverview(
@@ -325,10 +344,14 @@ class Ledger(val s: Snapshot, val today: LocalDate) {
         if (months.isEmpty()) monthSummary(today.ym()).income else months.sum() / months.size
     }
 
-    /** Patrimônio: contas + investimentos + caixinhas − cartões − dívidas. */
+    /** Net worth includes receivables as assets and payables as liabilities. */
     val netWorth: Long by lazy {
-        totalBalance + totalInvestments + totalGoals - s.cards.sumOf { cardOutstanding(it.id) } - totalDebts
+        totalBalance + totalInvestments + totalGoals + receivableTotal -
+            s.cards.sumOf { cardOutstanding(it.id) } - totalDebts
     }
+
+    private fun isReceivablePrincipal(t: Tx): Boolean =
+        t.debtId?.let { debt[it]?.direction == DebtDirection.RECEIVABLE } == true
 
     /* --------------------------- totais do mês -------------------------- */
 
@@ -345,8 +368,8 @@ class Ledger(val s: Snapshot, val today: LocalDate) {
         for (t in monthTxs(ym)) {
             if (untilDay != null && t.date.dayOfMonth > untilDay) continue
             when (t.type) {
-                TxType.INCOME -> inc += t.amount
-                TxType.EXPENSE -> exp += t.amount
+                TxType.INCOME -> if (!isReceivablePrincipal(t)) inc += t.amount
+                TxType.EXPENSE -> if (!isReceivablePrincipal(t)) exp += t.amount
                 TxType.INVEST_IN -> inv += t.amount
                 TxType.INVEST_OUT -> inv -= t.amount
                 TxType.GOAL_IN -> sav += t.amount
@@ -361,18 +384,24 @@ class Ledger(val s: Snapshot, val today: LocalDate) {
     fun byCategory(ym: YearMonth, kind: CategoryKind, untilDay: Int? = null): List<CategoryTotal> {
         val type = if (kind == CategoryKind.EXPENSE) TxType.EXPENSE else TxType.INCOME
         return monthTxs(ym)
-            .filter { it.type == type && (untilDay == null || it.date.dayOfMonth <= untilDay) }
+            .filter {
+                it.type == type && !isReceivablePrincipal(it) &&
+                    (untilDay == null || it.date.dayOfMonth <= untilDay)
+            }
             .groupBy { it.categoryId }
             .map { (id, list) -> CategoryTotal(id?.let { category[it] }, list.sumOf { it.amount }) }
             .sortedByDescending { it.total }
     }
 
     fun categorySpent(ym: YearMonth, categoryId: Long): Long =
-        monthTxs(ym).filter { it.type == TxType.EXPENSE && it.categoryId == categoryId }.sumOf { it.amount }
+        monthTxs(ym).filter {
+            it.type == TxType.EXPENSE && !isReceivablePrincipal(it) && it.categoryId == categoryId
+        }.sumOf { it.amount }
 
     fun dailyExpenses(ym: YearMonth): LongArray {
         val arr = LongArray(ym.lengthOfMonth() + 1)
-        monthTxs(ym).filter { it.type == TxType.EXPENSE }.forEach { arr[it.date.dayOfMonth] += it.amount }
+        monthTxs(ym).filter { it.type == TxType.EXPENSE && !isReceivablePrincipal(it) }
+            .forEach { arr[it.date.dayOfMonth] += it.amount }
         return arr
     }
 
