@@ -334,7 +334,7 @@ suspend fun saveDraft(d: TxDraft, repo: FinanceRepository, l: Ledger): SaveResul
         val added = if (d.type == TxType.EXPENSE) (if (cardId != null && o == null && d.installments > 1) CardMath.split(d.amount, d.installments).first() else d.amount - if (o != null && o.categoryId == d.categoryId && o.type == TxType.EXPENSE) o.amount else 0) else 0L
         momentAfterSave(d, l, added, isNew = o == null)
     }.getOrNull()
-    return SaveResult(alert, undo, summary, moment)
+    return SaveResult(alert, { undo(); feeTx?.let { repo.deleteTx(it) } }, summary, moment)
 }
 
 /**
