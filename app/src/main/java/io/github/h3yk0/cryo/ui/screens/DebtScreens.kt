@@ -418,7 +418,7 @@ private fun ReceivableCreateSheet(ledger: Ledger, onDismiss: () -> Unit) {
                             direction = DebtDirection.RECEIVABLE,
                             color = Palette.pick(ledger.s.debts.size * 3 + 2),
                             initialBalance = 0,
-                            startYm = date.key(),
+                            startYm = date.year * 100 + date.monthValue,
                             accountId = account,
                         )
                         val undo = container.repo.createReceivable(debt, amount, account, date)
