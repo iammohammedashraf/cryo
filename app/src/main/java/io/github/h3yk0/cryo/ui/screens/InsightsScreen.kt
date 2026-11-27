@@ -225,8 +225,10 @@ private fun ThreeMonthPlanCard(months: List<io.github.h3yk0.cryo.domain.engine.C
                 PlanLine("Opening balance", month.openingBalance, hide)
                 PlanLine("Expected income", month.income, hide, CryoTheme.colors.income)
                 if (month.otherInflows != 0L) PlanLine("Other cash inflows (collections / borrowing)", month.otherInflows, hide)
-                PlanLine("Committed payments", -month.committedOutflows, hide, CryoTheme.colors.expense)
+                PlanLine("Bills & debt instalments", -month.committedOutflows, hide, CryoTheme.colors.expense)
+                if (month.cardOutflows != 0L) PlanLine("Credit-card bills & instalments", -month.cardOutflows, hide, CryoTheme.colors.expense)
                 PlanLine("Day-to-day spending", -month.variableOutflows, hide, CryoTheme.colors.expense)
+                PlanLine("Expected net cash flow", month.netChange, hide, if (month.netChange >= 0) CryoTheme.colors.income else CryoTheme.colors.expense)
                 if (month.otherOutflows != 0L) PlanLine("Lending, savings and investments", -month.otherOutflows, hide)
                 Spacer(Modifier.height(6.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
