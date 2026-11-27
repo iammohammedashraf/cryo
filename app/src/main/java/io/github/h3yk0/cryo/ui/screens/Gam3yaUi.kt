@@ -60,7 +60,7 @@ fun Gam3yaRow(l: Ledger) {
                 OutlinedTextField(turn, { turn = it.filter(Char::isDigit).take(3) }, label = { Text("Your turn (month number)") }, singleLine = true, keyboardOptions = number, modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(day, { day = it.filter(Char::isDigit).take(2) }, label = { Text("Payment day of month") }, singleLine = true, keyboardOptions = number, modifier = Modifier.fillMaxWidth())
                 if (ok) Text("You receive " + Money.format(Gam3ya.payout(monthly, m)) + " in month " + t, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
-                Button(
+                CryoButton(
                     onClick = {
                         val start = l.today.year * 100 + l.today.monthValue
                         val bills = Gam3ya.bills(name.trim().ifEmpty { "Gam3ya" }, monthly, m, t, start, d)
