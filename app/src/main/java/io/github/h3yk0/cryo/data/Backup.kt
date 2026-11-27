@@ -250,7 +250,7 @@ object Backup {
             categories = root.getJSONArray("categories").mapObj {
                 Category(
                     id = it.getLong("id"), name = it.getString("name"), kind = CategoryKind.valueOf(it.getString("kind")),
-                    icon = it.getString("icon"), color = it.getInt("color"), keywords = it.optString("keywords"),
+                    icon = it.getString("icon"), color = it.getInt("color"), keywords = it.optString("keywords"), parentId = if (it.has("parentId") && !it.isNull("parentId")) it.getLong("parentId") else null,
                     archived = it.optBoolean("archived"), sortOrder = it.optInt("sortOrder"),
                 )
             },
