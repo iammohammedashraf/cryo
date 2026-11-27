@@ -86,7 +86,7 @@ class TestApp : Application() {
     private lateinit var systemBase: Context
     override fun attachBaseContext(base: Context) {
         systemBase = base
-        super.attachBaseContext(LocaleSettings.wrap(base))
+        val p = base.getSharedPreferences("cryo_locale", Context.MODE_PRIVATE); if (!p.contains("language") && !p.contains("currency")) { p.edit().putString("language", "").putString("currency", "").commit() }; super.attachBaseContext(LocaleSettings.wrap(base))
     }
     override fun onCreate() {
         super.onCreate()
