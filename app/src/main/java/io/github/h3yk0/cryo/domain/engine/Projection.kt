@@ -26,6 +26,7 @@ data class CashFlowMonth(
     val income: Long,
     val otherInflows: Long,
     val committedOutflows: Long,
+    val cardOutflows: Long,
     val variableOutflows: Long,
     val otherOutflows: Long,
     val closingLow: Long,
@@ -35,12 +36,12 @@ data class CashFlowMonth(
     val reservedNextMonth: Long = 0,
 ) {
     val totalInflows: Long get() = income + otherInflows
-    val totalOutflows: Long get() = committedOutflows + variableOutflows + otherOutflows
+    val totalOutflows: Long get() = committedOutflows + cardOutflows + variableOutflows + otherOutflows
     val netChange: Long get() = totalInflows - totalOutflows
     val safeToSpend: Long get() = closingMid - reservedNextMonth
 }
 
-private enum class FlowBucket { INCOME, OTHER, COMMITTED, VARIABLE, OTHER_OUT }
+private enum class FlowBucket { INCOME, OTHER, COMMITTED, CARD, VARIABLE, OTHER_OUT }
 
 /**
  * RF-MOT-04: o saldo das contas (as que entram no total) dia a dia nos próximos meses. Índice 0 = hoje.
@@ -112,6 +113,7 @@ object Projections {
         val flowIncome = DoubleArray(h + 2)
         val flowOtherIn = DoubleArray(h + 2)
         val flowCommittedOut = DoubleArray(h + 2)
+        val flowCardOut = DoubleArray(h + 2)
         val flowVariableOut = DoubleArray(h + 2)
         val flowOtherOut = DoubleArray(h + 2)
         fun add(date: LocalDate, v: Double, bucket: FlowBucket = FlowBucket.COMMITTED, track: Boolean = true) {
@@ -123,6 +125,7 @@ object Projections {
                 FlowBucket.INCOME -> if (v > 0) flowIncome[i] += v else flowCommittedOut[i] += -v
                 FlowBucket.OTHER -> if (v > 0) flowOtherIn[i] += v else flowOtherOut[i] += -v
                 FlowBucket.COMMITTED -> if (v > 0) flowIncome[i] += v else flowCommittedOut[i] += -v
+                FlowBucket.CARD -> if (v > 0) flowIncome[i] += v else flowCardOut[i] += -v
                 FlowBucket.VARIABLE -> if (v < 0) flowVariableOut[i] += -v else flowIncome[i] += v
                 FlowBucket.OTHER_OUT -> if (v < 0) flowOtherOut[i] += -v else flowOtherIn[i] += v
             }
@@ -156,7 +159,7 @@ object Projections {
                 val inv = l.invoice(c, ym)
                 if (inv.remaining <= 0 || inv.due.isAfter(end)) continue
                 if (inv.due.isBefore(today.minusDays(OLD_INVOICE_DAYS))) continue
-                add(inv.due, -inv.remaining.toDouble(), FlowBucket.COMMITTED)
+                add(inv.due, -inv.remaining.toDouble(), FlowBucket.CARD)
             }
         }
         fun cardDueDate(c: CreditCard, purchase: LocalDate) = CardMath.dueDate(c, CardMath.invoiceFor(c, purchase))
@@ -171,7 +174,7 @@ object Projections {
                 val sign = if (b.kind == CategoryKind.INCOME) 1.0 else -1.0
                 val card = b.cardId?.let { cardById[it] }
                 when {
-                    card != null && b.kind == CategoryKind.EXPENSE -> add(cardDueDate(card, maxOf(bs.due, today.plusDays(1))), -b.amount.toDouble())
+                    card != null && b.kind == CategoryKind.EXPENSE -> add(cardDueDate(card, maxOf(bs.due, today.plusDays(1))), -b.amount.toDouble(), FlowBucket.CARD)
                     b.cardId != null -> {}
                     b.accountId == null || inc(b.accountId) -> add(bs.due, sign * b.amount, if (b.kind == CategoryKind.INCOME) FlowBucket.INCOME else FlowBucket.COMMITTED)
                 }
@@ -253,6 +256,7 @@ object Projections {
             if (recIdx[i] in 1..h) {
                 val expectedAmount = recAmt[i] * e.probability
                 if (expectedAmount > 0) flowIncome[recIdx[i]] += expectedAmount
+                else if (r.cardId != null) flowCardOut[recIdx[i]] += -expectedAmount
                 else flowCommittedOut[recIdx[i]] += -expectedAmount
             }
         }
@@ -355,12 +359,13 @@ object Projections {
         var opening = start
         for (monthEnd in monthEnds) {
             val endIndex = ChronoUnit.DAYS.between(today, minOf(monthEnd.ym.atEndOfMonth(), end)).toInt().coerceIn(0, h)
-            var income = 0.0; var otherIn = 0.0; var committedOut = 0.0; var variableOut = 0.0; var otherOut = 0.0
+            var income = 0.0; var otherIn = 0.0; var committedOut = 0.0; var cardOut = 0.0; var variableOut = 0.0; var otherOut = 0.0
             if (endIndex > previousIndex) {
                 for (i in (previousIndex + 1)..endIndex) {
                     income += flowIncome[i]
                     otherIn += flowOtherIn[i]
                     committedOut += flowCommittedOut[i]
+                    cardOut += flowCardOut[i]
                     variableOut += flowVariableOut[i]
                     otherOut += flowOtherOut[i]
                 }
@@ -371,6 +376,7 @@ object Projections {
                 income = income.roundToLong(),
                 otherInflows = otherIn.roundToLong(),
                 committedOutflows = committedOut.roundToLong(),
+                cardOutflows = cardOut.roundToLong(),
                 variableOutflows = variableOut.roundToLong(),
                 otherOutflows = otherOut.roundToLong(),
                 closingLow = monthEnd.low,
@@ -382,7 +388,7 @@ object Projections {
         }
         val cashFlow = rawCashFlow.mapIndexed { i, month ->
             val next = rawCashFlow.getOrNull(i + 1)
-            month.copy(reservedNextMonth = next?.let { it.committedOutflows + it.otherOutflows } ?: 0L)
+            month.copy(reservedNextMonth = next?.let { it.committedOutflows + it.cardOutflows + it.otherOutflows } ?: 0L)
         }
         return Projection(
             start = today, horizonDays = h, startBalance = start, low = low, mid = mid, high = high, monthEnds = monthEnds, cashFlow = cashFlow,
