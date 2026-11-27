@@ -70,6 +70,8 @@ data class AppSettings(
     val lastTxDate: LocalDate? = null,
     /** RF-ANA-09 (1.7): a vista do fluxo do dinheiro em Análises (0 = Barras, 1 = Funil); a escolha fica guardada (PRI-09). */
     val flowView: Int = 0,
+    /** Minimum cash balance kept untouched when calculating planner safe-to-spend, in cents. */
+    val minimumCashReserve: Long = 0,
     /** RF-BLQ-02 (1.7, LA2): segundos fora do app até pedir o desbloqueio de novo (0 = na hora; `LockRules.CHOICES`). */
     val lockAfter: Int = io.github.h3yk0.cryo.domain.LockRules.DEFAULT,
     /** RF-BLQ-07 (1.7, LA2 e LA6): o modo privacidade (prints e gravações pretos), só com o bloqueio ligado. */
@@ -105,6 +107,7 @@ class SettingsRepository(context: Context, sandbox: Boolean = false) {
         val avatarColor = intPreferencesKey("avatar_color")
         val lastTxDate = longPreferencesKey("last_tx_date")
         val flowView = intPreferencesKey("flow_view")
+        val minimumCashReserve = longPreferencesKey("minimum_cash_reserve")
         val lockAfter = intPreferencesKey("lock_after")
         val privacy = booleanPreferencesKey("privacy")
     }
@@ -123,6 +126,7 @@ class SettingsRepository(context: Context, sandbox: Boolean = false) {
             avatarColor = p[K.avatarColor] ?: 0,
             lastTxDate = p[K.lastTxDate]?.let { runCatching { LocalDate.ofEpochDay(it) }.getOrNull() },
             flowView = (p[K.flowView] ?: 0).coerceIn(0, 1),
+            minimumCashReserve = (p[K.minimumCashReserve] ?: 0L).coerceIn(0L, io.github.h3yk0.cryo.domain.Money.MAX_CENTS),
             lockAfter = io.github.h3yk0.cryo.domain.LockRules.normalize(p[K.lockAfter] ?: io.github.h3yk0.cryo.domain.LockRules.DEFAULT),
             privacyMode = p[K.privacy] ?: false,
             layouts = p.asMap().entries
@@ -142,6 +146,7 @@ class SettingsRepository(context: Context, sandbox: Boolean = false) {
     suspend fun setReminders(v: Boolean) = store.edit { it[K.reminders] = v }
     suspend fun setLastTxDate(d: LocalDate) = store.edit { it[K.lastTxDate] = d.toEpochDay() }
     suspend fun setFlowView(v: Int) = store.edit { it[K.flowView] = v.coerceIn(0, 1) }
+    suspend fun setMinimumCashReserve(v: Long) = store.edit { it[K.minimumCashReserve] = v.coerceIn(0L, io.github.h3yk0.cryo.domain.Money.MAX_CENTS) }
     suspend fun setLockAfter(seconds: Int) = store.edit { it[K.lockAfter] = io.github.h3yk0.cryo.domain.LockRules.normalize(seconds) }
     suspend fun setPrivacyMode(v: Boolean) = store.edit { it[K.privacy] = v }
 
