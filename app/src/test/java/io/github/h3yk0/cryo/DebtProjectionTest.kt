@@ -117,9 +117,22 @@ class DebtProjectionTest {
         assertEquals(100000L, november.openingBalance)
         assertEquals(100000L, november.closingMid)
         assertEquals(50000L, november.safeToSpend)
+        assertEquals(30000L, november.safeToSpend(20000L))
         assertEquals(november.closingMid, december.openingBalance)
         assertEquals(50000L, december.committedOutflows)
         assertEquals(50000L, december.closingMid)
+    }
+
+    @Test fun categoryForecastSplitsVariableSpendingAndAddsUpToMonthlyEstimate() {
+        val recent = Tx(
+            id = 40, type = TxType.EXPENSE, amount = 10000, date = d(20, 11),
+            description = "Groceries", accountId = 1, categoryId = 7,
+        )
+        val p = project(listOf(recent))
+        val november = p.cashFlow.first { it.ym == java.time.YearMonth.of(2026, 11) }
+        assertEquals(november.variableOutflows, november.categoryOutflows.sumOf { it.amount })
+        assertEquals(7L, november.categoryOutflows.single().categoryId)
+        assertEquals("Uncategorized", p.cashFlow.first { it.ym == java.time.YearMonth.of(2026, 12) }.categoryOutflows.first().name.let { if (it == "Uncategorized") it else "unexpected" })
     }
 
     @Test fun cardInvoiceIsSeparatedFromOtherCommittedPayments() {
