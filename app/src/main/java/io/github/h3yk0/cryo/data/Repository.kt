@@ -30,6 +30,7 @@ import io.github.h3yk0.cryo.data.db.InvestmentYield
 import io.github.h3yk0.cryo.data.db.Tx
 import io.github.h3yk0.cryo.data.db.TxType
 import io.github.h3yk0.cryo.domain.CardMath
+import io.github.h3yk0.cryo.domain.DebtMath
 import io.github.h3yk0.cryo.domain.Money
 import io.github.h3yk0.cryo.domain.Snapshot
 import io.github.h3yk0.cryo.domain.debtCategory
@@ -515,14 +516,20 @@ class FinanceRepository(private val db: CryoDatabase, scope: CoroutineScope) {
     }
 
     /** Records a partial or full principal collection without counting it as ordinary income. */
-    suspend fun collectReceivable(debt: Debt, amount: Long, accountId: Long, date: LocalDate): Undo {
+    suspend fun collectReceivable(debt: Debt, amount: Long, accountId: Long, date: LocalDate): Undo = db.withTransaction {
         require(debt.direction == DebtDirection.RECEIVABLE) { "Only receivables can be collected." }
         require(amount > 0)
+        val stored = dao.debtsOnce().firstOrNull { it.id == debt.id }
+            ?: error("Receivable no longer exists.")
+        require(stored.direction == DebtDirection.RECEIVABLE) { "Only receivables can be collected." }
+        val today = LocalDate.now()
+        val info = DebtMath.info(stored, dao.txsOnce().filter { it.debtId == stored.id }, dao.debtAdjustmentsOnce().filter { it.debtId == stored.id }, today)
+        require(amount <= info.remaining) { "Collection cannot exceed the outstanding receivable." }
         val t = Tx(
             type = TxType.INCOME, amount = amount, date = date,
-            description = debt.name, accountId = accountId, debtId = debt.id,
+            description = stored.name, accountId = accountId, debtId = stored.id,
         )
-        return Undo(txs = listOf(t.copy(id = dao.putTx(t))))
+        Undo(txs = listOf(t.copy(id = dao.putTx(t))))
     }
 
     /** Cadastra a dívida. Se o dinheiro do empréstimo entrou numa conta agora, registra essa entrada. */
