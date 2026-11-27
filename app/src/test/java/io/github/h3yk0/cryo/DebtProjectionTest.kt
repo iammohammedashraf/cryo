@@ -4,6 +4,7 @@ package io.github.h3yk0.cryo
 
 import io.github.h3yk0.cryo.data.db.Account
 import io.github.h3yk0.cryo.data.db.Debt
+import io.github.h3yk0.cryo.data.db.DebtDirection
 import io.github.h3yk0.cryo.data.db.Tx
 import io.github.h3yk0.cryo.data.db.TxType
 import io.github.h3yk0.cryo.domain.Ledger
@@ -106,6 +107,35 @@ class DebtProjectionTest {
         assertEquals(100000L, p.at(d(5, 12)))
         assertEquals(50000L, p.at(d(10, 1)))
         assertEquals(50000L, p.mid[p.horizonDays])
+    }
+
+    @Test fun cashFlowPlanKeepsOpeningBalancesContinuousAndReservesNextMonth() {
+        val p = project(emptyList())
+        val november = p.cashFlow.first { it.ym == java.time.YearMonth.of(2026, 11) }
+        val december = p.cashFlow.first { it.ym == java.time.YearMonth.of(2026, 12) }
+        assertEquals(100000L, november.openingBalance)
+        assertEquals(100000L, november.closingMid)
+        assertEquals(50000L, november.safeToSpend)
+        assertEquals(november.closingMid, december.openingBalance)
+        assertEquals(50000L, december.committedOutflows)
+        assertEquals(50000L, december.closingMid)
+    }
+
+    @Test fun receivableAdvanceIsShownAsOtherCashOutflowNotAnExpenseCommitment() {
+        val receivable = Debt(
+            id = 2, name = "Friend", direction = DebtDirection.RECEIVABLE,
+            color = 0, initialBalance = 0, startYm = 202612, accountId = 1,
+        )
+        val advance = Tx(
+            id = 20, type = TxType.EXPENSE, amount = 15000, date = d(12, 12),
+            description = "Money lent", accountId = 1, debtId = 2,
+        )
+        val snapshot = Snapshot(accounts = listOf(account), debts = listOf(debt, receivable), txs = listOf(advance))
+        val p = Projections.project(Ledger(snapshot, today), emptyList(), 1, months = 3, scenarios = 10)
+        val december = p.cashFlow.first { it.ym == java.time.YearMonth.of(2026, 12) }
+        assertEquals(15000L, december.otherOutflows)
+        assertEquals(50000L, december.committedOutflows)
+        assertEquals(-15000L, p.mid[ChronoUnit.DAYS.between(today, d(12, 12)).toInt()] - p.mid[ChronoUnit.DAYS.between(today, d(11, 12)).toInt()])
     }
 
     @Test fun nadaContaDuasVezesNemSome() {
