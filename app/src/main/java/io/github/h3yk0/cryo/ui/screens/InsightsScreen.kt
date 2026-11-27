@@ -222,7 +222,7 @@ private fun ThreeMonthPlanCard(months: List<io.github.h3yk0.cryo.domain.engine.C
             months.forEachIndexed { index, month ->
                 if (index > 0) HorizontalDivider(Modifier.padding(vertical = 10.dp))
                 Text(Dates.monthYear(month.ym, month.ym.atDay(1)), style = MaterialTheme.typography.titleSmall)
-                PlanLine("Opening balance", month.openingBalance, hide)
+                PlanLine(if (index == 0) "Balance today" else "Opening balance", month.openingBalance, hide)
                 PlanLine("Expected income", month.income, hide, CryoTheme.colors.income)
                 if (month.otherInflows != 0L) PlanLine("Other cash inflows (collections / borrowing)", month.otherInflows, hide)
                 PlanLine("Bills & debt instalments", -month.committedOutflows, hide, CryoTheme.colors.expense)
