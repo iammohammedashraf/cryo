@@ -6,6 +6,9 @@ import io.github.h3yk0.cryo.data.db.Account
 import io.github.h3yk0.cryo.data.db.Bill
 import io.github.h3yk0.cryo.data.db.CategoryKind
 import io.github.h3yk0.cryo.data.db.CreditCard
+import io.github.h3yk0.cryo.data.db.Debt
+import io.github.h3yk0.cryo.data.db.DebtDirection
+import io.github.h3yk0.cryo.data.db.DebtKind
 import io.github.h3yk0.cryo.data.db.Tx
 import io.github.h3yk0.cryo.data.db.TxType
 import io.github.h3yk0.cryo.domain.BillState
@@ -95,6 +98,31 @@ class LedgerTest {
         assertEquals(190000L, l.availableLimit(card))
         assertEquals(YearMonth.of(2026, 10), l.focusInvoice(card).ym)
         assertEquals(l.totalBalance - 10000, l.netWorth)
+    }
+
+    @Test fun receivablePrincipalChangesCashAndNetWorthButNotIncomeOrExpense() {
+        val account = Account(id = 1, name = "Wallet", initialBalance = 10_000, color = 0)
+        val receivable = Debt(
+            id = 9, name = "Money lent", kind = DebtKind.PERSON, direction = DebtDirection.RECEIVABLE,
+            color = 0, initialBalance = 5_000, startYm = 202609,
+        )
+        val txs = listOf(
+            Tx(type = TxType.EXPENSE, amount = 2_000, date = today, accountId = 1, debtId = 9),
+            Tx(type = TxType.INCOME, amount = 1_000, date = today, accountId = 1, debtId = 9),
+            Tx(type = TxType.INCOME, amount = 3_000, date = today, accountId = 1),
+            Tx(type = TxType.EXPENSE, amount = 500, date = today, accountId = 1),
+        )
+        val l = Ledger(Snapshot(accounts = listOf(account), debts = listOf(receivable), txs = txs), today)
+
+        assertEquals(11_500L, l.balance(1))
+        assertEquals(6_000L, l.debtInfo(receivable).remaining)
+        assertEquals(1_000L, l.debtInfo(receivable).paid)
+        assertEquals(2_000L, l.debtInfo(receivable).borrowed)
+        assertEquals(6_000L, l.receivableTotal)
+        assertEquals(3_000L, l.monthSummary(today.let { java.time.YearMonth.from(it) }).income)
+        assertEquals(500L, l.monthSummary(java.time.YearMonth.from(today)).expense)
+        assertEquals(17_500L, l.netWorth)
+        assertEquals(0L, l.debtOverview.total)
     }
 
     @Test fun contasFixasEPrevisao() {
