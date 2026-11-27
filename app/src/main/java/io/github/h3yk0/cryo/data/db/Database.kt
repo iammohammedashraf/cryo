@@ -232,7 +232,7 @@ abstract class CryoDatabase : RoomDatabase() {
 
         fun build(context: Context, name: String = NAME): CryoDatabase =
             Room.databaseBuilder(context, CryoDatabase::class.java, name)
-                .addMigrations(object : androidx.room.migration.Migration(7, 8) { override fun migrate(db: SupportSQLiteDatabase) { db.execSQL("ALTER TABLE categories ADD COLUMN parentId INTEGER") } })
+                .addMigrations(object : androidx.room.migration.Migration(6, 7) { override fun migrate(db: SupportSQLiteDatabase) { db.execSQL("ALTER TABLE debts ADD COLUMN direction TEXT NOT NULL DEFAULT 'PAYABLE'") } }, object : androidx.room.migration.Migration(7, 8) { override fun migrate(db: SupportSQLiteDatabase) { db.execSQL("ALTER TABLE categories ADD COLUMN parentId INTEGER") } })
                 .build()
     }
 }
