@@ -24,8 +24,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -40,6 +43,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.h3yk0.cryo.R
@@ -209,15 +214,47 @@ private val INSIGHTS_BLOCKS = listOf(
 /** Rolling cash-flow planner: projected closing balance comes from the engine's P10/P50/P90 scenarios. */
 @Composable
 private fun ThreeMonthPlanCard(months: List<io.github.h3yk0.cryo.domain.engine.CashFlowMonth>) {
-    val hide = LocalSettings.current.hideValues
+    val settings = LocalSettings.current
+    val container = LocalContainer.current
+    val hide = settings.hideValues
+    var reserveText by rememberSaveable { mutableStateOf(Money.typed(settings.minimumCashReserve)) }
+    var reserveSaved by rememberSaveable { mutableStateOf(settings.minimumCashReserve) }
+    LaunchedEffect(settings.minimumCashReserve) {
+        reserveSaved = settings.minimumCashReserve
+        if (Money.parse(reserveText) == null || reserveText == Money.typed(reserveSaved)) reserveText = Money.typed(reserveSaved)
+    }
+    val reserveValue = Money.parse(reserveText)
     FlatItem {
         Column(Modifier.fillMaxWidth()) {
             Text("3-month cash-flow plan", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             Text(
-                "Expected income, commitments and day-to-day spending. Safe-to-spend reserves next month's scheduled payments and estimated day-to-day spending; no separate emergency buffer is applied yet.",
+                "Expected income, commitments and day-to-day spending. Category estimates use your recent spending mix.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 3.dp, bottom = 10.dp),
+                modifier = Modifier.padding(top = 3.dp, bottom = 8.dp),
+            )
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = reserveText,
+                    onValueChange = { reserveText = it },
+                    label = { Text("Minimum cash reserve") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    modifier = Modifier.weight(1f),
+                )
+                TextButton(
+                    enabled = reserveValue != null && reserveValue >= 0L && reserveValue != reserveSaved,
+                    onClick = {
+                        val value = reserveValue ?: return@TextButton
+                        container.launch { container.settings.setMinimumCashReserve(value) }
+                    },
+                ) { Text("Save") }
+            }
+            Text(
+                "This amount stays untouched in the safe-to-spend estimate.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 2.dp, bottom = 10.dp),
             )
             months.forEachIndexed { index, month ->
                 if (index > 0) HorizontalDivider(Modifier.padding(vertical = 10.dp))
@@ -228,6 +265,13 @@ private fun ThreeMonthPlanCard(months: List<io.github.h3yk0.cryo.domain.engine.C
                 PlanLine("Bills & debt instalments", -month.committedOutflows, hide, CryoTheme.colors.expense)
                 if (month.cardOutflows != 0L) PlanLine("Credit-card bills & instalments", -month.cardOutflows, hide, CryoTheme.colors.expense)
                 PlanLine("Day-to-day spending", -month.variableOutflows, hide, CryoTheme.colors.expense)
+                if (month.categoryOutflows.isNotEmpty()) {
+                    Column(Modifier.padding(start = 12.dp, top = 2.dp, bottom = 4.dp)) {
+                        month.categoryOutflows.take(5).forEach { category ->
+                            PlanLine("↳ ${category.name}", -category.amount, hide)
+                        }
+                    }
+                }
                 PlanLine("Expected net cash flow", month.netChange, hide, if (month.netChange >= 0) CryoTheme.colors.income else CryoTheme.colors.expense)
                 if (month.otherOutflows != 0L) PlanLine("Lending, savings and investments", -month.otherOutflows, hide)
                 Spacer(Modifier.height(6.dp))
@@ -242,7 +286,7 @@ private fun ThreeMonthPlanCard(months: List<io.github.h3yk0.cryo.domain.engine.C
                 )
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 6.dp)) {
                     Text("Safe-to-spend estimate", style = MaterialTheme.typography.labelMedium, modifier = Modifier.weight(1f))
-                    MoneyText(month.safeToSpend, style = MaterialTheme.typography.titleSmall, color = if (month.safeToSpend >= 0) CryoTheme.colors.income else CryoTheme.colors.expense)
+                    MoneyText(month.safeToSpend(settings.minimumCashReserve), style = MaterialTheme.typography.titleSmall, color = if (month.safeToSpend(settings.minimumCashReserve) >= 0) CryoTheme.colors.income else CryoTheme.colors.expense)
                 }
             }
         }
