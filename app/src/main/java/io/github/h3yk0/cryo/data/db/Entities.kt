@@ -74,6 +74,8 @@ data class Category(
     val color: Int,
     /** Palavras (separadas por vírgula) que ajudam o registro por frase a reconhecer a categoria. */
     val keywords: String = "",
+    /** Personal edition: id of the parent category (one level of sub-categories); null for a top-level category. */
+    val parentId: Long? = null,
     val archived: Boolean = false,
     val sortOrder: Int = 0,
 )
