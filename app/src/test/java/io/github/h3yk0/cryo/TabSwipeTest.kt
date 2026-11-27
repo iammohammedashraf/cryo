@@ -130,7 +130,7 @@ class TabSwipeTest {
     }
 
     /** RF-GES-03: arrastar o gráfico do ano mexe no gráfico, não troca de aba. */
-    @Config(qualifiers = "+w393dp-h1400dp-xxhdpi")
+    @Config(qualifiers = "+w393dp-h2600dp-xxhdpi")
     @Test fun graficoDoAnoNaoTrocaDeAba() {
         rule.onNode(hasText("Análises") and isSelectable()).performClick()
         waitTab("Análises")
