@@ -856,7 +856,8 @@ fun CardDetailScreen(id: Long) {
                         Icon(Icons.Rounded.Add, null); Spacer(Modifier.width(6.dp)); Text(Res.s(R.string.wallet_nova_compra))
                     }
                     OutlinedButton(onClick = { nav.go(Routes.txNew(TxType.INCOME, card = id, invoice = ymKey)) }) { Text(Res.s(R.string.card_refund)) }
-                    OutlinedButton(onClick = { adjusting = true }) { Text(Res.s(R.string.card_adjust)) }
+                                        OutlinedButton(onClick = { adjusting = true }) { Text(Res.s(R.string.card_adjust)) }
+                    CreditUsedControl(id)
                 }
             }
             item { SectionTitle(Res.s(R.string.wallet_compras_desta_fatura), Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
