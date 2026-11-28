@@ -175,6 +175,8 @@ data class Bill(
     @ColumnInfo(defaultValue = "0") val cashAmount: Long = 0,
     /** RF-CFX-11: último mês em que ela vence (0 = sem prazo para acabar). */
     @ColumnInfo(defaultValue = "0") val endYm: Int = 0,
+    /** Shared id of the two bills of one gam3ya (null for every other bill). */
+    val gam3yaGroup: String? = null,
 )
 
 /**
