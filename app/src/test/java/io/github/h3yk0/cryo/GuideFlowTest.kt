@@ -50,7 +50,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.time.LocalDate
 
-/** RF-GUI-01, 05, 06, 07: o caderninho do guia, o cartão da dica, o destaque e a tela "Aprender o Cryo" (imagens 89–91). */
+/** RF-GUI-01, 05, 06, 07: o caderninho do guia, o cartão da dica, o destaque e a tela "Aprender o Koshari" (imagens 89–91). */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], application = TestApp::class, qualifiers = "+w393dp-h852dp-xxhdpi")
@@ -96,7 +96,7 @@ class GuideFlowTest {
         assertFalse("o TestApp desliga o guia", c.guide.enabled)
         showApp()
         waitText("Saldo em contas")
-        assertFalse(has("Dica do Cryo"))
+        assertFalse(has("Dica do Koshari"))
         assertTrue(c.guide.log().tipDays.isEmpty())
     }
 
@@ -107,18 +107,18 @@ class GuideFlowTest {
         // Com os dados de exemplo (muitos lançamentos e nenhuma cópia), quem fala primeiro é o backup.
         assertEquals(Lesson.BACKUP, expected)
         showApp()
-        waitText("Dica do Cryo")
+        waitText("Dica do Koshari")
         assertTrue(has(Res.s(expected.titleRes())))
         assertEquals(listOf(day.toEpochDay()), c.guide.log().tipDays)
         assertEquals(1, c.guide.log().lessons[expected]?.shown)
         captureScreenRoboImage("screenshots/89_dica_do_guia.png")
         rule.onNodeWithText("Agora não").performClick()
-        waitGone("Dica do Cryo")
+        waitGone("Dica do Koshari")
         assertEquals(1, c.guide.log().laterStreak)
         // Trocar de aba no mesmo dia não traz outra dica.
         rule.onNodeWithText("Extrato").performClick()
         rule.waitForIdle()
-        assertFalse(has("Dica do Cryo"))
+        assertFalse(has("Dica do Koshari"))
         assertEquals(1, c.guide.log().tipDays.size)
     }
 
@@ -126,9 +126,9 @@ class GuideFlowTest {
     @Test fun voltarFechaADica() {
         guideOn()
         showApp()
-        waitText("Dica do Cryo")
+        waitText("Dica do Koshari")
         rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
-        waitGone("Dica do Cryo")
+        waitGone("Dica do Koshari")
         assertEquals(1, c.guide.log().laterStreak)
         assertTrue(has("Saldo em contas"))
     }
@@ -139,11 +139,11 @@ class GuideFlowTest {
         // O backup já foi visto: agora a vez é da primeira lição do primeiro degrau, que mora no Início.
         c.guide.markSeen(Lesson.BACKUP)
         showApp()
-        waitText("Dica do Cryo")
+        waitText("Dica do Koshari")
         val title = Res.s(Lesson.PHRASE.titleRes())
         assertTrue(has(title))
         rule.onNodeWithText("Me mostra").performClick()
-        waitGone("Dica do Cryo")
+        waitGone("Dica do Koshari")
         assertTrue(c.guide.log().lessons[Lesson.PHRASE]?.seen == true)
         rule.waitUntil(10_000) { rule.onAllNodesWithContentDescription(title).fetchSemanticsNodes().isNotEmpty() }
         captureScreenRoboImage("screenshots/90_destaque_do_guia.png")
@@ -158,10 +158,10 @@ class GuideFlowTest {
         waitText("Saldo em contas")
         rule.onNodeWithContentDescription("Perfil e ajustes").performClick()
         waitText("Todos os ajustes")
-        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Aprender o Cryo"))
-        rule.onNodeWithText("Aprender o Cryo").performClick()
+        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Aprender o Koshari"))
+        rule.onNodeWithText("Aprender o Koshari").performClick()
         waitText("Você já conhece")
-        waitText("Dicas do Cryo")
+        waitText("Dicas do Koshari")
         captureScreenRoboImage("screenshots/91_aprender_o_cryo.png")
         val before = runBlocking { GuidePlanner.progress(guideFacts(c, day), c.guide.log()) }
         assertTrue("os dados de exemplo já usam várias coisas", before in 3 until GuidePlanner.total)
