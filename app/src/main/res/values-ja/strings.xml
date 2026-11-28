@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Textos do Cryo em japonês (PRD: RF-LNG-01, TXT-09). Mesmas chaves e marcadores de values/strings.xml
+    Textos do Koshari em japonês (PRD: RF-LNG-01, TXT-09). Mesmas chaves e marcadores de values/strings.xml
     (a base, em português do Brasil); PrdConformanceTest confere.
 -->
 <resources>
@@ -51,7 +51,7 @@
     <string name="home_goals">目標と貯金箱</string>
     <string name="goal_progress">%1$s / %2$s</string>
     <string name="home_recent">最近の明細</string>
-    <string name="home_empty_hint">まずはクイック記録から。マイクをタップして、たとえば「ランチ 1200円 カードで」と話してください。Cryoが金額、カテゴリ、口座を読み取ります。あなたは確認して保存するだけです。</string>
+    <string name="home_empty_hint">クイック入力から始めましょう。たとえば「ランチ 25 デビット」と入力します。Koshariが金額、カテゴリ、口座を読み取ります。確認して保存するだけです。</string>
     <string name="month_in">収入</string>
     <string name="month_out">支出</string>
     <string name="month_end">月末</string>
@@ -257,7 +257,7 @@
     <string name="debt_proxima">次回: %1$s</string>
     <string name="debt_organize_suas_dividas">借入を整理しましょう</string>
     <string name="debt_cadastre_emprestimos_financiamentos_acordos">ローン、分割払い、返済計画、誰かに借りているお金を登録しましょう。\u0020</string>
-    <string name="debt_cryo_mostra_quanto_falta">Cryoが残りの額を示し、返済日を知らせ、完済がいつになるかを教えます。</string>
+    <string name="debt_cryo_mostra_quanto_falta">Koshariが残りの額を示し、返済日を知らせ、完済がいつになるかを教えます。</string>
     <string name="debt_cadastrar_divida">借入を登録</string>
     <string name="debt_aberto">返済中</string>
     <string name="debt_nenhuma_divida_aberto_muito">返済中の借入はありません。すばらしい！</string>
@@ -415,7 +415,7 @@
     <string name="plan_restam_cerca_por_dia">残り%1$s · 1日あたり約%2$s</string>
     <string name="plan_voce_passou_total_planejado">予算合計を%1$sオーバーしています</string>
     <string name="plan_defina_limites_por_categoria">カテゴリごとに上限を決めましょう</string>
-    <string name="plan_cryo_avisa_quando_voce" formatted="false">80%に達したときと上限を超えたときに、Cryoがお知らせします。</string>
+    <string name="plan_cryo_avisa_quando_voce" formatted="false">80%に達したときと上限を超えたときに、Koshariがお知らせします。</string>
     <string name="plan_sugestoes_pela_sua_media">いつもの支出をもとにした提案</string>
     <string name="plan_orcamento_salvo">予算を保存しました</string>
     <string name="plan_orcamento_removido">予算を削除しました</string>
@@ -427,7 +427,7 @@
     <string name="plan_salvar_orcamento">予算を保存</string>
     <string name="plan_remover_orcamento">予算を削除</string>
     <string name="plan_nenhuma_conta_fixa">固定費はありません</string>
-    <string name="plan_cadastre_aluguel_internet_assinaturas">家賃、ネット、サブスク、給料も登録しましょう。Cryoが期日を知らせ、今月の見通しに使います。</string>
+    <string name="plan_cadastre_aluguel_internet_assinaturas">家賃、ネット、サブスク、給料も登録しましょう。Koshariが期日を知らせ、今月の見通しに使います。</string>
     <string name="plan_pagas">%2$s件中%1$s件支払い済み</string>
     <string name="plan_parcelas_dividas">借入の返済</string>
     <string name="plan_recebidos">%2$s件中%1$s件受け取り済み</string>
@@ -467,7 +467,7 @@
     <string name="plan_apagar">%1$sを削除しますか？</string>
     <string name="plan_conta_fixa_apagada">固定費を削除しました</string>
     <string name="plan_crie_sua_primeira_meta">最初の目標を作りましょう</string>
-    <string name="plan_viagem_reserva_emergencia_celular">旅行、生活防衛資金、新しいスマホ… 金額と期限を決めれば、毎月いくら貯めればいいかCryoが教えます。</string>
+    <string name="plan_viagem_reserva_emergencia_celular">旅行、生活防衛資金、新しいスマホ… 金額と期限を決めれば、毎月いくら貯めればいいかKoshariが教えます。</string>
     <string name="plan_nenhuma_meta_ativa">進行中の目標はありません</string>
     <string name="plan_suas_metas_arquivadas_continuam">アーカイブした目標はすぐ下のアーカイブに残っています。いつでも新しい目標を作れます。</string>
     <string name="plan_guardado_metas">目標に貯めたお金</string>
@@ -569,10 +569,10 @@
     <string name="locale_language_title">言語</string>
     <string name="locale_language_device">スマホに合わせる</string>
     <string name="locale_currency_title">通貨</string>
-    <string name="locale_currency_hint">Cryoの金額はすべてこの通貨で表示されます。</string>
+    <string name="locale_currency_hint">Koshariの金額はすべてこの通貨で表示されます。</string>
     <string name="locale_currency_device">スマホの国に合わせる</string>
     <string name="locale_currency_confirm_title">通貨を変更しますか？</string>
-    <string name="locale_currency_confirm_text">記録した金額の数字はそのままで、変わるのは記号と書き方だけです。Cryoはインターネットを使わず為替レートを持たないため、通貨の換算はしません。</string>
+    <string name="locale_currency_confirm_text">記録した金額の数字はそのままで、変わるのは記号と書き方だけです。Koshariはインターネットを使わず為替レートを持たないため、通貨の換算はしません。</string>
     <string name="locale_currency_confirm_button">通貨を変更</string>
     <string name="settings_hide_values_hint">数字の代わりに%1$sを表示します</string>
     <plurals name="category_keywords">
@@ -596,7 +596,7 @@
     <string name="settings_automatico">自動</string>
     <string name="settings_cores_papel_parede_material">壁紙の色（Material You）</string>
     <string name="settings_app_combina_com_cores">アプリの色をスマホの色に合わせます</string>
-    <string name="settings_cores_papel_parede_precisam">壁紙の色を使うにはAndroid 12以降が必要です。Cryoの配色を使っています。</string>
+    <string name="settings_cores_papel_parede_precisam">壁紙の色を使うにはAndroid 12以降が必要です。Koshariの配色を使っています。</string>
     <string name="settings_privacidade_seguranca">プライバシーとセキュリティ</string>
     <string name="settings_bloquear_com_digital_ou">指紋やパスコードでロック</string>
     <string name="settings_cadastre_digital_rosto_ou">先にAndroidで指紋、顔、または画面ロックを設定してください</string>
@@ -630,10 +630,10 @@
     <string name="settings_licenca">ライセンス</string>
     <string name="settings_modo_desenvolvedor_ja_esta">開発者モードはすでにオンです</string>
     <string name="settings_modo_desenvolvedor_ligado">開発者モードをオンにしました</string>
-    <string name="settings_cryo">Cryo %1$s</string>
+    <string name="settings_cryo">Koshari %1$s</string>
     <string name="settings_mais_toques_para_modo">開発者モードまであと%1$s回</string>
     <string name="settings_mais_toque_para_modo">開発者モードまであと1回</string>
-    <string name="settings_organizacao_financeira_com_registro">音声で記録できる家計簿。今月の見通しとお金の流れがわかります。インターネット不要、広告なし、追跡なし。</string>
+    <string name="settings_organizacao_financeira_com_registro">クイック入力、月の予測、お金の流れを備えた家計管理アプリ。オフラインで動作し、広告も追跡もありません。</string>
     <string name="settings_2026_hanry_franco_este">© 2026 Hanry Franco。このプログラムは自由ソフトウェアです。GNU AGPL バージョン3以降の条件のもとで再配布や改変ができます。いかなる保証もありません。</string>
     <string name="settings_como_quer_ser_chamado">何と呼べばいいですか？</string>
     <string name="settings_restaurar_backup">バックアップから復元しますか？</string>
@@ -650,17 +650,17 @@
     <string name="settings_nova_categoria">新しいカテゴリ</string>
     <string name="settings_palavras_chave_registro_rapido">クイック記録のキーワード</string>
     <string name="settings_ex_padaria_lanche_cafe">例: パン屋、おやつ、コーヒー</string>
-    <string name="settings_quando_voce_digitar_ou">これらの言葉を入力したり話したりすると、Cryoがこのカテゴリを選びます。カンマで区切ってください。</string>
+    <string name="settings_quando_voce_digitar_ou">これらの言葉を入力したり話したりすると、Koshariがこのカテゴリを選びます。カンマで区切ってください。</string>
     <string name="settings_se_ela_ja_foi">すでに使われている場合は、履歴を崩さないようアーカイブだけされます。</string>
     <string name="settings_apagar_categoria">カテゴリを削除しますか？</string>
     <string name="settings_categoria_arquivada">カテゴリをアーカイブしました</string>
     <string name="settings_categoria_apagada">カテゴリを削除しました</string>
-    <string name="onboarding_bem_vindo_ao_cryo">Cryoへようこそ</string>
-    <string name="onboarding_seu_dinheiro_claro_como">あなたのお金を、氷のようにクリアに。</string>
+    <string name="onboarding_bem_vindo_ao_cryo">Koshariへようこそ</string>
+    <string name="onboarding_seu_dinheiro_claro_como">お金の一つひとつに、居場所を。</string>
     <string name="onboarding_saiba_como_mes_vai">月末がどうなるかわかる</string>
     <string name="onboarding_seus_dados_sao_seus">あなたのデータはあなたのもの</string>
     <string name="onboarding_como_quer_ser_chamado">何と呼べばいいですか？（任意）</string>
-    <string name="onboarding_ja_uso_cryo_restaurar">Cryoを使ったことがある: バックアップから復元</string>
+    <string name="onboarding_ja_uso_cryo_restaurar">Koshariを使ったことがある: バックアップから復元</string>
     <string name="onboarding_sua_conta_principal">メイン口座</string>
     <string name="onboarding_onde_fica_maior_parte">お金の大部分はどこにありますか？ 銀行でも電子マネーでもかまいません。</string>
     <string name="onboarding_ex_nubank_caixa_inter">例: 三菱UFJ銀行、楽天銀行、ゆうちょ銀行</string>
@@ -669,25 +669,25 @@
     <string name="onboarding_cria_carteira_para_gastos">現金の支出用に「お財布」を作ります</string>
     <string name="onboarding_tambem_uso_dinheiro_vivo">現金も使う</string>
     <string name="onboarding_cartao_credito">クレジットカード</string>
-    <string name="onboarding_com_cartao_cadastrado_cryo">カードを登録すると、Cryoが利用を請求ごとに分け、分割払いも管理します。</string>
+    <string name="onboarding_com_cartao_cadastrado_cryo">カードを登録すると、Koshariが利用を請求ごとに分け、分割払いも管理します。</string>
     <string name="onboarding_uso_cartao_credito">クレジットカードを使う</string>
     <string name="onboarding_ex_nubank">例: 楽天カード</string>
     <string name="onboarding_para_ver_essas_datas">これらの日付はカード会社のアプリで確認できます。あとで変更できます。</string>
     <string name="onboarding_tudo_pronto">準備完了！</string>
     <string name="onboarding_tela_inicial_toque_microfone">ホーム画面でマイクをタップして、今日の支出を話してみましょう。</string>
     <string name="onboarding_experimente_registro_rapido">クイック記録を試す</string>
-    <string name="onboarding_cadastre_suas_contas_fixas">「計画」で固定費を登録すると、期日の前にCryoがお知らせします。</string>
+    <string name="onboarding_cadastre_suas_contas_fixas">「計画」で固定費を登録すると、期日の前にKoshariがお知らせします。</string>
     <string name="onboarding_lembretes_contas">固定費のリマインダー</string>
     <string name="onboarding_permitir_notificacoes">通知を許可</string>
     <string name="onboarding_voltar">戻る</string>
     <string name="onboarding_comecar">はじめる</string>
     <string name="onboarding_pular">スキップ</string>
-    <string name="onboarding_ir_para_cryo">Cryoへ</string>
+    <string name="onboarding_ir_para_cryo">Koshariへ</string>
     <string name="onboarding_continuar">次へ</string>
     <string name="onboarding_restaurar_este_backup">このバックアップから復元しますか？</string>
-    <string name="onboarding_dados_arquivo_entram_cryo">%1$s · %2$s。ファイルのデータがCryoに入り、紹介はここで終わります。</string>
+    <string name="onboarding_dados_arquivo_entram_cryo">%1$s · %2$s。ファイルのデータがKoshariに入り、紹介はここで終わります。</string>
     <string name="onboarding_trocar">変更</string>
-    <string name="onboarding_cryo_bloqueado">Cryoはロックされています</string>
+    <string name="onboarding_cryo_bloqueado">Koshariはロックされています</string>
     <string name="onboarding_use_sua_digital_rosto">指紋、顔、またはスマホのパスコードを使ってください。</string>
     <string name="onboarding_desbloquear">ロック解除</string>
     <string name="backup_hoje">今日 %1$s</string>
@@ -700,28 +700,28 @@
     <string name="backup_primeiro_ainda_vai_ser">%1$s · 最初のバックアップはまだです</string>
     <string name="backup_nao_consegui_concluir_agora">今は完了できませんでした。もう一度お試しください。</string>
     <string name="backup_nao_deu_para_usar">このフォルダは使えませんでした。別のフォルダを選んでください。</string>
-    <string name="backup_essa_nuvem_nao_deixa">このクラウドでは、Cryoがあとからファイルを更新できません。別のクラウドかスマホのフォルダを使ってください。</string>
+    <string name="backup_essa_nuvem_nao_deixa">このクラウドでは、Koshariがあとからファイルを更新できません。別のクラウドかスマホのフォルダを使ってください。</string>
     <string name="backup_este_celular_nao_tem">このスマホにはAndroidのファイル選択画面がありません。</string>
     <string name="backup_sem_permissao_aviso_nao">許可がないとお知らせは表示されません。Androidの設定で許可できます。</string>
     <string name="backup_copia_tudo_sem_voce">覚えていなくても、すべてをコピー</string>
-    <string name="backup_cryo_salva_seus_dados">Cryoがスマホのフォルダ、クラウド、または両方に自動でデータを保存します。Cryo自体はインターネットにつながりません。クラウドへのアップロードはクラウドのアプリが行います。</string>
+    <string name="backup_cryo_salva_seus_dados">Koshariがスマホのフォルダ、クラウド、または両方に自動でデータを保存します。Koshari自体はインターネットにつながりません。クラウドへのアップロードはクラウドのアプリが行います。</string>
     <string name="backup_fazer_backup_automatico">自動でバックアップ</string>
     <string name="backup_escolha_abaixo_onde_guardar">下で保存先を選んでください</string>
     <string name="backup_segundo_plano_mesmo_com">アプリを閉じていてもバックグラウンドで</string>
-    <string name="backup_toque_aqui_permita_notificacoes">ここをタップして通知を許可すると、バックアップが保存されなかったときにCryoがお知らせします。</string>
+    <string name="backup_toque_aqui_permita_notificacoes">ここをタップして通知を許可すると、バックアップが保存されなかったときにKoshariがお知らせします。</string>
     <string name="backup_com_que_frequencia">頻度</string>
     <string name="backup_se_nada_mudou_desde">前回のバックアップから何も変わっていなければ、同じコピーは作りません。</string>
     <string name="backup_celular">スマホ</string>
     <string name="backup_nuvem_2">クラウド</string>
     <string name="backup_fazer_backup_agora">今すぐバックアップ</string>
     <string name="backup_salvando">保存中...</string>
-    <string name="backup_para_voltar_backup_use">バックアップに戻すには、「設定 › バックアップから復元」でファイルを選んでください。スマホの省電力設定が厳しいとバックアップが少し遅れることがありますが、Cryoを開くと遅れているバックアップも実行されます。</string>
+    <string name="backup_para_voltar_backup_use">バックアップに戻すには、「設定 › バックアップから復元」でファイルを選んでください。スマホの省電力設定が厳しいとバックアップが少し遅れることがありますが、Koshariを開くと遅れているバックアップも実行されます。</string>
     <string name="backup_nao_consegui_restaurar_esse">このバックアップを復元できませんでした。何も変更していません。</string>
     <string name="backup_usar_este_lugar">この場所を使いますか？</string>
     <string name="backup_se_continuar_ele_sera">%1$s 続けると、このスマホのデータで置き換えられます。</string>
     <string name="backup_substituir">置き換える</string>
     <string name="backup_nenhuma_pasta_escolhida">フォルダが選ばれていません</string>
-    <string name="backup_guarde_proprio_celular_ou">スマホ本体か、クラウドアプリが同期するフォルダに保存しましょう。ヒント: 開いた画面で「Cryo」というフォルダを作り（たとえばDocumentsの中）、「このフォルダを使用」をタップします。</string>
+    <string name="backup_guarde_proprio_celular_ou">スマホ本体か、クラウドアプリが同期するフォルダに保存しましょう。ヒント: 開いた画面で「Koshari」というフォルダを作り（たとえばDocumentsの中）、「このフォルダを使用」をタップします。</string>
     <string name="backup_escolher_pasta">フォルダを選ぶ</string>
     <string name="backup_como_guardar">保存のしかた</string>
     <string name="backup_fica_so_copia_mais">最新のコピーだけを%1$sに残します</string>
@@ -739,7 +739,7 @@
     <string name="backup_tela_que_abrir_toque">開いた画面で☰をタップし、クラウドを選びます。</string>
     <string name="backup_escolha_pasta_toque_salvar">フォルダを選んで「保存」をタップします。</string>
     <string name="backup_escolher_nuvem">クラウドで選ぶ</string>
-    <string name="backup_cada_backup_cryo_atualiza">バックアップのたびに、Cryoはこの同じファイルを更新します。インターネットへの送信はクラウドのアプリが行います。</string>
+    <string name="backup_cada_backup_cryo_atualiza">バックアップのたびに、Koshariはこの同じファイルを更新します。インターネットへの送信はクラウドのアプリが行います。</string>
     <string name="backup_parar_usar">使うのをやめる</string>
     <string name="backup_nao_salvou">%1$sは保存されませんでした: %2$s</string>
     <string name="backup_nada_mudou_desde_entao">\u0020· それ以降の変更なし</string>
@@ -750,7 +750,7 @@
     <string name="backup_ja_existe_backup_aqui">ここにはすでにバックアップがあります</string>
     <string name="backup_este_arquivo">このファイル</string>
     <string name="backup_esta_pasta">このフォルダ</string>
-    <string name="backup_ja_tem_backup_cryo">\u0020には、このスマホとは違うデータのCryoバックアップがすでにあります。</string>
+    <string name="backup_ja_tem_backup_cryo">\u0020には、このスマホとは違うデータのKoshariバックアップがすでにあります。</string>
     <string name="backup_salvo">\u0020· %1$sに保存</string>
     <string name="backup_backup">バックアップ</string>
     <string name="backup_neste_celular_agora">このスマホの今のデータ</string>
@@ -767,7 +767,7 @@
     <string name="backup_nada_para_salvar_agora">今は保存するものがありません</string>
     <string name="backup_nuvem">クラウドに</string>
     <string name="backup_pasta">フォルダに</string>
-    <string name="backup_backup_restaurado_daqui_para">バックアップから復元しました。これからはCryoが%1$s保存します。</string>
+    <string name="backup_backup_restaurado_daqui_para">バックアップから復元しました。これからはKoshariが%1$s保存します。</string>
     <string name="backup_pronto_agora_backup_fica">完了！ これからバックアップはいつも%1$sに保存されます。</string>
     <string name="backup_pronto_primeiro_backup_ja">完了！ 最初のバックアップは%1$s保存されました。</string>
     <string name="backup_lugar_escolhido_primeiro_backup">保存先を選びました。何かを登録すると最初のバックアップが作られます。</string>
@@ -821,13 +821,10 @@
     <string name="tx_pagamento_qual_divida">どの借入の返済ですか？</string>
     <string name="tx_nenhuma_divida_aberto_cadastre">返済中の借入はありません。「お財布 › 借入」で登録すると、残高を追いかけられます。</string>
     <string name="tx_nenhuma">なし</string>
-    <string name="quick_este_aparelho_nao_tem">この端末では音声認識が使えません</string>
     <string name="quick_ex_almoco_25_debito">例: ランチ 1200円 カードで</string>
     <string name="quick_registrar_falando">話して記録</string>
     <string name="quick_confira_lancamento">記録を確認</string>
     <string name="quick_foi_isso_que_eu">このように理解しました。必要なところを直して保存してください。</string>
-    <string name="quick_escreva_ou_fale_seu">いつもの言葉で書くか話してください: 「給料30万円」「テレビ10万円 12回払い カードで」。</string>
-    <string name="quick_fale_por_exemplo">たとえば: スーパー 3000円 現金</string>
     <string name="common_valor_escondido">金額は非表示</string>
     <string name="common_transferencia">振替</string>
     <string name="common_pagamento_fatura">カードの支払い</string>
@@ -849,14 +846,14 @@
     <string name="chart_dia_gastou">%1$s日: %2$s使いました</string>
     <string name="chart_menos">少ない</string>
     <string name="chart_mais">多い</string>
-    <string name="lock_desbloquear_cryo">Cryoのロックを解除</string>
+    <string name="lock_desbloquear_cryo">Koshariのロックを解除</string>
     <string name="lock_use_sua_digital_rosto">指紋、顔、またはスマホのパスコードを使ってください</string>
     <string name="chart_flow_a11y">お金の流れ。収入: %1$s。支出: %2$s</string>
     <plurals name="import_button">
         <item quantity="other">%d件を取り込む</item>
     </plurals>
     <plurals name="import_selected_duplicates">
-        <item quantity="other">チェックした%d件はすでにCryoにあるようです。取り込むと重複します。</item>
+        <item quantity="other">チェックした%d件はすでにKoshariにあるようです。取り込むと重複します。</item>
     </plurals>
     <plurals name="import_flag_imported">
         <item quantity="other">%d件は取り込み済み</item>
@@ -873,7 +870,7 @@
         <item quantity="other">チェックしたカードの支払い%d件は、どの口座からも出ずにカードへの入金として取り込まれます。自分の口座から払った場合は、各行をタップして口座を選んでください。</item>
     </plurals>
     <plurals name="import_unpaired_account">
-        <item quantity="other">チェックしたカードの支払い%d件は、通常の支出として取り込まれます。そのカードの利用がすでにCryoにある場合は二重に数えられるので、各行をタップしてカードを選んでください。</item>
+        <item quantity="other">チェックしたカードの支払い%d件は、通常の支出として取り込まれます。そのカードの利用がすでにKoshariにある場合は二重に数えられるので、各行をタップしてカードを選んでください。</item>
     </plurals>
     <plurals name="import_done_title">
         <item quantity="other">%d件を取り込みました</item>
@@ -890,11 +887,11 @@
     <string name="import_continuar_conferindo">確認を続ける</string>
     <string name="import_escolher_arquivo">ファイルを選ぶ</string>
     <string name="import_traga_movimentacoes_seu_banco">銀行の明細を取り込みましょう</string>
-    <string name="import_baixe_extrato_app_ou">銀行のアプリやサイトで明細をダウンロードし、ここでファイルを選んでください。Cryoに入る前に一覧を確認でき、すでに記録したものは外されます。</string>
+    <string name="import_baixe_extrato_app_ou">銀行のアプリやサイトで明細をダウンロードし、ここでファイルを選んでください。Koshariに入る前に一覧を確認でき、すでに記録したものは外されます。</string>
     <string name="import_ver_relatorio_leitura">読み取りレポートを見る</string>
-    <string name="import_formatos_que_cryo_le">Cryoが読める形式</string>
-    <string name="import_melhor_valores_exatos_cryo">いちばんおすすめ: 金額が正確で、取り込み済みのものもCryoが見分けます。</string>
-    <string name="import_funciona_com_quase_todos">ほとんどの銀行で使えます。列がはっきりしないときはCryoがたずねます。</string>
+    <string name="import_formatos_que_cryo_le">Koshariが読める形式</string>
+    <string name="import_melhor_valores_exatos_cryo">いちばんおすすめ: 金額が正確で、取り込み済みのものもKoshariが見分けます。</string>
+    <string name="import_funciona_com_quase_todos">ほとんどの銀行で使えます。列がはっきりしないときはKoshariがたずねます。</string>
     <string name="import_csv_ou_planilha_xlsx">CSVまたは表計算ファイル（XLSX）</string>
     <string name="import_lido_pelo_texto_arquivo">ファイルの文字から読み取ります。一覧をよく確認してください。</string>
     <string name="import_este_celular_nao_consegue">このスマホはPDFの文字を読み取れません。OFX、CSV、XLSXを使ってください。</string>
@@ -913,10 +910,10 @@
     <string name="import_senha_pdf">PDFのパスワード</string>
     <string name="import_mostrar_senha">パスワードを表示</string>
     <string name="import_esconder_senha">パスワードを隠す</string>
-    <string name="import_senha_so_abre_arquivo">パスワードは今このスマホの中でファイルを開くためだけに使います。Cryoは保存しません。</string>
+    <string name="import_senha_so_abre_arquivo">パスワードは今このスマホの中でファイルを開くためだけに使います。Koshariは保存しません。</string>
     <string name="import_escolher_outro_arquivo">別のファイルを選ぶ</string>
     <string name="import_escolher_colunas">列を選ぶ</string>
-    <string name="import_cryo_nao_teve_certeza">Cryoはこのファイルのどこに何があるか確信できませんでした。それぞれ正しい列をタップしてください。</string>
+    <string name="import_cryo_nao_teve_certeza">Koshariはこのファイルのどこに何があるか確信できませんでした。それぞれ正しい列をタップしてください。</string>
     <string name="import_comeco_arquivo">ファイルの先頭</string>
     <string name="import_entradas_saidas">入金と出金</string>
     <string name="import_coluna">1つの列</string>
@@ -933,7 +930,7 @@
     <string name="import_importando">取り込み中...</string>
     <string name="import_marque_que_quer_importar">取り込むものにチェックを入れてください</string>
     <string name="import_para_onde_vao">取り込み先</string>
-    <string name="import_compras_vieram_com_valor">買い物がプラスの金額だったので、Cryoが符号を反転しました。違う場合は: メニュー › 入金と出金を入れ替える。</string>
+    <string name="import_compras_vieram_com_valor">買い物がプラスの金額だったので、Koshariが符号を反転しました。違う場合は: メニュー › 入金と出金を入れ替える。</string>
     <string name="import_arquivo">ファイル内: %1$s</string>
     <string name="import_qual_fatura">どの請求に入れるか</string>
     <string name="import_pela_data_cada_compra">各買い物の日付で</string>
@@ -958,15 +955,15 @@
     <string name="import_importar_esta_movimentacao">この明細を取り込む</string>
     <string name="import_pronto">完了</string>
     <string name="import_esta_movimentacao_ja_veio">この明細は前回の取り込みですでに入っています。もう一度取り込むと重複します。</string>
-    <string name="import_parece_com_que_ja">すでにCryoにある%2$sの「%1$s」（%3$s）に似ています%4$s。</string>
-    <string name="import_parece_com_algo_que">すでにCryoにあるものに似ています。</string>
-    <string name="import_parece_pagamento_fatura_cryo">カードの支払いのようです。Cryoでは口座から出てカードに入るので、どの口座から出たかを選んでください。すでにこの支払いを記録している場合は、チェックを外したままにしてください。</string>
+    <string name="import_parece_com_que_ja">すでにKoshariにある%2$sの「%1$s」（%3$s）に似ています%4$s。</string>
+    <string name="import_parece_com_algo_que">すでにKoshariにあるものに似ています。</string>
+    <string name="import_parece_pagamento_fatura_cryo">カードの支払いのようです。Koshariでは口座から出てカードに入るので、どの口座から出たかを選んでください。すでにこの支払いを記録している場合は、チェックを外したままにしてください。</string>
     <string name="import_parece_pagamento_fatura_cartao">クレジットカードの支払いのようです。支出が二重に数えられないよう（利用分はすでにカードにあります）、カードの支払いとして記録してください。すでにこの支払いを記録している場合は、チェックを外したままにしてください。</string>
     <string name="import_conta">口座「%1$s」に</string>
     <string name="import_cartao">カード「%1$s」に</string>
     <string name="import_importar_extrato">明細を取り込む</string>
     <string name="import_importacao_desfeita">取り込みを取り消しました</string>
-    <string name="import_nada_deste_arquivo_ficou">このファイルからはCryoに何も残っていません。</string>
+    <string name="import_nada_deste_arquivo_ficou">このファイルからはKoshariに何も残っていません。</string>
     <string name="import_saldo_fim_extrato">明細の最後の残高</string>
     <string name="import_ver_conta">口座を見る</string>
     <string name="import_ver_cartao">カードを見る</string>
@@ -975,18 +972,18 @@
     <string name="import_relatorio_leitura">読み取りレポート</string>
     <string name="import_nao_consegui_abrir_esse">このファイルを開けませんでした。もう一度ダウンロードするか、別のファイルを選んでください。</string>
     <string name="import_arquivo_grande_demais_mais">ファイルが大きすぎます（20MB超）。期間を短くしてもらってください。</string>
-    <string name="import_este_extrato_exemplo_cryo">これはCryoのサンプル明細（架空）です。テストモードでのみ取り込めます。</string>
+    <string name="import_este_extrato_exemplo_cryo">これはKoshariのサンプル明細（架空）です。テストモードでのみ取り込めます。</string>
     <string name="import_nenhuma_movimentacao_encontrada">明細が見つかりませんでした</string>
     <string name="import_com_essas_colunas_nenhuma">この列の選び方では、どの行も明細になりませんでした。日付と金額がどの列にあるか確認してください。</string>
     <string name="import_nao_encontrei_movimentacoes_nesse">このファイルには明細が見つかりませんでした。</string>
-    <string name="import_cryo_pediu_para_escolher">Cryoが列を選ぶようたずねました</string>
+    <string name="import_cryo_pediu_para_escolher">Koshariが列を選ぶようたずねました</string>
     <string name="import_crie_conta_ou_cartao">取り込む前に「お財布」で口座かカードを作ってください。</string>
     <string name="import_nao_consegui_importar_nada">取り込めませんでした。何も保存していません。</string>
     <string name="import_nao_consegui_desfazer_tente">取り消せませんでした。もう一度お試しください。</string>
     <string name="dev_nao_consegui_preparar_modo">テストモードを準備できませんでした。もう一度お試しください。</string>
     <string name="dev_nao_deu_certo_tente">うまくいきませんでした。もう一度お試しください。</string>
     <string name="dev_nao_consegui_salvar_arquivos">このフォルダにファイルを保存できませんでした</string>
-    <string name="dev_ferramentas_para_testar_cryo">実際のデータに触れずにCryoをテストし、明細の読み取りを改善するためのツールです。</string>
+    <string name="dev_ferramentas_para_testar_cryo">実際のデータに触れずにKoshariをテストし、明細の読み取りを改善するためのツールです。</string>
     <string name="dev_modo_teste">テストモード</string>
     <string name="dev_usar_dados_teste_2">テストデータを使う</string>
     <string name="dev_telas_passam_usar_outro">画面がサンプルデータの入った別のデータベースを使うようになります。あなたのデータは戻るまでそのまま保存されます。</string>
@@ -1006,7 +1003,7 @@
     <string name="dev_modo_teste_aceita_tambem">テストモードではテスト用JSONも使えます</string>
     <string name="dev_formatos_json_teste_como">形式、テスト用JSON、匿名の明細の送り方</string>
     <string name="dev_este_celular">このスマホ</string>
-    <string name="dev_versao_cryo">Cryoのバージョン</string>
+    <string name="dev_versao_cryo">Koshariのバージョン</string>
     <string name="dev_api">%1$s（API %2$s）</string>
     <string name="dev_android">Android</string>
     <string name="dev_indisponivel_neste_android">このAndroidでは使えません</string>
@@ -1017,7 +1014,7 @@
     <string name="dev_desligar_modo_desenvolvedor">開発者モードをオフにする</string>
     <string name="dev_modo_desenvolvedor_desligado">開発者モードをオフにしました</string>
     <string name="dev_usar_dados_teste">テストデータを使いますか？</string>
-    <string name="dev_cryo_vai_mostrar_dados">Cryoは別のデータベースでサンプルデータを表示します。あなたのデータは何も変わらずに保存され、テストモードを終了すると戻ります（画面下のバーかここから）。</string>
+    <string name="dev_cryo_vai_mostrar_dados">Koshariは別のデータベースでサンプルデータを表示します。あなたのデータは何も変わらずに保存され、テストモードを終了すると戻ります（画面下のバーかここから）。</string>
     <string name="dev_entrar_modo_teste">テストモードに入る</string>
     <string name="dev_tudo_que_esta_modo">テストモードの内容はすべて消され、サンプルに置き換わります。実際のデータは変わりません。</string>
     <string name="dev_recriar_dados_exemplo">サンプルデータを作り直しますか？</string>
@@ -1031,11 +1028,11 @@
     <string name="dev_compartilhar_relatorio">レポートを共有</string>
     <string name="dev_nenhum_app_para_compartilhar">共有できるアプリがありません</string>
     <string name="dev_nao_consegui_compartilhar_relatorio">レポートを共有できませんでした</string>
-    <string name="dev_relatorio_cryo">Cryoのレポート</string>
+    <string name="dev_relatorio_cryo">Koshariのレポート</string>
     <string name="dev_relatorio_copiado">レポートをコピーしました</string>
     <string name="dev_nao_consegui_copiar_relatorio">レポートをコピーできませんでした</string>
     <string name="dev_nenhuma_leitura_ainda">まだ読み取りはありません</string>
-    <string name="dev_importe_extrato_volte_aqui">明細を取り込んでからここに戻ると、Cryoがファイルを1行ずつどう読んだか見られます。</string>
+    <string name="dev_importe_extrato_volte_aqui">明細を取り込んでからここに戻ると、Koshariがファイルを1行ずつどう読んだか見られます。</string>
     <string name="dev_completo">完全版</string>
     <string name="dev_anonimo">匿名版</string>
     <string name="dev_letras_viram_x_numeros">文字はx、数字は9に置き換わりますが、各行の形はそのままです。読み取りの改善に役立つのはこの版です。CryoのGitHubのissueで送ってください。</string>
@@ -1086,7 +1083,7 @@
     <string name="reminder_parcela_toque_para_registrar">%1$s · %3$s回中%2$s回目 · タップして記録</string>
     <string name="backup_avisa_quando_backup_automatico">自動バックアップが保存できないときや、操作が必要なときにお知らせします</string>
     <string name="backup_backup_automatico_falhou">自動バックアップ（%1$s）に失敗しました</string>
-    <string name="backup_cryo_protegeu_seu_backup">Cryoがバックアップ（%1$s）を守りました</string>
+    <string name="backup_cryo_protegeu_seu_backup">Koshariがバックアップ（%1$s）を守りました</string>
     <string name="backup_sha_256">SHA-256</string>
     <string name="backup_nao_foi_possivel_abrir">ファイルを開けませんでした</string>
     <string name="backup_pasta_indisponivel">フォルダを使えません</string>
@@ -1095,7 +1092,7 @@
     <string name="backup_nao_foi_possivel_apagar">削除できませんでした</string>
     <string name="backup_arquivo">ファイル</string>
     <string name="backup_pasta_3">フォルダ</string>
-    <string name="backup_cryo_perdeu_permissao_para">Cryoは%1$sを使う許可を失いました。もう一度選んでください。</string>
+    <string name="backup_cryo_perdeu_permissao_para">Koshariは%1$sを使う許可を失いました。もう一度選んでください。</string>
     <string name="backup_arquivo_nao_existe_mais">ファイルがもうありません。もう一度選んでください。</string>
     <string name="backup_pasta_nao_existe_mais">フォルダがもうありません。別のフォルダを選んでください。</string>
     <string name="backup_nao_consegui_gravar_sem">書き込めませんでした（空き容量がないか、クラウドが応答しませんでした）。あとでもう一度試します。</string>
@@ -1119,7 +1116,7 @@
     <string name="importer_arquivo_grande_demais_para">このスマホには大きすぎるファイルです。</string>
     <string name="importer_nao_consegui_ler_esse">このファイルを読み取れませんでした。</string>
     <string name="importer_arquivo_esta_vazio">ファイルが空です。</string>
-    <string name="importer_este_arquivo_backup_cryo">このファイルはCryoのバックアップです。使うには「設定 › バックアップから復元」へ。</string>
+    <string name="importer_este_arquivo_backup_cryo">このファイルはKoshariのバックアップです。使うには「設定 › バックアップから復元」へ。</string>
     <string name="importer_esse_arquivo_nao_parece">このファイルは明細ではないようです。銀行のOFX、CSV、表計算（XLSX）、PDFを使ってください。</string>
     <string name="importer_tabela_html_excel_muitos">HTMLの表（多くの銀行の「Excel」形式）</string>
     <string name="importer_esse_arquivo_pagina_internet">このファイルは明細の表がないウェブページです。銀行にOFX、CSV、XLSXの明細を頼んでください。</string>
@@ -1141,17 +1138,17 @@
     <string name="importer_extrato_cartao_credito">クレジットカードの明細</string>
     <string name="importer_para_ler_pdf_cryo">PDFを読むには新しいAndroidが必要です。銀行にOFX、CSV、表計算（XLSX）の明細を頼んでください。</string>
     <string name="importer_nao_consegui_abrir_esse">このPDFを開けませんでした。壊れているかもしれません。</string>
-    <string name="importer_essa_planilha_nao_tem">この表計算ファイルにはCryoが読めるシートがありません。</string>
+    <string name="importer_essa_planilha_nao_tem">この表計算ファイルにはKoshariが読めるシートがありません。</string>
     <string name="importer_essa_planilha_grande_demais">この表計算ファイルは大きすぎます。</string>
     <string name="importer_nao_consegui_abrir_essa">この表計算ファイルを開けませんでした。壊れているかもしれません。</string>
     <string name="importer_json_precisa_ter_lista">JSONには\"transactions\"のリストが必要です。</string>
-    <string name="importer_esse_json_nao_esta">このJSONはCryoのテスト形式ではありません。</string>
+    <string name="importer_esse_json_nao_esta">このJSONはKoshariのテスト形式ではありません。</string>
     <string name="importer_esse_json_versao_mais">このJSONはテスト形式の新しいバージョンのものです。</string>
     <string name="importer_nao_objeto">オブジェクトではありません</string>
     <string name="importer_date_ausente_ou_invalida">\"date\"がないか無効です（2026-10-01の形式で）</string>
     <string name="importer_amount_ausente_ou_invalido">\"amount\"がないか無効です</string>
-    <string name="importer_formato_testes_cryo_versao">Cryoのテスト形式、バージョン%1$s</string>
-    <string name="importer_nao_encontrei_texto_nesse">このPDFには文字が見つかりませんでした。写真やスキャンの場合、Cryoは読み取れません。</string>
+    <string name="importer_formato_testes_cryo_versao">Koshariのテスト形式、バージョン%1$s</string>
+    <string name="importer_nao_encontrei_texto_nesse">このPDFには文字が見つかりませんでした。写真やスキャンの場合、Koshariは読み取れません。</string>
     <string name="importer_sem_data_antes">前に日付がありません</string>
     <string name="importer_valor_sem_descricao">内容のない金額</string>
     <string name="importer_linha_saldo_total_ou">残高、合計、または概要の行</string>
@@ -1178,7 +1175,7 @@
     <string name="importer_mes_antes_do_dia">日付は月が先（アメリカ式）</string>
     <string name="importer_centavos_depois_virgula">小数点はカンマ</string>
     <string name="importer_parcela">\u0020- %2$s回中%1$s回目</string>
-    <string name="report_relatorio_leitura_extrato_cryo">明細の読み取りレポート · Cryo %1$s</string>
+    <string name="report_relatorio_leitura_extrato_cryo">明細の読み取りレポート · Koshari %1$s</string>
     <string name="report_gerado">作成日時 %1$s</string>
     <string name="report_versao_anonima_letras_viram">匿名版: 文字はx、数字は9に置き換わります。各行の形はそのままです。</string>
     <string name="report_arquivo_2">ファイル: %1$s（%2$s）</string>
@@ -1328,27 +1325,27 @@
     <string name="tx_pagamento_divida_registrado">%1$sの返済を記録しました</string>
     <string name="tx_ex_almoco">例: ランチ</string>
     <string name="backup_invalid_file">有効なバックアップファイルではありません。</string>
-    <string name="backup_not_cryo_file">このファイルはCryoのバックアップではありません。</string>
-    <string name="backup_newer_version">このバックアップは新しいバージョンのCryoで作られています。アプリを更新してください。</string>
-    <string name="backup_err_foreign">このフォルダには、このスマホが作っていないcryo-backup.jsonがあります。消さないようにCryoは置き換えませんでした。「フォルダを変更」で同じフォルダを選んでどうするか決めるか、「複数のコピーを残す」を選んでください。</string>
-    <string name="backup_err_changed_folder">前回のバックアップのあと、フォルダのcryo-backup.jsonがほかのスマホやアプリで変更されました。そのバージョンを消さないよう、Cryoは置き換えませんでした。「フォルダを変更」で同じフォルダを選んでどうするか決めてください。</string>
-    <string name="backup_err_changed_cloud">前回のバックアップのあと、クラウドのファイルがほかのスマホやアプリで変更されました。そのバージョンを消さないよう、Cryoは置き換えませんでした。「変更」で同じファイルを選んでどうするか決めてください。</string>
+    <string name="backup_not_cryo_file">このファイルはKoshariのバックアップではありません。</string>
+    <string name="backup_newer_version">このバックアップは新しいバージョンのKoshariで作られています。アプリを更新してください。</string>
+    <string name="backup_err_foreign">このフォルダには、このスマホが作っていないcryo-backup.jsonがあります。消さないようにKoshariは置き換えませんでした。「フォルダを変更」で同じフォルダを選んでどうするか決めるか、「複数のコピーを残す」を選んでください。</string>
+    <string name="backup_err_changed_folder">前回のバックアップのあと、フォルダのcryo-backup.jsonがほかのスマホやアプリで変更されました。そのバージョンを消さないよう、Koshariは置き換えませんでした。「フォルダを変更」で同じフォルダを選んでどうするか決めてください。</string>
+    <string name="backup_err_changed_cloud">前回のバックアップのあと、クラウドのファイルがほかのスマホやアプリで変更されました。そのバージョンを消さないよう、Koshariは置き換えませんでした。「変更」で同じファイルを選んでどうするか決めてください。</string>
     <string name="backup_err_cant_read">この場所にあるバックアップを読み込めませんでした（クラウドが接続されていない可能性があります）。</string>
-    <string name="backup_err_newer">この場所にあるバックアップは新しいバージョンのCryoで作られています。</string>
+    <string name="backup_err_newer">この場所にあるバックアップは新しいバージョンのKoshariで作られています。</string>
     <string name="backup_err_damaged">この場所にあるバックアップは壊れているようです。</string>
-    <string name="backup_err_not_cryo">このフォルダには、Cryoのバックアップではないcryo-backup.jsonがすでにあります。</string>
+    <string name="backup_err_not_cryo">このフォルダには、Koshariのバックアップではないcryo-backup.jsonがすでにあります。</string>
     <string name="backup_err_cant_open_folder">このフォルダを開けませんでした。もう一度試すか、別のフォルダを選んでください。</string>
-    <string name="backup_err_read_data">今はCryoのデータを読み込めませんでした。あとでもう一度試します。</string>
+    <string name="backup_err_read_data">今はKoshariのデータを読み込めませんでした。あとでもう一度試します。</string>
     <string name="backup_err_cant_check">書き込む前の確認のためにファイルを開けませんでした（クラウドが接続されていないか、ファイルが削除された可能性があります）。あとでもう一度試します。続く場合は保存先を選び直してください。</string>
 
-    <!-- Como usar o Cryo (RF-TOUR) -->
-    <string name="tour_how_to_use">Cryoの使い方</string>
+    <!-- Como usar o Koshari (RF-TOUR) -->
+    <string name="tour_how_to_use">Koshariの使い方</string>
     <string name="tour_how_to_use_sub">アニメーションでアプリを簡単にご紹介</string>
     <string name="tour_1_title">数秒で記録</string>
-    <string name="tour_1_text">いつもの言葉で書くか話してください。Cryoが金額・カテゴリ・口座を読み取ります。あとは確認して保存するだけです。</string>
+    <string name="tour_1_text">好きな書き方で入力できます。Koshariが金額、カテゴリ、口座を読み取るので、確認して保存するだけです。</string>
     <string name="tour_1_phrase">ランチ %1$s</string>
     <string name="tour_1_lunch">ランチ</string>
-    <string name="tour_2_text">今の支出ペースから、月末にいくら残りそうか、1日あたりいくら使えるかをCryoが表示します。</string>
+    <string name="tour_2_text">今の支出ペースから、月末にいくら残りそうか、1日あたりいくら使えるかをKoshariが表示します。</string>
     <string name="tour_2_per_day">1日あたり%1$sまで使えます</string>
     <string name="tour_3_title">カードも分割払いも安心</string>
     <string name="tour_3_text">分割払いで買いましたか？各回の支払いは正しい請求月に入り、利用可能枠の残りもひと目でわかります。</string>
@@ -1390,14 +1387,14 @@
     <string name="engine_goal_chance">期限内の確率%1$s</string>
     <string name="engine_goal_eta">毎月%1$sのペースなら、%2$sに達成</string>
     <string name="engine_health_how">スコアの計算方法：固定の重みを持つ6つの項目（月の余り25、備え25、分割と借入20、カード10、期日どおり10、安定性10）を、直近%1$dか月分で計算します。</string>
-    <string name="engine_health_learning">約2か月分の記録がたまると、Cryoがスコアを計算します。</string>
+    <string name="engine_health_learning">約2か月分の記録がたまると、Koshariがスコアを計算します。</string>
     <string name="engine_health_learning_title">まだあなたを知っている途中です</string>
     <string name="engine_health_not_advice">これは金融アドバイスではなく、あなたの記録だけから作ったお金の姿です。</string>
     <string name="engine_health_title">家計の健康度</string>
     <string name="engine_health_weakest">いま最も影響している項目：%1$s</string>
     <string name="engine_inflation_change">インフレ率を変更</string>
     <string name="engine_inflation_compare">インフレ率と比べる</string>
-    <string name="engine_inflation_help">Cryoはインターネットを使わないため、指数を調べられません。過去12か月の国のインフレ率を入力してください（例：2.5）。</string>
+    <string name="engine_inflation_help">Koshariはインターネットを使わないため、指数を調べられません。過去12か月の国のインフレ率を入力してください（例：2.5）。</string>
     <string name="engine_inflation_label">12か月のインフレ率（%）</string>
     <string name="engine_inflation_remove">比べない</string>
     <string name="engine_inflation_title">インフレ率</string>
@@ -1427,13 +1424,13 @@
     <string name="engine_pill_variable">金額が変動</string>
     <string name="engine_plan_avalanche">金利の高い順</string>
     <string name="engine_plan_avalanche_why">支払う利息の合計がいちばん少なくなります。</string>
-    <string name="engine_plan_empty">返済中の借入があると、Cryoが最適な返し方をここに表示します。</string>
+    <string name="engine_plan_empty">返済中の借入があると、Koshariが最適な返し方をここに表示します。</string>
     <string name="engine_plan_empty_title">返済中の借入はありません</string>
     <string name="engine_plan_extra">毎月の追加額</string>
     <string name="engine_plan_free_in">完済の見込み</string>
     <string name="engine_plan_how">組み込み金利：契約の残り回数分の支払いが、今日の残高と等しくなる利率です。登録した残高に利息が含まれていればゼロになります。計画ではすべての分割を払い、追加額（と完済した分の支払い額）を対象の借入に回します。</string>
     <string name="engine_plan_interest">完済までの利息：%1$s</string>
-    <string name="engine_plan_intro">毎月いくら多く払えますか？完済の時期と、節約できる利息をCryoが表示します。</string>
+    <string name="engine_plan_intro">毎月いくら多く払えますか？完済の時期と、節約できる利息をKoshariが表示します。</string>
     <string name="engine_plan_never">このペースでは借入が終わりません。毎月の追加額を増やしてください。</string>
     <string name="engine_plan_order">返済の順番</string>
     <string name="engine_plan_saved">利息を%1$s節約できます</string>
@@ -1450,9 +1447,9 @@
     <string name="engine_rate_title">組み込み金利</string>
     <string name="engine_rate_unknown">金利不明（定額の分割なし）</string>
     <string name="engine_recurring_detail">%1$s・%2$d回・%3$sから</string>
-    <string name="engine_recurring_empty">給料・家賃・サブスクなど、記録の中でくり返すものをCryoが自動で見つけてここに表示します。</string>
+    <string name="engine_recurring_empty">給料・家賃・サブスクなど、記録の中でくり返すものをKoshariが自動で見つけてここに表示します。</string>
     <string name="engine_recurring_empty_title">まだくり返しはありません</string>
-    <string name="engine_recurring_how">同じ説明、近い金額、決まった日付からCryoがくり返しを自動で見つけました。タップすると固定費にしたり非表示にしたりできます。</string>
+    <string name="engine_recurring_how">同じ説明、近い金額、決まった日付からKoshariがくり返しを自動で見つけました。タップすると固定費にしたり非表示にしたりできます。</string>
     <string name="engine_recurring_income_month">くり返しの収入：月%1$s</string>
     <string name="engine_recurring_month">くり返しの支出：月%1$s</string>
     <string name="engine_recurring_next">%1$s・次回：%2$s</string>
@@ -1485,12 +1482,12 @@
     </plurals>
     <string name="sec_wrong_password">パスワードが違います（またはファイルが変更されています）。もう一度試してください。</string>
     <string name="sec_password_needed">このバックアップはパスワードで保護されています。</string>
-    <string name="sec_backup_locked_found">ここにはパスワードで保護されたCryoのバックアップがあります。復元するには、設定 › バックアップを復元 を使ってください（パスワードを聞かれます）。</string>
+    <string name="sec_backup_locked_found">ここにはパスワードで保護されたKoshariのバックアップがあります。復元するには、設定 › バックアップを復元 を使ってください（パスワードを聞かれます）。</string>
     <string name="sec_protect_title">バックアップをパスワードで保護</string>
     <string name="sec_protect_on">パスワードがないとバックアップは読めません（AES-256）</string>
     <string name="sec_protect_off">現在バックアップは誰でも読めるファイルです。安全な場所に保管してください</string>
     <string name="sec_protect_sheet_title">バックアップのパスワード</string>
-    <string name="sec_protect_warning">このパスワードがないとバックアップは開けません。Cryoでも復元できません。安全な場所に書き留めてください。この端末では、自動バックアップが自動的に使います。</string>
+    <string name="sec_protect_warning">このパスワードがないとバックアップは開けません。Koshariでも復元できません。安全な場所に書き留めてください。この端末では、自動バックアップが自動的に使います。</string>
     <string name="sec_password">パスワード</string>
     <string name="sec_password_again">パスワードをもう一度</string>
     <string name="sec_password_short">%1$d文字以上にしてください</string>
@@ -1504,38 +1501,6 @@
     <string name="sec_open_help">このバックアップを保護したときのパスワードを入力してください。</string>
     <string name="sec_open_button">開く</string>
     <string name="sec_opening">開いています…</string>
-    <string name="voice_preparing">準備中…</string>
-    <string name="voice_listening">聞いています…</string>
-    <string name="voice_thinking">理解しています…</string>
-    <string name="voice_done">わかりました</string>
-    <string name="voice_engine_whisper">Whisper・この端末だけで処理</string>
-    <string name="voice_engine_phone">端末の音声認識</string>
-    <string name="voice_hint">話しかけるように：「スーパー 3000円 カードで」</string>
-    <string name="voice_finish">完了</string>
-    <string name="voice_save">保存・%1$s</string>
-    <string name="voice_adjust">修正</string>
-    <string name="voice_again">もう一度話す</string>
-    <string name="voice_nothing">何も聞こえませんでした。マイクの近くで話して、もう一度試してください。</string>
-    <string name="voice_check">足りない情報があります（金額または口座）。「修正」をタップしてください。</string>
-    <string name="voice_mic_desc">マイク：タップで終了</string>
-    <string name="voice_mic_title">マイクを使う</string>
-    <string name="voice_mic_text">話した内容を理解するために、Cryoはマイクを使います。音声は端末の中だけで処理され、すぐに消去されます。Cryoはインターネットにも接続しません。</string>
-    <string name="voice_mic_allow">マイクを許可</string>
-    <string name="voice_mic_denied">マイクが使えないため、端末の音声入力画面を使います。</string>
-    <string name="voice_mic_busy">マイクを使えませんでした。別のアプリが使用中かもしれません。</string>
-    <string name="voice_prompt_example">ランチ 1200円 デビットで。タクシー 1890円 カードで。スーパー 3000円。昨日、薬局 450円。</string>
-    <string name="settings_voice_title">音声認識</string>
-    <string name="settings_voice_whisper">Whisper（Cryoの中）</string>
-    <string name="settings_voice_whisper_desc">オフラインで動作し、口座やカードの名前もわかります。数秒間プロセッサを使います。</string>
-    <string name="settings_voice_phone">端末の音声認識</string>
-    <string name="settings_voice_phone_desc">システム標準のもの（端末が対応していればオフラインで）。</string>
-    <string name="settings_voice_unsupported">この端末ではWhisperを使えません。端末の音声認識を使います。</string>
-    <plurals name="voice_save_many">
-        <item quantity="other">%1$d件を保存・%2$s</item>
-    </plurals>
-    <plurals name="voice_saved_many">
-        <item quantity="other">%1$d件を保存しました</item>
-    </plurals>
     <string name="goal_art_desc">イラスト：%1$s</string>
     <string name="art_target">的</string>
     <string name="art_house">家</string>
@@ -1627,7 +1592,7 @@
     <string name="alert_week_more">いつもより%1$s多め。一番使ったのは%2$s。</string>
     <string name="alert_week_d">一番使った日：%1$s。</string>
     <string name="alert_you">あなた</string>
-    <string name="alert_public_title">Cryo</string>
+    <string name="alert_public_title">Koshari</string>
     <string name="alert_public_text">新しいお知らせ。ロックを解除して確認してください。</string>
     <string name="alert_action_paid">支払い済み</string>
     <string name="alert_action_snooze">明日また通知</string>
@@ -1672,8 +1637,8 @@
     <string name="alert_ex_service">動画配信</string>
     <string name="alerts_settings_title">通知とサウンド</string>
     <string name="alerts_settings_sub">毎日のリマインダー、通知の種類、口調、サウンド</string>
-    <string name="alerts_intro">Cryoは必要なときだけ話します。普通の通知は1日1件まで、支払いは必ずその日に。</string>
-    <string name="alerts_no_permission">この端末ではCryoの通知がオフになっています。</string>
+    <string name="alerts_intro">Koshariは必要なときだけ話します。普通の通知は1日1件まで、支払いは必ずその日に。</string>
+    <string name="alerts_no_permission">この端末ではKoshariの通知がオフになっています。</string>
     <string name="alerts_allow">通知を許可</string>
     <string name="alerts_tone">口調</string>
     <string name="alerts_tone_friend">フレンドリー</string>
@@ -1701,7 +1666,7 @@
     <string name="alerts_group_summaries">まとめ</string>
     <string name="alerts_group_summaries_desc">日曜に1週間のまとめ、月初に先月の結果</string>
     <string name="alerts_sounds">サウンド</string>
-    <string name="alerts_sounds_on">Cryoのサウンド</string>
+    <string name="alerts_sounds_on">Koshariのサウンド</string>
     <string name="alerts_sounds_desc">保存時、目標達成時、通知で鳴ります。端末のマナーモードが常に優先されます。</string>
     <string name="alerts_slots_note">通知は1日2回だけ：朝（9時ごろ）と毎日のリマインダーの時刻。深夜には届きません。</string>
     <string name="reminder_ask_title">いつ記録をリマインドしましょうか？</string>
@@ -1710,7 +1675,6 @@
     <string name="reminder_ask_ok">%1$sにリマインド</string>
     <string name="reminder_ask_none">リマインダーはいらない</string>
     <string name="bar_type_title">入力して記録</string>
-    <string name="voice_dev_ms">%1$d ms</string>
     <string name="budget_month_title">%1$sの支出</string>
     <string name="budget_month_move">予算を回す</string>
     <string name="budget_month_no_budget">予算なし</string>
@@ -1742,9 +1706,6 @@
     <plurals name="moment_days_left">
         <item quantity="other">月末まであと%1$d日</item>
     </plurals>
-    <string name="dev_voice">音声</string>
-    <string name="dev_voice_flash">Whisperの高速アテンション（テスト）</string>
-    <string name="dev_voice_flash_desc" formatted="false">パソコンでは同じ結果で約20%速くなりました。時間は音声画面に表示されます。止まったり間違えたりしたらオフにしてください。</string>
     <string name="sec_protection_unavailable">パスワード保護はオンですが、この端末のキーストアが鍵を渡しませんでした。パスワードなしでは何も保存していません。設定でバックアップの保護をいったんオフにして、もう一度オンにしてください。</string>
     <!-- 1.8: o previsor nas telas (RF-PRV-08) -->
     <string name="prv_model_profile">曜日ごとの傾向</string>
@@ -1798,7 +1759,7 @@
     <string name="prf_open">プロフィールと設定</string>
     <string name="prf_edit">プロフィールを編集</string>
     <string name="prf_all_settings">すべての設定</string>
-    <string name="prf_all_settings_hint">カテゴリ、バックアップ、音声、言語など</string>
+    <string name="prf_all_settings_hint">カテゴリ、バックアップ、言語ほか</string>
     <string name="prf_lock">アプリのロック</string>
     <string name="prf_on">オン</string>
     <string name="prf_alerts_hint">トーン、毎日のリマインダー、サウンド</string>
@@ -1815,15 +1776,15 @@
     <string name="prf_photo_hint">写真はこの端末だけに保存されます。バックアップには入らず、写真へのアクセス許可も求めません。</string>
     <string name="prf_photo_failed">その写真を開けませんでした</string>
     <string name="prf_color">色</string>
-    <!-- 1.9: guia Aprender o Cryo (RF-GUI) -->
-    <string name="guide_tip">Cryoのヒント</string>
+    <!-- 1.9: guia Aprender o Koshari (RF-GUI) -->
+    <string name="guide_tip">Koshariのヒント</string>
     <string name="guide_show">見せて</string>
     <string name="guide_later">あとで</string>
-    <string name="learn_title">Cryoを知る</string>
+    <string name="learn_title">Koshariを知る</string>
     <string name="learn_progress">%2$d個中%1$d個はもう使っています</string>
     <string name="learn_count">%1$d/%2$d</string>
     <string name="learn_intro">項目をタップすると場所を案内します。すでに使っているものにはチェックが付きます。</string>
-    <string name="learn_tips">Cryoのヒント</string>
+    <string name="learn_tips">Koshariのヒント</string>
     <string name="learn_tips_hint">1日1回まで。まだ使っていない機能だけ案内します。</string>
     <string name="learn_level_start">はじめる</string>
     <string name="learn_level_organize">整理する</string>
@@ -1832,9 +1793,7 @@
     <string name="learn_level_protect">守る</string>
     <string name="learn_level_beyond">もっと使う</string>
     <string name="lesson_phrase_t">ひとことで記録</string>
-    <string name="lesson_phrase_x">「ランチ 850円 デビット」のように話すとおりに書けば、残りはCryoが入力します。</string>
-    <string name="lesson_voice_t">話して記録</string>
-    <string name="lesson_voice_x">バー中央のマイクをタップして支出を話します。長押しすると入力欄が開きます。</string>
+    <string name="lesson_phrase_x">「ランチ 850円 デビット」のように話すとおりに書けば、残りはKoshariが入力します。</string>
     <string name="lesson_edit_t">記録を直す・消す</string>
     <string name="lesson_edit_x">取引一覧で項目をタップすると、金額・日付・カテゴリの変更や削除ができます。</string>
     <string name="lesson_categories_t">カテゴリを自分好みに</string>
@@ -1858,11 +1817,11 @@
     <string name="lesson_recurring_t">毎月くり返す支出</string>
     <string name="lesson_recurring_x">給料・家賃・サブスクを自動で見つけ、値上がりを知らせ、ワンタップで固定費にできます。</string>
     <string name="lesson_backup_t">自動バックアップ</string>
-    <string name="lesson_backup_x">データはこの端末にしかありません。フォルダかクラウドを選ぶと、Cryoが自動でコピーを保存します。</string>
+    <string name="lesson_backup_x">データはこの端末にしかありません。フォルダかクラウドを選ぶと、Koshariが自動でコピーを保存します。</string>
     <string name="lesson_lock_t">アプリをロック</string>
     <string name="lesson_lock_x">ロックをオンにすると、開くたびに指紋・顔・端末のパスワードを求めます。</string>
     <string name="lesson_import_t">明細を取り込む</string>
-    <string name="lesson_import_x">銀行アプリで明細（OFX・CSV・表計算・PDF）を保存すると、Cryoがすべて読み込みます。取り込む前に確認できます。</string>
+    <string name="lesson_import_x">銀行アプリで明細（OFX・CSV・表計算・PDF）を保存すると、Koshariがすべて読み込みます。取り込む前に確認できます。</string>
     <string name="lesson_shopping_t">買い物モード</string>
     <string name="lesson_shopping_x">買い物の前に上限を決めると、使った額と残りが通知にリアルタイムで表示されます。</string>
     <string name="lesson_invest_t">投資の評価額を更新</string>
@@ -1891,7 +1850,7 @@
     <string name="proj_min_balance">最低残高の見込み：%2$sに%1$s</string>
     <string name="proj_min_hint">前もって備えられます：投資を解約する、大きな支出を先送りする、入金を前倒しする。</string>
     <!-- 1.5: apoiar o projeto (Buy Me a Coffee) -->
-    <string name="settings_support">Cryoを応援する</string>
+    <string name="settings_support">Koshariを応援する</string>
     <string name="settings_support_sub">開発者にコーヒーを1杯（ブラウザが開きます）</string>
     <!-- 1.5: contas fixas com ritmo, parcelas, juros e prazo (RF-CFX-09..12) -->
     <string name="bill_every">どのくらいの頻度で</string>
@@ -1947,14 +1906,14 @@
         <item quantity="other">%1$d件</item>
     </plurals>
     <!-- RF-IMP-24: conferir e acertar o saldo depois de importar -->
-    <string name="import_saldo_cryo_mesmo_dia">同じ日のCryoの残高</string>
+    <string name="import_saldo_cryo_mesmo_dia">同じ日のKoshariの残高</string>
     <string name="import_saldo_confere">銀行と一致しています。</string>
-    <string name="import_saldo_diferenca">差額は%1$sです。取り込まなかった明細の行、銀行にないCryoの取引、または以前から口座にあったお金かもしれません。必要ならタップしてCryoを銀行に合わせます。取引は作らず、口座の開始残高を調整します。</string>
+    <string name="import_saldo_diferenca">差額は%1$sです。取り込まなかった明細の行、銀行にないKoshariの取引、または以前から口座にあったお金かもしれません。必要ならタップしてKoshariを銀行に合わせます。取引は作らず、口座の開始残高を調整します。</string>
     <string name="import_saldo_leitura_nao_fecha">注意：読み取った内容が明細の開始残高と最終残高に合いません（差額%1$s）。残高を合わせる前に、取り込んだ取引を確認してください。</string>
     <string name="import_acertar_saldo">残高を合わせる</string>
     <string name="import_saldo_sem_no_arquivo">このファイルには口座残高がありません。銀行アプリと比べて、違っていれば今の残高を入力してください。</string>
     <string name="import_informar_saldo">今の残高を入力</string>
-    <string name="import_saldo_acertado_auto">Cryoがこの口座の開始残高を%1$s調整し、銀行と同じ地点から始まるようにしました。取引は作成されていません。</string>
+    <string name="import_saldo_acertado_auto">Koshariがこの口座の開始残高を%1$s調整し、銀行と同じ地点から始まるようにしました。取引は作成されていません。</string>
     <string name="import_desfazer_acerto">調整を元に戻す</string>
     <string name="import_saldo_antes_extrato">明細の前の残高</string>
     <!-- RF-EXT-07 (busca com período e valor) e RF-FIX-11 (conta fixa paga por fora) -->
@@ -1962,49 +1921,13 @@
     <string name="txs_escopo_mes">月</string>
     <string name="txs_escopo_ano">年</string>
     <string name="plan_fora_do_saldo">どの口座の残高も変えない</string>
-    <string name="plan_fora_do_saldo_hint">残高を変えずに完了にします。Cryoが追っていない現金で払った・受け取ったもの向けです。月のまとめには引き続き含まれます。</string>
+    <string name="plan_fora_do_saldo_hint">残高を変えずに完了にします。Koshariが追っていない現金で払った・受け取ったもの向けです。月のまとめには引き続き含まれます。</string>
     <!-- RF-EXT-07: setas da busca por ano -->
     <string name="txs_ano_anterior">前の年</string>
     <string name="txs_proximo_ano">次の年</string>
 
     <!-- 1.6: modelo de voz importado pela pessoa (RF-VOZ-15, ui/screens/VoiceModelUi.kt) -->
-    <string name="settings_voice_model">音声モデル</string>
     <string name="voice_mb">%1$s MB</string>
-    <string name="voice_model_base">Base (5 bits)</string>
-    <string name="voice_model_base8">Base (8 bits)</string>
-    <string name="voice_model_base8_desc">5ビットのBaseより少し正確で、少し遅めです。</string>
-    <string name="voice_model_base_desc">正確さと速さのバランス型。1.5までCryoに入っていたものと同じです。</string>
-    <string name="voice_model_checking">ファイルを確認しています…</string>
-    <string name="voice_model_choose_title">Cryoが使えるモデル</string>
-    <string name="voice_model_damaged">保存していた音声モデルが元のファイルと一致しなくなったため削除しました。もう一度ファイルを選んでください。</string>
-    <string name="voice_model_download">モデルをダウンロード（%1$s）</string>
-    <string name="voice_model_download_official">公式の配布元からダウンロード</string>
-    <string name="voice_model_from_cryo">CryoのGitHub</string>
-    <string name="voice_model_from_hf">Hugging Face</string>
-    <string name="voice_model_incomplete">ファイルが不完全か壊れています。もう一度ダウンロードして選び直してください。</string>
-    <string name="voice_model_installed">インストール済み：%1$s · %2$s</string>
-    <string name="voice_model_license">Whisperモデル（OpenAI）、whisper.cpp形式、MITライセンス。Cryoは公式ファイルだけを受け付け、それぞれのSHA-256を確認します。</string>
-    <string name="voice_model_needed_text">Cryoの音声はインターネットなしで動きますが、%1$sのファイル（Whisperモデル）が必要です。ブラウザで一度ダウンロードし、ここでファイルを選んでください。Cryoが正しいファイルか確かめて保存します。</string>
-    <string name="voice_model_needed_title">Cryoの音声を一度だけダウンロード</string>
-    <string name="voice_model_new_16">1.6の変更点：音声モデルはアプリに含まれなくなりました。これでCryoはF-Droidに載せられ、アプリもずっと小さくなりました。</string>
-    <string name="voice_model_no_space">スマホの空き容量が足りません。%1$s空けてからもう一度試してください。</string>
-    <string name="voice_model_none">モデルがありません。それまではスマホの音声認識を使います。</string>
-    <string name="voice_model_not_model">このファイルはCryoが知っている音声モデルではありません。</string>
-    <string name="voice_model_ok">完了：Cryoの音声はインターネットなしで使えます。</string>
-    <string name="voice_model_pick">ダウンロード済み：ファイルを選ぶ</string>
-    <string name="voice_model_recommended">おすすめ</string>
-    <string name="voice_model_remove">モデルを削除（%1$s空きます）</string>
-    <string name="voice_model_removed">音声モデルを削除しました</string>
-    <string name="voice_model_small">Small (5 bits)</string>
-    <string name="voice_model_small8">Small (8 bits)</string>
-    <string name="voice_model_small8_desc">この中でいちばん正確で、いちばん重いモデル。とても高性能なスマホ向け。</string>
-    <string name="voice_model_small_desc">より正確ですが、かなり遅くなります。高性能なスマホ向け。</string>
-    <string name="voice_model_tiny">Tiny (5 bits)</string>
-    <string name="voice_model_tiny8">Tiny (8 bits)</string>
-    <string name="voice_model_tiny8_desc">軽く、5ビットのTinyより少し正確です。</string>
-    <string name="voice_model_tiny_desc">いちばん軽くて速いモデル。名前や金額の聞き間違いが多めです。</string>
-    <string name="voice_model_unreadable">選んだファイルを読み込めませんでした。もう一度試してください。</string>
-    <string name="voice_model_use_phone">今はしない：スマホの音声認識を使う</string>
 
     <!-- 1.6: o fim do mês que fecha (RF-PRV-10, ui/screens/InsightsScreen.kt) -->
 
@@ -2016,21 +1939,21 @@
     <string name="inc_base">予算のもと</string>
     <string name="inc_fixed">固定収入</string>
     <string name="inc_fixed_costs_over">固定費（毎月%1$s）が必需の枠（%2$s）をすでに超えています。</string>
-    <string name="inc_fixed_hint">給料など毎月入るお金。Cryoは記録から%1$sを見つけました。</string>
+    <string name="inc_fixed_hint">給料など毎月入るお金。Koshariは記録から%1$sを見つけました。</string>
     <string name="inc_income">毎月の収入</string>
-    <string name="inc_intro">収入を入れると、Cryoがカテゴリごとの使う額と貯める額を提案します。「この上限を使う」をタップするまで何も変わりません。</string>
+    <string name="inc_intro">収入を入れると、Koshariがカテゴリごとの使う額と貯める額を提案します。「この上限を使う」をタップするまで何も変わりません。</string>
     <string name="inc_limit_hint">提案は出発点にすぎません。自由に変えてください。</string>
     <string name="inc_limits">カテゴリごとの上限の提案</string>
-    <string name="inc_limits_none">いくつか支出を記録すると、Cryoがカテゴリごとの上限を提案します。</string>
-    <string name="inc_need_income">収入を入れると、Cryoが予算を提案します。</string>
+    <string name="inc_limits_none">いくつか支出を記録すると、Koshariがカテゴリごとの上限を提案します。</string>
+    <string name="inc_need_income">収入を入れると、Koshariが予算を提案します。</string>
     <string name="inc_needs">生活の必需</string>
     <string name="inc_needs_short">必需</string>
-    <string name="inc_not_advice">これは投資の種類で、商品ではありません。Cryoは銀行や特定の商品をすすめません。投資する前に条件をよく確認してください。</string>
+    <string name="inc_not_advice">これは投資の種類で、商品ではありません。Koshariは銀行や特定の商品をすすめません。投資する前に条件をよく確認してください。</string>
     <string name="inc_reserve_done">緊急用の備えはもう十分です（%1$s）。これからは目標と長期に回します。</string>
     <plurals name="inc_reserve_progress">
         <item quantity="other">緊急用の備え：%2$s（必需の6か月分）のうち%1$sあります。この分を貯めると%3$dか月でそろいます。</item>
     </plurals>
-    <string name="inc_reset">Cryoが見つけた額を使う</string>
+    <string name="inc_reset">Koshariが見つけた額を使う</string>
     <string name="inc_save_goals">期限のある目標</string>
     <string name="inc_save_goals_desc">1〜5年後に欲しいもののために。その時期に満期になる固定金利のもの。</string>
     <string name="inc_save_long">長期</string>
@@ -2049,7 +1972,7 @@
     <string name="inc_variable">予算に入れる変動収入</string>
     <string name="inc_variable_none">最近の月にはまだ変動する収入が見つかっていません。</string>
     <string name="inc_variable_range">最近の月は%1$sから%2$s（平均%3$s）でした。</string>
-    <string name="inc_variable_warning">月ごとに変わるので、Cryoはいちばん少ない月の額で数えることをすすめます。少ない月は予算が苦しくなります。</string>
+    <string name="inc_variable_warning">月ごとに変わるので、Koshariはいちばん少ない月の額で数えることをすすめます。少ない月は予算が苦しくなります。</string>
     <string name="inc_wants">楽しみ</string>
     <string name="inc_wants_short">楽しみ</string>
     <string name="plan_by_income_title">収入から計画する</string>
@@ -2114,7 +2037,7 @@
     <string name="inbox_open_count">お知らせを開く：新着%1$s件</string>
     <string name="inbox_group_attention">対応が必要</string>
     <string name="inbox_group_soon">この数日のうちに</string>
-    <string name="inbox_group_insights">Cryoからのお知らせ</string>
+    <string name="inbox_group_insights">Koshariからのお知らせ</string>
     <string name="inbox_empty_title">すべて順調です</string>
     <string name="inbox_empty_text">対応が必要なこと（期限が近い固定費、上限に近い予算など）があると、ここに表示されます。</string>
     <string name="inbox_month_negative">確定している分だけで、今月は赤字で終わります：%1$s</string>
@@ -2147,10 +2070,6 @@
     <string name="settings_group_entries">記録</string>
     <string name="settings_main_account">メイン口座</string>
     <string name="settings_main_account_none">なし：記録するときに選びます</string>
-    <string name="settings_group_voice">音声</string>
-    <string name="settings_voice_sub_whisper">Whisper・%1$s</string>
-    <string name="settings_voice_sub_whisper_none">Whisper・音声モデルがありません</string>
-    <string name="settings_voice_sub_unsupported">このスマホではWhisperを使えません</string>
     <string name="settings_data_where">データの保存場所</string>
     <string name="budget_general">全体</string>
     <string name="budget_general_title">全体の予算</string>
@@ -2175,7 +2094,7 @@
     <string name="bills_received_group">受け取り済み：%1$d件</string>
     <string name="bills_debts_paid_group">支払い済みの返済：%1$d件</string>
     <string name="bills_skipped_group">今月スキップしたもの：%1$d件</string>
-    <string name="bills_recurring_sub">Cryoが自動で見つけたサブスクや固定費</string>
+    <string name="bills_recurring_sub">Koshariが自動で見つけたサブスクや固定費</string>
     <string name="goal_tile_of">%1$s中</string>
     <string name="goal_sheet_progress">%2$sのうち%1$sを貯めました</string>
     <string name="insights_flow_view_bars">棒グラフ</string>
@@ -2186,7 +2105,7 @@
     <string name="lock_again_1">1分後</string>
     <string name="lock_again_5">5分後</string>
     <string name="lock_again_15">15分後</string>
-    <string name="lock_again_hint">Cryo を離れてから、もう一度ロック解除を求めるまでの時間です。「すぐに」は、画面が消えたあとも含めて、戻るたびに求めます。</string>
+    <string name="lock_again_hint">Koshari を離れてから、もう一度ロック解除を求めるまでの時間です。「すぐに」は、画面が消えたあとも含めて、戻るたびに求めます。</string>
     <string name="privacy_title">プライバシーモード</string>
     <string name="privacy_sub">スクリーンショットと画面録画を防ぎます。銀行アプリのように真っ黒になります。</string>
     <string name="privacy_sub_old">Android 12 以前では、ロックを使うとこの保護も自動でオンになります。</string>
@@ -2212,12 +2131,12 @@
     <string name="org_block_skipped">今月スキップしたもの</string>
     <string name="org_block_goals_total">これまでに貯めた額</string>
     <string name="org_block_goals_archived">アーカイブした目標</string>
-    <string name="widget_description">Cryo の数字をホーム画面に。サイズは自由に変えられます。</string>
+    <string name="widget_description">Koshari の数字をホーム画面に。サイズは自由に変えられます。</string>
     <string name="widget_per_day">1日あたり%1$s</string>
     <string name="widget_left_of">/ %1$s</string>
-    <string name="widget_no_general">Cryo で全体の予算を決めてください。</string>
+    <string name="widget_no_general">Koshari で全体の予算を決めてください。</string>
     <string name="widget_no_bills">これから期限の来る固定費はありません。</string>
-    <string name="widget_empty">Cryo を開いて始めましょう。</string>
+    <string name="widget_empty">Koshari を開いて始めましょう。</string>
     <string name="widget_entry">記録</string>
     <string name="widget_config_title">ウィジェットを編集</string>
     <string name="widget_config_hint">大きく表示する数字と、その下に出す内容を選んでください。ウィジェットはサイズに合わせて整います。</string>
@@ -2228,4 +2147,25 @@
     <string name="widget_line_entry">「記録」ボタン</string>
     <string name="widget_privacy_note">ロックがオンでも、ウィジェットには金額が表示されます。ホーム画面で誰にでも見えます。</string>
     <string name="widget_save">保存</string>
+    <string name="cat_more">その他…</string>
+    <string name="plan_tab_upcoming">Upcoming</string>
+    <string name="plan_tab_commitments">Commitments</string>
+    <string name="commit_i_owe">I owe</string>
+    <string name="commit_debts_sub">%1$d open</string>
+    <string name="commit_payoff">Debt payoff plan</string>
+    <string name="commit_payoff_sub">What is left and when it ends</string>
+    <string name="commit_recurring">Subscriptions and recurring</string>
+    <string name="commit_recurring_sub">Spending that repeats every month</string>
+    <string name="commit_gam3ya">Gam3ya</string>
+    <string name="commit_gam3ya_sub">Savings circle: the payments go into your bills.</string>
+    <string name="commit_owed_to_me">Owed to me</string>
+    <string name="commit_receivables">To receive this month</string>
+    <string name="commit_receivables_sub">%1$d to receive</string>
+    <string name="upcoming_safe">Safe to spend</string>
+    <string name="upcoming_cards">Card statements</string>
+    <string name="home_upcoming">Next bill</string>
+    <string name="cat_manage">Manage categories</string>
+    <string name="settings_new_account">New account</string>
+    <string name="settings_new_card">New card</string>
+    <string name="txs_import">Import statement</string>
 </resources>
