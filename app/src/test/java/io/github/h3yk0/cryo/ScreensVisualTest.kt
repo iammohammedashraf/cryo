@@ -209,9 +209,5 @@ class ScreensVisualTest {
         captureScreenRoboImage("screenshots/124_ajustes.png")
     }
 
-    @Test fun ajustesDaVoz() {
-        show { VoiceSettingsScreen() }
-        waitText("Reconhecimento de voz")
-        captureScreenRoboImage("screenshots/125_ajustes_voz.png")
-    }
+    // (voice settings screen test removed in 3.6.0)
 }
