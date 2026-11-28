@@ -26,14 +26,7 @@ android {
         // No native voice engine: voice input was removed in 3.6.0.
     }
 
-    // RF-VOZ-10: NDK e CMake fixos (o F-Droid usa os mesmos): outra versão do compilador daria outro binário.
-    ndkVersion = "27.2.12479018"
-    externalNativeBuild {
-        cmake {
-            path = file("src/main/cpp/CMakeLists.txt")
-            version = "3.22.1"
-        }
-    }
+    // No NDK or CMake build: the app has no native code since voice input was removed in 3.6.0.
 
     signingConfigs {
         create("release") {
