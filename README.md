@@ -32,12 +32,22 @@ A personal finance app for Android: simple to use, complete, offline and open so
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="19%" alt="Dark mode">
 </p>
 
+<!-- SCREENSHOTS TO ADD (Koshari): docs/screenshots/01-home.png, 02-categories.png, 03-card-installments.png, 04-card-credit-used.png, 05-bills-new.png, 06-black-look.png -->
+<p align="center"><i>Koshari screenshots coming soon.</i></p>
+
 ## What it does
 
 - **Log by typing or speaking.** Type or say "lunch 12.50 on debit" or "tv 500 in 10 installments on credit card". Cryo understands the amount, the category, the account, the date and the installments. You just check and save.
 - **A financial engine on your phone.** The end-of-month forecast comes with a range checked against your own past, and its number is always the sum of the lines that explain it — including your bills, your budgets and what you invested. Cryo finds your salary, rent and subscriptions on its own, answers **"How will I end the year?"** with red signals on the days that need attention, tells you whether your **goals fit** at your current pace, flags unusual and repeated charges, gives a financial health score (right next to your balance), shows the interest built into your debts with a payoff plan, and the real yearly return of your investments. All calculated offline.
 - **Spending heatmap and money flow.** See which days you spend the most, in temperature colours, and where the money came from and where it went — as bars or as a funnel. Tap any part to see its transactions.
 - **Import bank statements.** OFX, CSV, spreadsheet (XLSX) or PDF: you review the list before anything goes in, with suggested categories, what is already in Cryo unchecked and credit card bill payments recognized.
+- **Your Cashew categories, ready to use.** Categories and sub-categories match the ones from Cashew, shown as a tree with each one's share of its parent, its month total and how many transactions it has this month. Sub-categories take their parent's colour, and you can reorder categories and accounts with arrows.
+- **Coloured tiles and a floating bar.** Rounded tinted icons and a floating bottom bar, plus a **pure black** background option in Settings > Appearance.
+- **Card installments you can follow.** Each installment shows "Installment N of M" with the purchase total, you can pick which installments to pay, and a "Credit used" control sets how much of the limit counts as used (all installments or only billed ones, with a manual adjustment per card).
+- **Gam3ya.** Set a start date and mark the months you already paid.
+- **Bills screen.** Add a bill by day of the month with a parts stepper, and see Pending and Paid at a glance.
+- **Extra fees on a transaction**, a time on new transactions, and multi-select with a long press to act on many at once.
+- **Your Home, your way.** Edit the shortcuts (More tile, Edit shortcuts), see everything in the Features screen, and bring back deleted items from the trash.
 - **Credit cards.** Bills, available limit and installment purchases, each installment on the right bill.
 - **Debts.** Loans, financing, agreements and money you owe someone, kept apart from the rest: how much is left, late installments, how much of your income goes to installments and when you will be debt-free.
 - **Planning.** Recurring bills (monthly, yearly or in instalments) with reminders, upcoming bills in the Statement and skipping a month, a budget per category — or **planned from your income** — that warns you when your bills do not fit, and savings goals.
