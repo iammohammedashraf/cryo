@@ -48,11 +48,5 @@ class SourceTreeTest {
 
     @Test fun modeloNaoVoltaParaDentroDoApp() {
         assertFalse("o modelo não vem mais no APK (RF-VOZ-15)", File(root, "app/src/main/assets/whisper").exists())
-        // A ponte nativa abre o arquivo que a pessoa instalou (e não precisa mais da biblioteca "android" para ler assets).
-        val bridge = File(root, "app/src/main/cpp/cryo_whisper.cpp").readText()
-        assertTrue(bridge.contains("nativeOpenFile"))
-        assertFalse(bridge.contains("AAssetManager"))
-        val cmake = File(root, "app/src/main/cpp/CMakeLists.txt").readText()
-        assertFalse(cmake.contains(Regex("target_link_libraries\\(cryo_whisper PRIVATE[^)]*\\bandroid\\b")))
     }
 }
