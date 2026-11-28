@@ -206,7 +206,7 @@ class Ledger(val s: Snapshot, val today: LocalDate) {
     fun cardOutstanding(cardId: Long): Long = cardTxs[cardId].orEmpty().sumOf {
         when (it.type) {
             TxType.EXPENSE -> it.amount
-            TxType.INCOME, TxType.CARD_PAYMENT -> -it.amount
+            TxType.INCOME, TxType.CARD_PAYMENT -> if (it.date.isAfter(today)) 0L else -it.amount
             else -> 0L
         }
     }
