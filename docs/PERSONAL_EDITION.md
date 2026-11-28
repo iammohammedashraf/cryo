@@ -93,6 +93,9 @@ A polished, English-first personal finance planner for one person, used primaril
 - Balance correction: on an account page, enter the real balance and Cryo moves the account's opening balance by the difference. No fake transaction is added, so income and spending reports are not touched. English-only for now.
 - Gam3ya: on the Bills tab, enter the monthly amount, the start and end month, and your turn month. Cryo creates one monthly expense bill and one income bill for the payout month. Set the start month to skip months before you started using the app. No database change.
 - App name is now Koshari. Each APK carries its own version number: 2.1.0 is this batch (fees box, balance correction, Gam3ya). Later batches bump it (2.2.0 and so on). Every version needs a section in CHANGELOG.md and docs/CHANGELOG.pt-BR.md; the per-language store changelog files are no longer required by the tests.
+- Pending badge: a future-dated income or expense shows a Pending badge. Tapping it moves its date to today, so it counts in the balance from then on. The ledger already ignores entries dated after today.
+- Deleting a debt also deletes its future installments.
+- Trash (2.3.0): Settings > Trash. Deleted transactions and debts are kept as backup-format JSON in a new trash table (database version 9, manual migration 8 to 9). Restore, delete forever, empty, and an auto-delete choice (7, 14, 30 days or never; default 14). Deleting a debt keeps its adjustments and payments in the trash entry.
 
 ## Upstream implementation audit
 
