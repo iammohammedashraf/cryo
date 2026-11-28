@@ -20,12 +20,13 @@ object Gam3ya {
 
     fun valid(monthly: Long, months: Int, turn: Int) = monthly > 0 && months >= 2 && turn in 1..months
 
-    fun bills(name: String, monthly: Long, months: Int, turn: Int, startYm: Int, dueDay: Int, paid: Int = 0): List<Bill> {
+    fun bills(name: String, monthly: Long, months: Int, turn: Int, startYm: Int, dueDay: Int, paid: Int = 0, group: String? = null): List<Bill> {
         val turnYm = addMonths(startYm, turn - 1)
         // [paid] months were paid before the app: no transaction is made, the bill just starts after them.
+        // [group] is the shared id that links the payment bill and the payout bill of one gam3ya.
         return listOfNotNull(
-            Bill(name = name, amount = monthly, dueDay = dueDay, kind = CategoryKind.EXPENSE, startYm = addMonths(startYm, paid.coerceAtLeast(0)), endYm = addMonths(startYm, months - 1)).takeIf { paid < months },
-            Bill(name = "$name payout", amount = payout(monthly, months), dueDay = dueDay, kind = CategoryKind.INCOME, startYm = turnYm, endYm = turnYm).takeIf { turn > paid },
+            Bill(name = name, amount = monthly, dueDay = dueDay, kind = CategoryKind.EXPENSE, startYm = addMonths(startYm, paid.coerceAtLeast(0)), endYm = addMonths(startYm, months - 1), gam3yaGroup = group).takeIf { paid < months },
+            Bill(name = "$name payout", amount = payout(monthly, months), dueDay = dueDay, kind = CategoryKind.INCOME, startYm = turnYm, endYm = turnYm, gam3yaGroup = group).takeIf { turn > paid },
         )
     }
 }
