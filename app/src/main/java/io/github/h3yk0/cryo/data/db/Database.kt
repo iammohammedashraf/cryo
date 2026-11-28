@@ -201,7 +201,7 @@ class Migration3To4 : AutoMigrationSpec {
     entities = [
         Account::class, CreditCard::class, Category::class, Tx::class, Investment::class,
         InvestmentYield::class, Goal::class, Bill::class, Budget::class, Debt::class, DebtAdjustment::class,
-        BudgetAdjustment::class, NoSpendDay::class, BillSkip::class,
+        BudgetAdjustment::class, NoSpendDay::class, BillSkip::class, TrashItem::class,
     ],
     version = 8,
     exportSchema = true,
