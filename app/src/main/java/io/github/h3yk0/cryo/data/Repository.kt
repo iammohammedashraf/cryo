@@ -242,7 +242,8 @@ class FinanceRepository(private val db: CryoDatabase, scope: CoroutineScope) {
             touched += real
             ids[kind.name + "|" + s.name] = real
         }
-        all.filter { it.id !in touched && !it.archived && dao.countTxForCategory(it.id) == 0 }.forEach { dao.putCategory(it.copy(archived = true)) }
+        val used = dao.budgetsOnce().map { it.categoryId }.toSet() + dao.billsOnce().map { it.categoryId }.toSet()
+        all.filter { it.id !in touched && it.id !in used && !it.archived && dao.countTxForCategory(it.id) == 0 }.forEach { dao.putCategory(it.copy(archived = true)) }
     }
 
     suspend fun saveTx(tx: Tx): Long = dao.putTx(tx)
