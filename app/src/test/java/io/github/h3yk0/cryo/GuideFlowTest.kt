@@ -198,7 +198,7 @@ class GuideFlowTest {
         val g = store.log()
         assertEquals(1, g.lessons[Lesson.BACKUP]?.shown)
         assertEquals(day.toEpochDay(), g.lessons[Lesson.BACKUP]?.day)
-        assertTrue(g.lessons[Lesson.VOICE]?.seen == true)
+        assertTrue(g.lessons[Lesson.EDIT]?.seen == true)
         assertEquals(listOf(day.toEpochDay()), g.tipDays)
         assertEquals(day.toEpochDay(), g.momentDay)
         assertEquals(3, g.counts[GuideCount.INSIGHTS])
