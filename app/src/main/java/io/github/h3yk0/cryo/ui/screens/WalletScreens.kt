@@ -188,7 +188,15 @@ fun WalletScreen() {
                                 a.name,
                                 subtitle = accountTypeName(a.type) + if (!a.includeInTotal) Res.s(R.string.wallet_fora_total) else "",
                                 leading = { IconBadge(accountIcon(a.type), Color(a.color)) },
-                                trailing = { MoneyText(b, style = MaterialTheme.typography.titleSmall, color = if (b < 0) CryoTheme.colors.expense else Color.Unspecified) },
+                                trailing = {
+                                    val order = accountsInOrder(l); val ix = order.indexOfFirst { it.id == a.id }; val cn = LocalContainer.current
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        MoneyText(b, style = MaterialTheme.typography.titleSmall, color = if (b < 0) CryoTheme.colors.expense else Color.Unspecified)
+                                        ReorderArrows(ix > 0, ix in 0 until order.size - 1,
+                                            { cn.launch { reorderedAccounts(l, a, true).forEach { cn.repo.saveAccount(it) } } },
+                                            { cn.launch { reorderedAccounts(l, a, false).forEach { cn.repo.saveAccount(it) } } })
+                                    }
+                                },
                                 onClick = { nav.go(Routes.account(a.id)) },
                             )
                         }
