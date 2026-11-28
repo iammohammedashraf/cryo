@@ -110,6 +110,10 @@ A polished, English-first personal finance planner for one person, used primaril
 - Gam3ya bills share one group id (`bills.gam3yaGroup`, nullable). Migration 9 to 10 adds the column; older bills stay ungrouped. Backups export and import the group, and old backup files still import.
 - Credit used (card settings) is saved in backups (`creditUsed`) and restored on import, onboarding restore and settings restore.
 
+## 4.0.0 redesign (in progress, steps 1-2 done)
+
+Approved design system: Inter font (bundled as base64 text assets, decoded to the app cache at start), tabular numbers for money, pure black dark theme and grey light theme, one accent colour, flat cards with a thin border and no shadows, tinted 40 dp category tiles, radii 8/12/16/24/28. Expense amounts use the normal text colour; the coral colour is only for overdue and over budget. Bottom bar: four tabs and one small round add button. Wallpaper colours are off by default. Steps 3 (Home, Activity, Plan, Insights) and 4 (forms, Settings) are still to do. Calculations, features and the database are unchanged.
+
 ## Upstream implementation audit
 
 Verified against the Kotlin source on the fork's base revision:
