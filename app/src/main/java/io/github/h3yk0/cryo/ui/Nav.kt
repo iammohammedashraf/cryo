@@ -108,6 +108,7 @@ import io.github.h3yk0.cryo.notify.AlertState
 import io.github.h3yk0.cryo.domain.ym
 import io.github.h3yk0.cryo.domain.key
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -577,7 +578,16 @@ private fun VoiceTabBar(currentPattern: String?, navigator: Navigator, onListen:
                 NavigationBarItem(
                     selected = currentPattern == t.pattern,
                     onClick = { if (currentPattern != t.pattern) haptics.tick(); navigator.tab(t.route) },
-                    icon = { Icon(t.icon, null) },
+                    icon = {
+                        // Reforma 4.4.0: marcador fino no tom de destaque sob o ícone da aba escolhida.
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Icon(t.icon, null)
+                            Box(
+                                Modifier.padding(top = 2.dp).size(width = 18.dp, height = 3.dp).clip(CircleShape)
+                                    .background(if (currentPattern == t.pattern) MaterialTheme.colorScheme.primary else androidx.compose.ui.graphics.Color.Transparent),
+                            )
+                        }
+                    },
                     colors = androidx.compose.material3.NavigationBarItemDefaults.colors(
                         indicatorColor = androidx.compose.ui.graphics.Color.Transparent,
                         selectedIconColor = MaterialTheme.colorScheme.primary, selectedTextColor = MaterialTheme.colorScheme.primary,
