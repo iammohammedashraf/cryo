@@ -1099,7 +1099,7 @@ private fun BillCycleFields(
             onPrev = { onStart(start.minusMonths(1).key()) },
             onNext = { onStart(start.plusMonths(1).key()) },
         )
-        FieldLabel(Res.s(R.string.bill_installments))
+        InstalmentsStepper(parts, every, onParts)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             (1..minOf(every, 12)).forEach { n ->
                 FilterChip(
