@@ -121,8 +121,8 @@ internal fun inboxIcon(kind: InboxKind): ImageVector = when (kind) {
 
 /** Abre a tela de cada aviso (as abas abrem como aba; o resto empilha). */
 internal fun openTarget(nav: Navigator, t: InboxTarget) = when (t) {
-    InboxTarget.Bills -> nav.open(Routes.plan(1))
-    InboxTarget.Budgets -> nav.open(Routes.plan(0))
+    InboxTarget.Bills -> nav.open(Routes.plan(0))
+    InboxTarget.Budgets -> nav.open(Routes.plan(1))
     InboxTarget.Insights -> nav.open(Routes.INSIGHTS)
     InboxTarget.Recurring -> nav.go(Routes.RECURRING)
     InboxTarget.Goals -> nav.open(Routes.plan(2))
