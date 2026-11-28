@@ -323,7 +323,13 @@ fun TransactionsScreen(categoryFilter: Long?, initialMonth: Int? = null, onlyOut
                     groups.forEach { (date, list) ->
                         // DS-MOV-07: o que entra, sai ou muda de dia desliza e aparece com fade.
                         item(key = "h$date") { Box(Modifier.animateItem()) { DayHeader(date, list, l) } }
-                        itemsIndexed(list, key = { _, t -> t.id }) { i, t -> TxRow(t, l, onClick = { nav.go(Routes.txEdit(t.id)) }, modifier = Modifier.animateItem().groupedRow(i, list.size)) }
+                        itemsIndexed(list, key = { _, t -> t.id }) { i, t ->
+                            TxRow(
+                                t, l, modifier = Modifier.animateItem().groupedRow(i, list.size), selected = t.id in selected,
+                                onClick = { if (selected.isNotEmpty()) selected = if (t.id in selected) selected - t.id else selected + t.id else nav.go(Routes.txEdit(t.id)) },
+                                onLongClick = { selected = selected + t.id },
+                            )
+                        }
                     }
                 }
             }
