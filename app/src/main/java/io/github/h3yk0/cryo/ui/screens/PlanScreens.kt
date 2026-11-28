@@ -1263,7 +1263,7 @@ fun BillEditorScreen(id: Long?, kindArg: CategoryKind) {
         )
         AmountField(amount, { amount = it }, color = if (kind == CategoryKind.INCOME) CryoTheme.colors.income else MaterialTheme.colorScheme.onSurface)
         Spacer(Modifier.height(8.dp))
-        Stepper(
+        DayPickerRow(
             day, { day = it }, 1..31,
             when {
                 every > 1 -> Res.s(if (kind == CategoryKind.EXPENSE) R.string.bill_due_on else R.string.bill_in_on)
