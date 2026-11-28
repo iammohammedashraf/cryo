@@ -243,6 +243,12 @@ fun categoryIcon(key: String): ImageVector = when (key) {
     "money" -> Icons.Rounded.Payments
     "star" -> Icons.Rounded.Star
     "debt" -> Icons.Rounded.RequestQuote
+    "motorbike" -> Icons.Rounded.TwoWheeler
+    "heart" -> Icons.Rounded.Favorite
+    "wallet" -> Icons.Rounded.AccountBalanceWallet
+    "tshirt" -> Icons.Rounded.Checkroom
+    "pizza" -> Icons.Rounded.LocalPizza
+    "repeat" -> Icons.Rounded.Autorenew
     else -> Icons.Rounded.MoreHoriz
 }
 
