@@ -221,7 +221,7 @@ class ImportFlowTest {
         // Sobra só o que ficou desmarcado e não está no Cryo (o pagamento de fatura): aí é com o botão, um toque.
         val falta = gap()!!
         assertTrue("o exemplo precisa ter diferença para o teste valer", falta != 0L)
-        assertTrue(exists("Saldo no Cryo no mesmo dia"))
+        assertTrue(exists("Saldo no Koshari no mesmo dia"))
         rule.onNodeWithText("Acertar o saldo").performScrollTo().performClick()
         waitFor(10_000) { gap() == 0L && (vm.step as ImportModel.Step.Done).shift == auto + falta }
         assertEquals("o acerto não cria movimentação", 11, imported().size)
@@ -263,7 +263,7 @@ class ImportFlowTest {
         rule.waitForIdle()
         assertTrue(exists("Saldo antes do extrato"))
         assertTrue(exists("Confere com o banco"))
-        assertTrue(exists("O Cryo acertou o saldo inicial desta conta"))
+        assertTrue(exists("O Koshari acertou o saldo inicial desta conta"))
         captureScreenRoboImage("screenshots/102_importar_saldo_automatico.png")
 
         // Desfazer só o acerto: a conta volta ao que era e a diferença aparece com o botão.
@@ -307,7 +307,7 @@ class ImportFlowTest {
         assertEquals(56655L, saldo())
         assertEquals("nada entrou em dobro", 2, imported().size)
         rule.waitForIdle()
-        assertTrue(exists("O Cryo acertou o saldo inicial desta conta"))
+        assertTrue(exists("O Koshari acertou o saldo inicial desta conta"))
         assertTrue(exists("Confere com o banco"))
         captureScreenRoboImage("screenshots/103_reabrir_extrato_acerta_saldo.png")
         // E dá para desfazer ali mesmo.
@@ -343,7 +343,7 @@ class ImportFlowTest {
         assertEquals(TxType.INCOME, refund.type)
         assertTrue(refund.selected)
         assertEquals(TxType.EXPENSE, rows.single { it.line.description == "Spotify" }.type)
-        assertTrue(exists("o Cryo já virou os sinais"))
+        assertTrue(exists("o Koshari já virou os sinais"))
         captureScreenRoboImage("screenshots/39_importar_fatura.png")
 
         rule.onNodeWithText("Importar 7 movimentações").performClick()
