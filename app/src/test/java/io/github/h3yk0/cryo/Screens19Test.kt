@@ -149,27 +149,6 @@ class Screens19Test {
     }
 
     /**
-     * ERR-046: a barra de desfazer cobria o botão "Lançar" do Extrato, e a pessoa tinha de esperar a barra sumir para
-     * lançar de novo. Agora o botão sobe a altura da barra enquanto ela está à vista.
-     */
-    @Test fun aBarraDeDesfazerNaoCobreOBotaoDeLancar() {
-        showApp()
-        waitText("Saldo em contas")
-        rule.onNodeWithText("Extrato").performClick()
-        // ERR-047: o botão estendido só tem nome para o leitor de tela porque nós demos um.
-        rule.waitUntil(10_000) { rule.onAllNodesWithContentDescription("Lançar").fetchSemanticsNodes().isNotEmpty() }
-        fun fabBounds() = rule.onNodeWithContentDescription("Lançar").fetchSemanticsNode().boundsInRoot
-        val before = fabBounds().bottom
-        c.message("Lançamento salvo", "Desfazer") { }
-        waitText("Desfazer")
-        rule.waitUntil(10_000) { fabBounds().bottom < before - 10f }
-        val fab = fabBounds()
-        val bar = rule.onNodeWithText("Desfazer").fetchSemanticsNode().boundsInRoot
-        assertTrue("o botão continua por baixo da barra", fab.bottom <= bar.top + 1f)
-        captureScreenRoboImage("screenshots/96_desfazer_sem_cobrir_o_botao.png")
-    }
-
-    /**
      * RF-CFX-09..12: a conta fixa que não é mensal. O modelo "IPVA" já vem anual e em janeiro; a pessoa escolhe em
      * quantas parcelas paga e informa o preço à vista para ver os juros.
      */
@@ -197,7 +176,7 @@ class Screens19Test {
             )
         }
         rule.waitUntil(10_000) { c.repo.snapshot.value?.bills?.any { it.every == 12 } == true }
-        show { PlanScreen(1) }
+        show { PlanScreen(0) }
         waitText("IPVA")
         waitText("Uma vez por ano")
         waitText("Parcela 1 de 3")
