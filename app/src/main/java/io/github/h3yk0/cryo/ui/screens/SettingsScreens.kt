@@ -326,6 +326,7 @@ fun SettingsScreen() {
                         Icons.Rounded.AccountBalance, Res.s(R.string.settings_main_account),
                         main?.name ?: Res.s(R.string.settings_main_account_none),
                     ) { showMainAccount = true }
+                    AddAccountRow()
                     TrashRow()
                     SettingLink(Icons.Rounded.Category, Res.s(R.string.settings_categorias), Res.s(R.string.settings_nomes_icones_cores_palavras)) { nav.go(Routes.CATEGORIES) }
                 }
