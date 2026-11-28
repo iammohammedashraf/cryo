@@ -130,7 +130,7 @@ class AlertPlannerTest {
         val evening = plan(ledger(), AlertSlot.EVENING).single()
         assertEquals(AlertKind.DAILY, evening.kind)
         assertEquals(listOf(AlertAction.NO_SPEND, AlertAction.LOG), evening.actions)
-        assertEquals("voice", evening.open)
+        assertEquals("entry", evening.open)
         assertTrue(plan(ledger(txs = settled(tx(500, today))), AlertSlot.EVENING).isEmpty())
         assertTrue(plan(ledger(noSpend = listOf(NoSpendDay(today))), AlertSlot.EVENING).isEmpty())
         state.reminderMinutes = null
