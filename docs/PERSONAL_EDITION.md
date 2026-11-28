@@ -99,6 +99,8 @@ A polished, English-first personal finance planner for one person, used primaril
 - Multi-select (3.0.0): long press a row in All Transactions or a category list. Select all, Mark paid (moves future dates to today) and Delete (to trash, with Undo). Pending and Paid filters added. Not yet in account statements or card invoices.
 - Categories (3.1.0): on first start the app matches the owner's own category set (CashewCategories.kt: names, icons, colors, sub-categories, copied by hand, no transactions). Categories with the same name are updated in place, unused stock categories are archived, categories with transactions are kept. Runs once (koshari_prefs cats_synced_v1).
 - Time (3.1.0): the entry editor has a Time chip next to the date, defaulting to now. It is stored in the transaction createdAt (no schema change); editing an entry keeps its time until changed.
+- Past installments (3.1.0): a Gam3ya has a start date and a months-already-paid count (no transaction is made, the bill starts after them). A card purchase in installments has an Already paid before count (no transactions for those, numbering continues).
+- New bill (3.1.0): the Due on day row opens a day grid (BillFields.kt). The old row of 2x to 12x chips is replaced by a Pay in monthly parts stepper with a one-line explanation (it splits each payment of a non-monthly bill into N monthly parts, Bill.installments).
 - Trash (2.3.0): Settings > Trash. Deleted transactions and debts are kept as backup-format JSON in a new trash table (database version 9, manual migration 8 to 9). Restore, delete forever, empty, and an auto-delete choice (7, 14, 30 days or never; default 14). Deleting a debt keeps its adjustments and payments in the trash entry.
 
 ## Upstream implementation audit
