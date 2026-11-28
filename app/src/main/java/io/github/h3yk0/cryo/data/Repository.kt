@@ -460,6 +460,14 @@ suspend fun restoreTrash(item: TrashItem): Boolean = try {
 
     suspend fun saveBill(b: Bill): Long = dao.putBill(b)
 
+    /** Saves several bills all-or-nothing (a gam3ya is two bills). [failAt] makes the save at that index fail; it is only for tests. */
+    suspend fun saveBills(bills: List<Bill>, failAt: Int = -1): List<Long> = db.withTransaction {
+        bills.mapIndexed { i, b ->
+            if (i == failAt) throw IllegalStateException("forced failure")
+            dao.putBill(b)
+        }
+    }
+
     // DAD-16: apagar a conta fixa leva os meses pulados dela.
     suspend fun deleteBill(b: Bill) = db.withTransaction { dao.unlinkBill(b.id); dao.deleteBillSkipsOf(b.id); dao.deleteBill(b.id) }
 
