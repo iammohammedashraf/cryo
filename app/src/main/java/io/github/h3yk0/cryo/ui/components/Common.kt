@@ -255,6 +255,7 @@ fun categoryIcon(key: String): ImageVector = when (key) {
 /** Bolinha colorida com ícone (categorias, contas, cartões). */
 @Composable
 fun IconBadge(icon: ImageVector, color: Color, size: Dp = 40.dp, contentDescription: String? = null) {
+    if (true) { TintedTile(icon, color, size, contentDescription); return }
     Box(
         modifier = Modifier
             .size(size)
