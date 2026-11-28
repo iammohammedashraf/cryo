@@ -707,6 +707,6 @@ class FinanceRepository(private val db: CryoDatabase, scope: CoroutineScope) {
     private suspend fun clearTables() {
         dao.clearTxs(); dao.clearAccounts(); dao.clearCards(); dao.clearCategories(); dao.clearInvestments()
         dao.clearYields(); dao.clearGoals(); dao.clearBills(); dao.clearBudgets(); dao.clearDebts()
-        dao.clearDebtAdjustments(); dao.clearBudgetAdjustments(); dao.clearNoSpendDays(); dao.clearBillSkips()
+        dao.clearDebtAdjustments(); dao.clearBudgetAdjustments(); dao.clearNoSpendDays(); dao.clearBillSkips(); dao.clearTrash()
     }
 }
