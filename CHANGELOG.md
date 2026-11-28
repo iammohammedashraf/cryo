@@ -2,6 +2,16 @@
 
 **English** · [Português](docs/CHANGELOG.pt-BR.md)
 
+## 3.6.0 — Review fixes, voice removed
+
+- Fixed: clearing the trash really empties it, and restoring from the trash never overwrites an existing item.
+- Fixed: card credit used ignores payments and refunds dated in the future.
+- Fixed: an alert amount now includes the fee, and budget alerts use the same amount.
+- Fixed: importing a backup with a broken category tree (loops, missing parents) is cleaned up instead of crashing.
+- Fixed: creating a Gam3ya saves all its bills in one step, or none. Its bills now share one group id (database version 10, safe migration for existing data).
+- Fixed: the credit used setting is now saved in backups and restored with them.
+- Removed: voice input completely (listening sheet, voice action in alerts, widget voice entry, microphone permission, speech service query, native speech code from the build). Typing a phrase still works.
+
 ## 3.5.0 — Tidier pickers
 
 - Category picker: parent categories are collapsed, with a small arrow. Tap one to show its sub-categories.
