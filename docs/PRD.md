@@ -208,7 +208,7 @@ Toda rota de `ui/Nav.kt` (`Routes`) está aqui. Tela nova = linha nova nesta tab
 | TELA-PLANO-DIVIDAS | Plano para quitar as dívidas (RF-MOT-08) | `debts/plan` | `ui/screens/EngineScreens.kt` |
 | TELA-ORCAMENTO-MES | Painel geral dos gastos do mês: categorias com o limite deste mês, sem orçamento, remanejar e desfazer (RF-ORC-06) | `plan/budgets/month` | `ui/screens/BudgetMonthScreen.kt` |
 | TELA-ORC-RENDA | Orçamento pela renda: a renda, como dividir, os limites sugeridos e para onde vai o guardar (RF-ORC-07/08) | `plan/budgets/income` | `ui/screens/BudgetIncomeScreen.kt` |
-| TELA-VOZ | Ajustes › Voz: o ouvido (Whisper ou o reconhecedor do celular) e o modelo de voz (RF-VOZ-16) | `settings/voice` | `ui/screens/VoiceModelUi.kt` |
+| TELA-VOZ | Ajustes › Voz: o ouvido (Whisper ou o reconhecedor do celular) e o modelo de voz (RF-VOZ-16) | `settings/voice` | ui/screens/VoiceModelUi.kt (removed in 3.6.0) |
 | TELA-AVISOS | Ajustes › Avisos e sons: tom, lembrete do dia, tipos com "Ver exemplo", sons (RF-AVI-08) | `settings/alerts` | `ui/screens/AlertScreens.kt` |
 | TELA-PERFIL | Painel do perfil: a bolinha (letra, desenho, emoji ou foto), atalhos e a situação do backup, do bloqueio e dos avisos; abre pela bolinha do Início (RF-PRF-01..04) | `profile` | `ui/screens/ProfileScreens.kt` |
 | TELA-APRENDER | "Aprender o Cryo": quanto a pessoa já conhece, as lições em seis degraus (tocar mostra onde fica) e a chave "Dicas do Cryo"; abre pelo perfil e por Ajustes › Sobre (RF-GUI-06) | `learn` | `ui/screens/LearnScreen.kt` |
