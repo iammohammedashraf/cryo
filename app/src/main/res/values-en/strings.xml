@@ -688,7 +688,7 @@
     <string name="onboarding_ex_nubank">E.g.: Visa</string>
     <string name="onboarding_para_ver_essas_datas">You can find these dates in your bank\'s app. You can change them later.</string>
     <string name="onboarding_tudo_pronto">All set!</string>
-    <string name="onboarding_tela_inicial_toque_microfone">On the home screen, tap the microphone and say something you spent money on today.</string>
+    <string name="onboarding_tela_inicial_toque_microfone">On the home screen, tap the middle button and type something you spent money on today.</string>
     <string name="onboarding_experimente_registro_rapido">Try quick entry</string>
     <string name="onboarding_cadastre_suas_contas_fixas">Add your bills in Plan and Cryo reminds you before they\'re due.</string>
     <string name="onboarding_lembretes_contas">Bill reminders</string>
