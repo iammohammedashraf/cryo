@@ -655,7 +655,7 @@ fun CategoriesScreen() {
             LazyColumn(contentPadding = PaddingValues(bottom = 96.dp)) {
                 items(CategoryTree.flatten(l.categories(kind)), key = { it.first.id }) { (cat, isChild) ->
                     ListItem(
-                        headlineContent = { Text(cat.name) },
+                        headlineContent = { CategoryHeadline(l, cat) },
                         supportingContent = {
                             val n = cat.keywords.split(',').count { it.isNotBlank() }
                             Text(if (n > 0) Res.p(R.plurals.category_keywords, n, n) else Res.s(R.string.settings_sem_palavras_chave))
