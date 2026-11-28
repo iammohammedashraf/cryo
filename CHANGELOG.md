@@ -2,6 +2,19 @@
 
 **English** · [Português](docs/CHANGELOG.pt-BR.md)
 
+## 5.0.0 — Koshari redesign
+
+- New name and look: Koshari everywhere you can see it, a K monogram launcher icon, and a new welcome screen with the line "Every pound in its place."
+- Home: a compact top bar, one balance block with net worth and the month strip (in, out, end of month), equal quick actions, and accounts, cards, budgets, debts, investments and goals as one grouped list. Add is only the centre + in the bottom bar (also removed from Activity).
+- New entry: big amount, filled description, recent category chips plus a "More" picker with search and expandable parent categories, collapsed note, and a Save button showing the amount. Custom categories and subcategories work as before.
+- Colour: pure black dark theme with subtle tonal groups and no borders, calmer teal, muted category tiles, and a restrained text colour system (primary, secondary and tertiary text, muted green income, normal-colour expenses, coral only for overdue and over budget). Text contrast checked against WCAG AA in both themes.
+- Voice wording removed everywhere (tour, settings, hints, all languages).
+- No change to calculations, transaction types, cards, fees or data.
+- Plan now has four tabs: Upcoming (safe to spend, a three-month cash-flow forecast, bills, card statements, instalments), Budgets, Goals and Commitments ("I owe": debts, payoff plan, subscriptions; Gam3ya with its own list and remove action; "Owed to me": receivables).
+- Home no longer has the separate quick entry bar. Activity has Import and Trash in its top bar. Profile is shorter; creating accounts and cards is in Settings.
+- Debt payoff projection moved to Plan > Commitments. Recurring subscriptions are in Commitments too.
+
+
 ## 4.4.0 — Design system, steps 3-4 (charts, rows, navigation)
 
 - Charts: the expense bars in the six-month chart are grey, and the month-end card in Insights is a plain card (no mint or pink background) with a neutral expense bar.
