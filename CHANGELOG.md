@@ -2,6 +2,11 @@
 
 **English** · [Português](docs/CHANGELOG.pt-BR.md)
 
+## 2.3.0 — Trash
+
+- **Trash** in Settings: deleted entries and debts wait there so you can bring them back. Choose how long they stay (7, 14 or 30 days, or never), delete one forever, or empty the trash.
+- A deleted debt keeps its payments and adjustments in the trash, and restoring it brings the whole folder back.
+
 ## 2.2.0 — Pending badges and a cleaner debt delete
 
 - **Pending badge** on future-dated income and expenses: tap it to mark the entry as paid or collected. It then counts in your balance from today. Until then it stays out of the balance.
