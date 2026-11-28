@@ -68,6 +68,14 @@ fun TrashRow() {
     if (open) TrashSheet { open = false }
 }
 
+/** Koshari 5.0: the Trash entry in the Activity top bar. */
+@Composable
+fun TrashAction() {
+    var open by rememberSaveable { mutableStateOf(false) }
+    androidx.compose.material3.IconButton(onClick = { open = true }) { androidx.compose.material3.Icon(Icons.Rounded.Delete, "Trash") }
+    if (open) TrashSheet { open = false }
+}
+
 /** Set by the navigation host: opens the new-account editor. Null in isolated previews and tests. */
 val LocalAddAccount = androidx.compose.runtime.staticCompositionLocalOf<(() -> Unit)?> { null }
 
