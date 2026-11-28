@@ -185,6 +185,7 @@ fun TxEditorScreen(
                 TextButton(onClick = {
                     askDelete = false
                     c.launch {
+                        c.repo.trashTxs(if (group.size > 1) group else listOf(o))
                         c.repo.deleteTx(o, wholeGroup = group.size > 1)
                         c.message(if (group.size > 1) Res.s(R.string.tx_compra_parcelada_apagada) else Res.s(R.string.tx_lancamento_apagado), Res.s(R.string.wallet_desfazer)) {
                             c.repo.restore(if (group.size > 1) group else listOf(o))
