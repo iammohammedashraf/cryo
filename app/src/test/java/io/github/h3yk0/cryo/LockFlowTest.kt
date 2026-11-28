@@ -93,21 +93,21 @@ class LockFlowTest {
     @Test fun naHoraPedeDeNovoACadaVolta() {
         lockWith(0)
         leaveAndReturn(Duration.ofMillis(500))
-        waitText("Cryo bloqueado")
+        waitText("Koshari bloqueado")
         rule.runOnUiThread { rule.activity.unlock() }
         waitText("Saldo em contas")
         // E de novo: não foi "uma vez só" (a issue #6).
         leaveAndReturn(Duration.ofSeconds(2))
-        waitText("Cryo bloqueado")
+        waitText("Koshari bloqueado")
     }
 
     /** RF-BLQ-02: com 1 minuto, 30 s fora não pede; mais de 1 minuto pede. */
     @Test fun umMinutoEsperaOTempo() {
         lockWith(60)
         leaveAndReturn(Duration.ofSeconds(30))
-        assertFalse(exists("Cryo bloqueado"))
+        assertFalse(exists("Koshari bloqueado"))
         leaveAndReturn(Duration.ofSeconds(61))
-        waitText("Cryo bloqueado")
+        waitText("Koshari bloqueado")
     }
 
     /** Girar a tela (e as recriações do próprio app) não é sair do app, nem com "Na hora". */
@@ -116,7 +116,7 @@ class LockFlowTest {
         rule.activityRule.scenario.recreate()
         rule.waitForIdle()
         waitText("Saldo em contas")
-        assertFalse(exists("Cryo bloqueado"))
+        assertFalse(exists("Koshari bloqueado"))
     }
 
     /** RF-BLQ-08: voltar do que o próprio Cryo abriu (aqui, o navegador) não bloqueia; uma saída comum depois, sim. */
@@ -124,9 +124,9 @@ class LockFlowTest {
         lockWith(0)
         rule.runOnUiThread { rule.activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://example.org"))) }
         leaveAndReturn(Duration.ofSeconds(40))
-        assertFalse(exists("Cryo bloqueado"))
+        assertFalse(exists("Koshari bloqueado"))
         leaveAndReturn(Duration.ofSeconds(1))
-        waitText("Cryo bloqueado")
+        waitText("Koshari bloqueado")
     }
 
     /** RF-BLQ-07 (ERR-070, issue #7): o modo privacidade protege a janela; sem ele, ou sem o bloqueio, não (Android 13+). */
