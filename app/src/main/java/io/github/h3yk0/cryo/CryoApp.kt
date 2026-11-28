@@ -55,7 +55,7 @@ class AppContainer(val app: Application, val sandbox: Boolean = false, lockFrom:
         if (!sandbox) appScope.launch {
             runCatching {
                 val prefs = app.getSharedPreferences("koshari_prefs", android.content.Context.MODE_PRIVATE)
-                if (!if (!prefs.getBoolean("cats_synced_v2", false)) {) {
+                if (!prefs.getBoolean("cats_synced_v2", false)) {
                     repo.ensureSeeded()
                     repo.syncCashewCategories()
                     prefs.edit().prefs.edit().putBoolean("cats_synced_v2", true).apply().apply()
