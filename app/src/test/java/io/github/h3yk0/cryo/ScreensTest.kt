@@ -152,6 +152,24 @@ class ScreensTest {
 
     @Test fun goals() = shot("08_metas") { PlanScreen(2) }
 
+    @Test fun commitments() = shot("140_compromissos") { PlanScreen(3) }
+
+    @Test fun commitmentsDark() = shot("141_compromissos_escuro", dark = true) { PlanScreen(3) }
+
+    @Test fun billsDark() = shot("142_proximas_escuro", dark = true) { PlanScreen(0) }
+
+    @Test fun budgetsDark() = shot("143_orcamentos_escuro", dark = true) { PlanScreen(1) }
+
+    @Test fun goalsDark() = shot("144_metas_escuro", dark = true) { PlanScreen(2) }
+
+    @Test fun transactionsDark() = shot("145_movimentos_escuro", dark = true) { TransactionsScreen(null) }
+
+    @Config(qualifiers = "+w393dp-h1500dp-xxhdpi")
+    @Test fun walletDark() = shot("146_carteira_escuro", dark = true) { WalletScreen() }
+
+    @Config(qualifiers = "+w393dp-h1400dp-xxhdpi")
+    @Test fun editorDark() = shot("147_novo_lancamento_escuro", dark = true) { TxEditorScreen(null, TxType.EXPENSE, null, null) {} }
+
     @Config(qualifiers = "+w393dp-h1500dp-xxhdpi")
     @Test fun wallet() = shot("09_carteira") { WalletScreen() }
 
