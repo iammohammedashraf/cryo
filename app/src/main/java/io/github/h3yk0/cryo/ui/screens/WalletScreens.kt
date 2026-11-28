@@ -867,6 +867,7 @@ fun CardDetailScreen(id: Long) {
                     OutlinedButton(onClick = { nav.go(Routes.txNew(TxType.INCOME, card = id, invoice = ymKey)) }) { Text(Res.s(R.string.card_refund)) }
                                         OutlinedButton(onClick = { adjusting = true }) { Text(Res.s(R.string.card_adjust)) }
                     CreditUsedControl(id)
+                    PickInstallmentsButton(inv.items) { total -> payPreset = total; paying = true }
                 }
             }
             item { SectionTitle(Res.s(R.string.wallet_compras_desta_fatura), Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
