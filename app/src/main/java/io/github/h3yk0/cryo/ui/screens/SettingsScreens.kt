@@ -331,13 +331,7 @@ fun SettingsScreen() {
                 }
             }
 
-            // RF-VOZ-16: a voz é uma linha só; a escolha do ouvido e o modelo ficam em Ajustes › Voz.
-            item { Header(Res.s(R.string.settings_group_voice)) }
-            item {
-                SettingsGroup {
-                    // voice settings removed
-                }
-            }
+// Voice section removed, it was empty
 
             item { Header(Res.s(R.string.settings_seus_dados)) }
             item {
