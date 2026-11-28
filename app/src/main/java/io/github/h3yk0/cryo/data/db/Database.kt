@@ -203,7 +203,7 @@ class Migration3To4 : AutoMigrationSpec {
         InvestmentYield::class, Goal::class, Bill::class, Budget::class, Debt::class, DebtAdjustment::class,
         BudgetAdjustment::class, NoSpendDay::class, BillSkip::class, TrashItem::class,
     ],
-    version = 8,
+    version = 9,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2, spec = Migration1To2::class),
