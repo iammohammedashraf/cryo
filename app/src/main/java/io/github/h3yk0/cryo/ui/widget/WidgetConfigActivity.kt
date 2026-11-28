@@ -78,7 +78,7 @@ class WidgetConfigActivity : ComponentActivity() {
         val prefs = WidgetPrefs(this)
         val initial = prefs.config(widgetId)
         setContent {
-            CryoTheme(mode = ThemeMode.SYSTEM, dynamicColor = true) {
+            CryoTheme(mode = ThemeMode.SYSTEM, dynamicColor = false) {
                 Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
                     WidgetConfigScreen(initial) { config ->
                         prefs.save(widgetId, config)
