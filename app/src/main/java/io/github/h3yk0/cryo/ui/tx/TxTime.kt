@@ -20,7 +20,7 @@ import java.time.format.DateTimeFormatter
 /** Personal edition: for a card purchase in installments, how many were already paid before (no transactions are made for them). */
 @Composable
 fun TxPaidBeforeRow(d: TxDraft) {
-    if (d.isEditing || d.installments <= 1 || d.source !is io.github.h3yk0.cryo.ui.tx.Source.Card) return
+    if (d.isEditing || d.installments <= 1 || d.source !is io.github.h3yk0.cryo.ui.components.Source.Card) return
     androidx.compose.foundation.layout.Row(
         Modifier.padding(top = 8.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
         horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
