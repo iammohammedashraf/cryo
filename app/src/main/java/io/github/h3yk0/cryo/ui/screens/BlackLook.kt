@@ -37,7 +37,7 @@ fun blackened(scheme: ColorScheme, dark: Boolean): ColorScheme =
     if (!dark || !BlackLook.on) scheme else scheme.copy(
         background = Color.Black, surface = Color.Black,
         surfaceContainerLowest = Color.Black, surfaceContainerLow = Color(11, 11, 11),
-        surfaceContainer = Color(17, 17, 17), surfaceContainerHigh = Color(0xFF181818), surfaceContainerHighest = Color(0xFF202020),
+        surfaceContainer = Color(17, 17, 17), surfaceContainerHigh = Color(24, 24, 24), surfaceContainerHighest = Color(0xFF202020),
     )
 
 @Composable
