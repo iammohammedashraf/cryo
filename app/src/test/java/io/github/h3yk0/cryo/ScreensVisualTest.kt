@@ -35,7 +35,7 @@ import io.github.h3yk0.cryo.ui.screens.InboxScreen
 import io.github.h3yk0.cryo.ui.screens.InsightsScreen
 import io.github.h3yk0.cryo.ui.screens.PlanScreen
 import io.github.h3yk0.cryo.ui.screens.SettingsScreen
-import io.github.h3yk0.cryo.ui.screens.VoiceSettingsScreen
+// voice settings removed in 3.6.0
 import io.github.h3yk0.cryo.ui.theme.CryoTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
