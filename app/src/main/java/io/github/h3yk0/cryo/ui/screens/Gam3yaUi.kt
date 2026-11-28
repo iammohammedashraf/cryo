@@ -54,7 +54,7 @@ fun Gam3yaRow(l: Ledger) {
             Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
                 Text("Add a gam3ya", style = MaterialTheme.typography.titleLarge)
                 Text(
-                    "You pay the same amount every month and receive the whole pot in your turn month. It is saved as a monthly bill and a one-time income, so the forecast includes both. It starts this month.",
+                    "You pay the same amount every month and receive the whole pot in your turn month. It is saved as a monthly bill and a one-time income, so the forecast includes both. It starts on the date you pick.",
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 4.dp, bottom = 12.dp),
                 )
