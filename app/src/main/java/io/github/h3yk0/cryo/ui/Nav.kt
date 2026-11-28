@@ -291,7 +291,7 @@ fun CryoRoot(openOnStart: String?) {
             "goals" -> navigator.open(Routes.plan(2))
             "insights" -> navigator.tab(Routes.INSIGHTS)
             "wallet" -> navigator.go(Routes.WALLET)
-            "voice" -> voiceOnStart = true
+            "voice" -> typeOnStart = true
             "entry" -> typeOnStart = true
         }
     }
