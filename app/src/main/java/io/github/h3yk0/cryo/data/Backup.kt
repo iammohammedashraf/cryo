@@ -103,7 +103,7 @@ object Backup {
                 .put("kind", it.kind.name).put("categoryId", it.categoryId.orNull()).put("accountId", it.accountId.orNull())
                 .put("cardId", it.cardId.orNull()).put("remind", it.remind).put("remindDaysBefore", it.remindDaysBefore)
                 .put("active", it.active).put("startYm", it.startYm).put("createdAt", it.createdAt)
-                .put("every", it.every).put("installments", it.installments).put("cashAmount", it.cashAmount).put("endYm", it.endYm)
+                .put("every", it.every).put("installments", it.installments).put("cashAmount", it.cashAmount).put("endYm", it.endYm).also { o -> it.gam3yaGroup?.let { g -> o.put("gam3yaGroup", g) } }
         })
         root.put("budgets", s.budgets.toJson {
             JSONObject().put("categoryId", it.categoryId).put("limitAmount", it.limitAmount)
