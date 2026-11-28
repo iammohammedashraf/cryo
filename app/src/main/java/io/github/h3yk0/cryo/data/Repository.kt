@@ -702,7 +702,7 @@ suspend fun restoreTrash(item: TrashItem): Boolean = try {
     /** [fromOldVersion]: backup feito antes da versão 1.1 (sem dívidas): ganha a categoria de dívidas. */
     suspend fun replaceAll(s: Snapshot, fromOldVersion: Boolean = false) = db.withTransaction {
         clearTables()
-        dao.putAccounts(s.accounts); dao.putCards(s.cards); dao.putCategories(s.categories); dao.putTxs(s.txs)
+        dao.putAccounts(s.accounts); dao.putCards(s.cards); dao.putCategories(io.github.h3yk0.cryo.domain.CategoryTree.sanitize(s.categories)); dao.putTxs(s.txs)
         dao.putInvestments(s.investments); dao.putYields(s.yields); dao.putGoals(s.goals); dao.putBills(s.bills)
         dao.putBudgets(s.budgets); dao.putDebts(s.debts); dao.putDebtAdjustments(s.debtAdjustments)
         dao.putBudgetAdjustments(s.budgetAdjustments); dao.putNoSpendDays(s.noSpendDays); dao.putBillSkips(s.billSkips)
