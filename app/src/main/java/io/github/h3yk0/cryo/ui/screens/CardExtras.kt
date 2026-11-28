@@ -134,7 +134,7 @@ fun CreditUsedControl(cardId: Long, modifier: Modifier = Modifier) {
                     FilterChip(selected = CreditUsedPrefs.billedOnly, onClick = { CreditUsedPrefs.setBilledOnly(ctx, true) }, label = { Text("Billed only") })
                 }
                 Text(
-                    "All installments counts every installment of every purchase, even future ones. Billed only counts installments dated today or earlier. This is saved on this phone, not in backups.",
+                    "All installments counts every installment of every purchase, even future ones. Billed only counts installments dated today or earlier. It is saved in backups too.",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text("Manual adjustment for this card", style = MaterialTheme.typography.titleMedium)
