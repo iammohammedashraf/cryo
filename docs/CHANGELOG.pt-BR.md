@@ -2,6 +2,10 @@
 
 [English](../CHANGELOG.md) · **Português**
 
+## 3.6.0.1 — Botão de adicionar conta
+
+- Corrigido: toda lista de contas nos formulários de lançamento (e na folha da conta principal) agora tem um botão "Add account" para criar uma conta ali mesmo.
+
 ## 3.6.0 — Correções da revisão, voz removida
 
 - Corrigido: esvaziar a lixeira realmente esvazia, e restaurar da lixeira nunca sobrescreve um item existente.
