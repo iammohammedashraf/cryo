@@ -235,6 +235,7 @@ abstract class CryoDatabase : RoomDatabase() {
         fun build(context: Context, name: String = NAME): CryoDatabase =
             Room.databaseBuilder(context, CryoDatabase::class.java, name)
                 .addMigrations(object : androidx.room.migration.Migration(6, 7) { override fun migrate(db: SupportSQLiteDatabase) { db.execSQL("ALTER TABLE debts ADD COLUMN direction TEXT NOT NULL DEFAULT 'PAYABLE'") } }, object : androidx.room.migration.Migration(7, 8) { override fun migrate(db: SupportSQLiteDatabase) { db.execSQL("ALTER TABLE categories ADD COLUMN parentId INTEGER") } })
+                .addMigrations(object : androidx.room.migration.Migration(8, 9) { override fun migrate(db: SupportSQLiteDatabase) { db.execSQL("CREATE TABLE IF NOT EXISTS `trash` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `kind` TEXT NOT NULL, `label` TEXT NOT NULL, `payload` TEXT NOT NULL, `ref` TEXT NOT NULL, `deletedAt` INTEGER NOT NULL)") } })
                 .build()
     }
 }
