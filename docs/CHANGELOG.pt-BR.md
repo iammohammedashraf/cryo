@@ -2,6 +2,12 @@
 
 [English](../CHANGELOG.md) · **Português**
 
+## 3.0.0 — Atalhos, Recursos e seleção múltipla
+
+- Atalhos do Início editáveis: toque em More, depois em Edit shortcuts. Loans e Gam3ya entram, Shopping sai.
+- Folha Features com todas as telas.
+- Seleção múltipla no Extrato e nas categorias, com filtros Pending e Paid.
+
 ## 2.3.0 — Lixeira
 
 - Lixeira em Ajustes: lançamentos e dívidas apagados ficam lá para você restaurar. Escolha por quanto tempo ficam (7, 14, 30 dias ou nunca), apague de vez ou esvazie.
