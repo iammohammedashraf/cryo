@@ -174,6 +174,46 @@ fun AmountField(
 /** Grade de categorias (ícone grande + nome), fácil de tocar e de ler. */
 @Composable
 fun CategoryGrid(categories: List<Category>, selectedId: Long?, onSelect: (Category) -> Unit, columns: Int = 4) {
+    val ids = categories.map { it.id }.toSet()
+    fun parentOf(c: Category): Long? { val p = c.parentId; return if (p != null && p in ids) p else null }
+    val subs = categories.filter { parentOf(it) != null }.groupBy { parentOf(it) ?: 0L }
+    if (subs.isEmpty()) {
+        FlatCategoryGrid(categories, selectedId, onSelect, columns)
+        return
+    }
+    val tops = categories.filter { parentOf(it) == null }
+    val startOpen = categories.firstOrNull { it.id == selectedId }?.let { parentOf(it) }
+    var open by rememberSaveable { mutableStateOf<Long?>(startOpen) }
+    val marks = subs.keys.associateWith { it == open }
+    Column(Modifier.fillMaxWidth()) {
+        tops.chunked(columns).forEach { row ->
+            FlatCategoryGrid(
+                row, selectedId,
+                { c ->
+                    if (c.id in subs.keys) {
+                        open = if (open == c.id) null else c.id
+                    } else {
+                        onSelect(c)
+                    }
+                },
+                columns, marks,
+            )
+            val o = row.firstOrNull { it.id == open }
+            if (o != null) {
+                Box(
+                    Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium)
+                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f))
+                        .padding(vertical = 4.dp),
+                ) {
+                    FlatCategoryGrid(listOf(o) + subs.getValue(o.id), selectedId, onSelect, columns)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FlatCategoryGrid(categories: List<Category>, selectedId: Long?, onSelect: (Category) -> Unit, columns: Int = 4, marks: Map<Long, Boolean> = emptyMap()) {
     val density = androidx.compose.ui.platform.LocalDensity.current
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         // largura em pixels inteiros (arredondada para baixo) para caberem exatamente [columns] por linha
