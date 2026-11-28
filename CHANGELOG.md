@@ -2,6 +2,10 @@
 
 **English** · [Português](docs/CHANGELOG.pt-BR.md)
 
+## 4.3.0 — Design system, steps 3-4 (amounts)
+
+- Expense amounts in Insights lines, the month summary and the entry form amount field use the normal text colour instead of red. Overdue and over-budget items keep the coral colour.
+
 ## 4.2.0 — Design system, step 3 (header)
 
 - The Home header is flat: solid accent colour in the light theme, charcoal in the dark theme, with smaller bottom corners and no glow or shadow.
