@@ -15,7 +15,7 @@ object CreditUsed {
     @Volatile var provider: (Long) -> Pair<Boolean, Long> = { false to 0L }
 
     /** Set by the UI layer: the settings as they are now (written into backups). */
-    @Volatile var current: () -> CreditSettings = { CreditSettings() }
+    @Volatile var current: () -> CreditSettings? = { null }
 
     /** Set by the UI layer: stores restored settings. */
     @Volatile var applier: (CreditSettings) -> Unit = {}
