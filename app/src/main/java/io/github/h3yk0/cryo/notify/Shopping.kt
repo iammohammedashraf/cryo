@@ -100,7 +100,7 @@ object Shopping {
 
     fun build(ctx: Context, s: ShoppingSession, spent: Long): android.app.Notification {
         val left = s.cap - spent
-        val open = Intent(ctx, MainActivity::class.java).putExtra(Reminders.EXTRA_OPEN, "voice")
+        val open = Intent(ctx, MainActivity::class.java).putExtra(Reminders.EXTRA_OPEN, "entry")
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         val logPi = PendingIntent.getActivity(ctx, ID, open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val endPi = PendingIntent.getBroadcast(
