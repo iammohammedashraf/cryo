@@ -293,7 +293,7 @@ suspend fun saveDraft(d: TxDraft, repo: FinanceRepository, l: Ledger): SaveResul
         val card = l.card[cardId]!!
         val invoice = d.invoiceFor(card)
         saved = if (o == null && d.type == TxType.EXPENSE) {
-            repo.saveCardPurchase(base.copy(id = 0), card, d.installments, invoice)
+            repo.saveCardPurchase(base.copy(id = 0), card, d.installments, invoice, d.paidBefore)
         } else {
             val keepParcel = o != null && d.type == TxType.EXPENSE && o.installmentTotal > 1 && o.cardId == cardId
             val t = base.copy(
