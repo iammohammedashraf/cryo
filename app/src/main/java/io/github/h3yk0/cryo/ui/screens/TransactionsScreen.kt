@@ -140,7 +140,7 @@ fun TransactionsScreen(categoryFilter: Long?, initialMonth: Int? = null, onlyOut
             val okCat = category == null || t.categoryId == category
             val okSource = source == null || AccountStatement.touches(t, source)
             val okQ = TxSearch.matches(t, query, t.categoryId?.let { l.category[it]?.name })
-            okType && okCat && okSource && okQ
+            okType && okCat && okSource && okQ && (status == 0 || (status == 1) == t.date.isAfter(l.today))
         }
     }
     // RF-EXT-09: com uma conta escolhida, o resumo do topo é o dela (o que entrou e saiu dela, transferências também).
