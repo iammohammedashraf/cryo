@@ -317,10 +317,20 @@ class FinanceRepository(private val db: CryoDatabase, scope: CoroutineScope) {
     suspend fun purgeTrash(days: Int) { if (days > 0) dao.purgeTrash(System.currentTimeMillis() - days * 86_400_000L) }
 
     /** Puts a trash entry back. Returns false when it could not be restored. */
-    suspend fun restoreTrash(item: TrashItem): Boolean = try {
+suspend fun restoreTrash(item: TrashItem): Boolean = try {
         val s = Backup.import(item.payload).snapshot
-        db.withTransaction { dao.putDebts(s.debts); dao.putDebtAdjustments(s.debtAdjustments); dao.putTxs(s.txs); dao.deleteTrash(item.id) }
-        true
+        db.withTransaction {
+            // Never write over a record that exists now: an old trash item must not replace newer data.
+            val debtIds = dao.debtsOnce().map { it.id }.toSet()
+            val adjustmentIds = dao.debtAdjustmentsOnce().map { it.id }.toSet()
+            val clash = s.txs.any { dao.txById(it.id) != null } || s.debts.any { it.id in debtIds } || s.debtAdjustments.any { it.id in adjustmentIds }
+            if (clash) {
+                false
+            } else {
+                dao.putDebts(s.debts); dao.putDebtAdjustments(s.debtAdjustments); dao.putTxs(s.txs); dao.deleteTrash(item.id)
+                true
+            }
+        }
     } catch (e: Exception) { false }
 
     suspend fun txById(id: Long): Tx? = dao.txById(id)
