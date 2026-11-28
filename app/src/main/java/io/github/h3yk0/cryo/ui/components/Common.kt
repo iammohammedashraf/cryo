@@ -473,6 +473,7 @@ fun TxRow(
                     color = amountColor,
                 )
             }
+            if (future) PendingBadge(t, l)
             if (balanceAfter != null) {
                 val hide = LocalSettings.current.hideValues
                 Text(
