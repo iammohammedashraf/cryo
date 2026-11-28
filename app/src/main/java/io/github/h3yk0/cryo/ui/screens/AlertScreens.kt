@@ -195,7 +195,7 @@ object AlertExamples {
             }
             AlertGroup.DAILY -> Alert(
                 AlertKind.DAILY, "sample:daily", Res.s(R.string.alert_daily_title), t(R.string.alert_daily_a1, R.string.alert_daily_d),
-                listOf(AlertAction.NO_SPEND, AlertAction.LOG), open = "voice",
+                listOf(AlertAction.NO_SPEND, AlertAction.LOG), open = "entry",
             )
         }
     }
