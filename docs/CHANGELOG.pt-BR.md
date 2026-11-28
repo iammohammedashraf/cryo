@@ -2,6 +2,15 @@
 
 [English](../CHANGELOG.md) · **Português**
 
+## 3.1.0 — Categorias, hora e contas
+
+- Categorias iguais às do Cashew.
+- Hora ao lado da data em novos lançamentos.
+- Cartões de introdução removidos.
+- Gam3ya com data de início e meses já pagos.
+- Parcelas do cartão já pagas antes.
+- Nova tela de conta com grade de dias.
+
 ## 3.0.0 — Atalhos, Recursos e seleção múltipla
 
 - Atalhos do Início editáveis: toque em More, depois em Edit shortcuts. Loans e Gam3ya entram, Shopping sai.
