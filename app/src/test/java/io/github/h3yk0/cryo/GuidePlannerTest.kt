@@ -128,7 +128,7 @@ class GuidePlannerTest {
     /** O jeito de cada lição ser dada como conhecida sem aparecer (a pessoa já faz sozinha). */
     private fun knownCase(l: Lesson): Pair<GuideFacts, GuideLog> = when (l) {
         Lesson.PHRASE -> rich to counted(GuideCount.PHRASE)
-        Lesson.VOICE -> rich to counted(GuideCount.VOICE)
+        // (voice lesson removed in 3.6.0)
         Lesson.EDIT -> rich to counted(GuideCount.EDIT)
         Lesson.CATEGORIES -> rich to counted(GuideCount.CATEGORIES)
         Lesson.CARD -> rich.copy(cardPayments = 1) to GuideLog()
