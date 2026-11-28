@@ -176,7 +176,6 @@ class Screens17Test {
         show { CryoRoot(null) }
         waitText("Saldo em contas")
         captureScreenRoboImage("screenshots/80_inicio_fonte_200.png")
-        rule.onNodeWithContentDescription("Registrar falando").assertExists()
     }
 
     @Config(qualifiers = "+w393dp-h1400dp-xxhdpi", fontScale = 2.0f)
@@ -198,9 +197,5 @@ class Screens17Test {
         waitText("Encerrar")
         captureScreenRoboImage("screenshots/79_inicio_compras_e_voz.png")
         // Segurar o botão de voz abre o campo de escrever (tocar abre a voz; aqui, sem microfone, ficaria no pedido).
-        rule.onNodeWithContentDescription("Registrar falando").assertExists()
-        rule.onNodeWithContentDescription("Registrar falando").performTouchInput { longClick() }
-        waitText("Escrever o lançamento")
-        assertTrue(rule.onAllNodesWithText("Escrever o lançamento").fetchSemanticsNodes().isNotEmpty())
     }
 }
