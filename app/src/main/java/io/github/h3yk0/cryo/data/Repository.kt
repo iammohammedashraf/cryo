@@ -224,6 +224,27 @@ class FinanceRepository(private val db: CryoDatabase, scope: CoroutineScope) {
 
     /* ---------------------------- lançamentos ---------------------------- */
 
+    /** Personal edition: makes the categories match the owner's own set (names, icons, colors, sub-categories). Runs once. Unused stock categories are archived, never deleted. */
+    suspend fun syncCashewCategories() = db.withTransaction {
+        val all = dao.categoriesOnce()
+        val touched = HashSet<Long>()
+        val ids = HashMap<String, Long>()
+        CashewCategories.specs.forEachIndexed { i, s ->
+            val kind = if (s.income) CategoryKind.INCOME else CategoryKind.EXPENSE
+            val old = all.firstOrNull {
+                it.id !in touched && it.kind == kind &&
+                    (it.name.equals(s.name, ignoreCase = true) || (s.icon == DefaultData.DEBT_ICON && it.icon == DefaultData.DEBT_ICON))
+            }
+            val parentId = s.parent?.let { ids[kind.name + "|" + it] }
+            val base = old ?: Category(name = s.name, kind = kind, icon = s.icon, color = s.color)
+            val id = dao.putCategory(base.copy(name = s.name, icon = s.icon, color = s.color, parentId = parentId, archived = false, sortOrder = i))
+            val real = if (old != null) old.id else id
+            touched += real
+            ids[kind.name + "|" + s.name] = real
+        }
+        all.filter { it.id !in touched && !it.archived && dao.countTxForCategory(it.id) == 0 }.forEach { dao.putCategory(it.copy(archived = true)) }
+    }
+
     suspend fun saveTx(tx: Tx): Long = dao.putTx(tx)
 
     /** Compra no cartão, opcionalmente parcelada: cria uma movimentação por parcela, cada uma na sua fatura. */
