@@ -162,7 +162,7 @@ fun HomeScreen() {
             val recent = l.s.txs.filter { !it.date.isAfter(l.today) }.take(MAX_ROWS)
             val blocks = listOf(
                 Block("atalhos", Res.s(R.string.org_block_shortcuts)) {
-                    item(key = "atalhos") { Shortcuts(homeShortcuts(l, nav, onShopping = if (c.sandbox) null else ({ shopping = true })), Modifier.padding(top = 16.dp)) }
+                    item(key = "atalhos") { HomeShortcutRow(l, nav, onShopping = if (c.sandbox) null else ({ shopping = true }), modifier = Modifier.padding(top = 16.dp)) }
                 },
                 Block("frase", Res.s(R.string.org_block_phrase)) {
                     item(key = "frase") {
