@@ -21,7 +21,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** A gam3ya is two bills: they are saved together or not at all, and they share one id. */
+/** A gam3ya is two bills: they are saved together or not at all, and they share one id (group column). */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], application = TestApp::class)
 class Gam3yaAtomicTest {
