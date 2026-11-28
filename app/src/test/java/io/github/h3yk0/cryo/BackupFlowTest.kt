@@ -187,7 +187,7 @@ class BackupFlowTest {
         show()
         answerFile = doc("cryo-backup.json")
         rule.onNodeWithText("Escolher na nuvem").performScrollTo().performClick()
-        rule.waitUntil(10_000) { rule.onAllNodesWithTextExists("versão mais nova do Cryo") }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTextExists("versão mais nova do Koshari") }
         captureScreenRoboImage("screenshots/36_fluxo_backup_ilegivel.png")
         rule.onNodeWithText("Cancelar").performClick()
         rule.waitForIdle()
