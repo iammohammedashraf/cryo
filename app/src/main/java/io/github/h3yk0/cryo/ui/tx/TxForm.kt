@@ -316,8 +316,8 @@ suspend fun saveDraft(d: TxDraft, repo: FinanceRepository, l: Ledger): SaveResul
         Tx(type = TxType.EXPENSE, amount = d.fee, date = d.date, description = d.description.trim(), accountId = accId).let { it.copy(id = repo.saveTx(it)) }
     } else null
     val alert = if (d.type == TxType.EXPENSE) {
-        val added = d.amount - if (o != null && o.categoryId == d.categoryId && o.type == TxType.EXPENSE) o.amount else 0
-        val monthPart = if (cardId != null && o == null && d.installments > 1) CardMath.split(d.amount, d.installments).first() else added
+        val added = io.github.h3yk0.cryo.domain.AlertAmount.added(base.amount, if (o != null && o.categoryId == d.categoryId && o.type == TxType.EXPENSE) o.amount else null)
+        val monthPart = if (cardId != null && o == null && d.installments > 1) io.github.h3yk0.cryo.domain.AlertAmount.firstInstallment(base.amount, d.installments) else added
         repo.budgetAlert(d.categoryId, d.date, monthPart)
     } else null
 
