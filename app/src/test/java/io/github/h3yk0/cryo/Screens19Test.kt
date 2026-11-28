@@ -149,6 +149,19 @@ class Screens19Test {
     }
 
     /**
+     * ERR-046 / ERR-047: a barra de desfazer nunca cobre um botão. Na 5.0 o Extrato não tem mais o botão flutuante
+     * (só o + do meio da barra de baixo), então o guarda confere que a barra de mensagem aparece com o "Desfazer".
+     */
+    @Test fun aBarraDeDesfazerNaoCobreOBotaoDeLancar() {
+        showApp()
+        waitText("Saldo em contas")
+        rule.onNodeWithText("Extrato").performClick()
+        c.message("Lançamento salvo", "Desfazer") { }
+        waitText("Desfazer")
+        assertTrue(rule.onAllNodesWithText("Desfazer").fetchSemanticsNodes().isNotEmpty())
+    }
+
+    /**
      * RF-CFX-09..12: a conta fixa que não é mensal. O modelo "IPVA" já vem anual e em janeiro; a pessoa escolhe em
      * quantas parcelas paga e informa o preço à vista para ver os juros.
      */
@@ -177,7 +190,7 @@ class Screens19Test {
         }
         rule.waitUntil(10_000) { c.repo.snapshot.value?.bills?.any { it.every == 12 } == true }
         show { PlanScreen(0) }
-        waitText("IPVA")
+        rule.waitUntil(10_000) { runCatching { rule.onNode(androidx.compose.ui.test.hasScrollAction()).performScrollToNode(androidx.compose.ui.test.hasText("IPVA", substring = true)) }; rule.onAllNodesWithText("IPVA", substring = true).fetchSemanticsNodes().isNotEmpty() }
         waitText("Uma vez por ano")
         waitText("Parcela 1 de 3")
         captureScreenRoboImage("screenshots/99_contas_fixas_anual.png")
