@@ -211,7 +211,20 @@ class Ledger(val s: Snapshot, val today: LocalDate) {
         }
     }
 
-    fun availableLimit(c: CreditCard): Long = c.limitAmount - max(0, cardOutstanding(c.id))
+        /** Personal edition: credit used, by the chosen rule (see CreditUsed). */
+    fun creditUsed(cardId: Long): Long {
+        val billed = cardTxs[cardId].orEmpty().sumOf {
+            when (it.type) {
+                TxType.EXPENSE -> if (it.date.isAfter(today)) 0L else it.amount
+                TxType.INCOME, TxType.CARD_PAYMENT -> -it.amount
+                else -> 0L
+            }
+        }
+        val (billedOnly, adjust) = CreditUsed.provider(cardId)
+        return CreditUsed.compute(cardOutstanding(cardId), billed, billedOnly, adjust)
+    }
+
+    fun availableLimit(c: CreditCard): Long = c.limitAmount - max(0, creditUsed(c.id)) - max(0, cardOutstanding(c.id))
 
     private val invoiceCache = HashMap<Pair<Long, Int>, Invoice>()
 
