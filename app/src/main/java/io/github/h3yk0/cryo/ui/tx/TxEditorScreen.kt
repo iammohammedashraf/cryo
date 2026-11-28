@@ -199,6 +199,7 @@ fun TxEditorScreen(
                     TextButton(onClick = {
                         askDelete = false
                         c.launch {
+                            c.repo.trashTxs(listOf(o))
                             c.repo.deleteTx(o)
                             c.message(Res.s(R.string.tx_parcela_apagada), Res.s(R.string.wallet_desfazer)) { c.repo.restore(listOf(o)) }
                         }
