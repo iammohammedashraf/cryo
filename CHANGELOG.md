@@ -2,6 +2,10 @@
 
 **English** · [Português](docs/CHANGELOG.pt-BR.md)
 
+## 4.1.0 — Design system, step 3 (first part)
+
+- Expense amounts in lists, the Home month card and the Activity summary now use the normal text colour instead of red. The Home month card is a plain card.
+
 ## 4.0.0 — New design system (steps 1-2)
 
 - New look: pure black dark theme and a soft grey light theme, one calm accent colour, Inter font with aligned numbers, flat cards with thin borders and no shadows.
