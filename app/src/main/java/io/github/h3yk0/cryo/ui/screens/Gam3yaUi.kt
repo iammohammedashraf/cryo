@@ -47,6 +47,7 @@ fun Gam3yaRow(l: Ledger) {
         val m = months.toIntOrNull() ?: 0
         val t = turn.toIntOrNull() ?: 0
         val d = (day.toIntOrNull() ?: 1).coerceIn(1, 28)
+        val p = (paid.toIntOrNull() ?: 0).coerceIn(0, m)
         val ok = Gam3ya.valid(monthly, m, t)
         val number = KeyboardOptions(keyboardType = KeyboardType.Number)
         CryoSheet(onDismissRequest = { open = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
