@@ -484,7 +484,7 @@ private fun FlowBox(flow: MoneyFlow, view: Int, onView: (Int) -> Unit, onNode: (
         val left = totalIn - totalOut
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FlowStat(Res.s(R.string.month_in), totalIn, CryoTheme.colors.income, Modifier.weight(1f))
-            FlowStat(Res.s(R.string.month_out), totalOut, CryoTheme.colors.expense, Modifier.weight(1f))
+            FlowStat(Res.s(R.string.month_out), totalOut, MaterialTheme.colorScheme.onSurface, Modifier.weight(1f))
             FlowStat(Res.s(R.string.insights_sobrou), left, if (left >= 0) CryoTheme.colors.income else CryoTheme.colors.expense, Modifier.weight(1f), signed = true)
         }
         Spacer(Modifier.height(10.dp))
