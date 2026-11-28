@@ -40,7 +40,7 @@ fun reorderedCategories(l: Ledger, cat: Category, up: Boolean): List<Category> {
     return moved.mapIndexed { k, c -> c.copy(sortOrder = k) }
 }
 
-fun accountsInOrder(l: Ledger): List<Account> = fun accountsInOrder(l: Ledger): List<Account> = l.activeAccounts.sortedWith(compareBy({ it.sortOrder }, { it.id }))
+fun accountsInOrder(l: Ledger): List<Account> = l.activeAccounts.sortedWith(compareBy({ it.sortOrder }, { it.id }))
 
 fun reorderedAccounts(l: Ledger, acc: Account, up: Boolean): List<Account> {
     val all = accountsInOrder(l)
