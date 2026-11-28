@@ -138,7 +138,7 @@ class CrashSmokeTest {
             "orçamento pela renda" to { BudgetIncomeScreen() },
             "metas arquivadas" to { GoalsArchiveScreen() },
             "ajustes" to { SettingsScreen() },
-            "ajustes da voz" to { VoiceSettingsScreen() },
+            // (voice settings removed in 3.6.0)
             "avisos e sons" to { AlertSettingsScreen() },
             "backup automático" to { AutoBackupScreen() },
             "categorias" to { CategoriesScreen() },
