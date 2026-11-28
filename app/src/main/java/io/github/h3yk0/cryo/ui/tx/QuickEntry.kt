@@ -4,6 +4,7 @@ package io.github.h3yk0.cryo.ui.tx
 
 import io.github.h3yk0.cryo.R
 import io.github.h3yk0.cryo.domain.Res
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -22,7 +23,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -65,7 +65,7 @@ fun Ledger.parseContext(settings: AppSettings) = ParseContext(
 
 /**
  * Barra de "registro rápido": a pessoa escreve como falaria com alguém ("almoço 25 no débito") e o app monta o lançamento
- * para ela só conferir. Para falar, o botão do meio da barra de baixo (RF-ALC-01).
+ * para ela só conferir.
  */
 @Composable
 fun QuickEntryBar(l: Ledger, modifier: Modifier = Modifier) {
@@ -83,27 +83,31 @@ fun QuickEntryBar(l: Ledger, modifier: Modifier = Modifier) {
     }
 
     Surface(
-        shape = RoundedCornerShape(28.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerHighest,
+        shape = RoundedCornerShape(14.dp),
+        color = io.github.h3yk0.cryo.ui.theme.CryoTheme.depth.card,
         modifier = modifier.fillMaxWidth(),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 16.dp, end = 6.dp)) {
-            Icon(Icons.Rounded.AutoAwesome, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
-            TextField(
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.height(46.dp).padding(start = 14.dp, end = 8.dp)) {
+            Icon(Icons.Rounded.AutoAwesome, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+            androidx.compose.foundation.text.BasicTextField(
                 value = text,
                 onValueChange = { text = it },
-                placeholder = { Text(Res.s(R.string.quick_ex_almoco_25_debito)) },
                 singleLine = true,
-                colors = TextFieldDefaults.colors(
-                    focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
-                    focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
-                ),
+                textStyle = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
+                cursorBrush = androidx.compose.ui.graphics.SolidColor(MaterialTheme.colorScheme.primary),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Send),
                 keyboardActions = KeyboardActions(onSend = { submit(text) }),
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).padding(horizontal = 10.dp),
+                decorationBox = { inner ->
+                    Box(contentAlignment = Alignment.CenterStart) {
+                        if (text.isEmpty()) Text(Res.s(R.string.quick_ex_almoco_25_debito), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                        inner()
+                    }
+                },
             )
-            // RF-ALC-02: aqui só se escreve; a voz fica no botão do meio da barra de baixo, ao alcance do polegar.
-            FilledIconButton(onClick = { submit(text) }, enabled = text.isNotBlank()) { Icon(Icons.AutoMirrored.Rounded.Send, Res.s(R.string.debt_registrar)) }
+            FilledIconButton(onClick = { submit(text) }, enabled = text.isNotBlank(), modifier = Modifier.size(32.dp)) {
+                Icon(Icons.AutoMirrored.Rounded.Send, Res.s(R.string.debt_registrar), modifier = Modifier.size(18.dp))
+            }
         }
     }
 
@@ -158,15 +162,5 @@ fun QuickConfirmSheet(d: TxDraft, l: Ledger, onDismiss: () -> Unit, onSaved: () 
             Spacer(Modifier.height(8.dp))
             OutlinedButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text(Res.s(R.string.wallet_cancelar)) }
         }
-    }
-}
-
-@Composable
-fun QuickEntryHint(modifier: Modifier = Modifier) {
-    Column(modifier) {
-        Text(
-            Res.s(R.string.quick_escreva_ou_fale_seu),
-            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }
