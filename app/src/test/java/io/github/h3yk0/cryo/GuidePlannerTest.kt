@@ -107,7 +107,7 @@ class GuidePlannerTest {
         assertEquals(Lesson.BACKUP, GuidePlanner.next(many, GuideLog(), day, GuidePlace.HOME))
         assertEquals(Lesson.PHRASE, GuidePlanner.next(many.copy(backupOn = true), GuideLog(), day, GuidePlace.HOME))
         // Com o primeiro degrau feito: 10 gastos sem categoria puxam as categorias (e não as contas fixas, do mesmo degrau).
-        val started = counted(GuideCount.PHRASE, GuideCount.VOICE, GuideCount.EDIT)
+        val started = counted(GuideCount.PHRASE, GuideCount.EDIT)
         assertEquals(Lesson.CATEGORIES, GuidePlanner.next(base.copy(uncategorized = 10), started, day, GuidePlace.PLAN))
         assertEquals(Lesson.BILLS, GuidePlanner.next(base.copy(uncategorized = 2), started, day, GuidePlace.PLAN))
         // Cartão com compras e nenhuma fatura paga pelo app.
