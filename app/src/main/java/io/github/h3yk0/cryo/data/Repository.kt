@@ -557,7 +557,7 @@ class FinanceRepository(private val db: CryoDatabase, scope: CoroutineScope) {
 
     /** Apaga a dívida e os ajustes dela. Os pagamentos continuam no extrato (o dinheiro saiu de verdade). */
     suspend fun deleteDebt(d: Debt) = db.withTransaction {
-        dao.unlinkDebt(d.id); dao.deleteAdjustmentsOf(d.id); dao.deleteDebt(d.id)
+        dao.deleteFutureDebtTxs(d.id, LocalDate.now()); dao.unlinkDebt(d.id); dao.deleteAdjustmentsOf(d.id); dao.deleteDebt(d.id)
     }
 
     suspend fun debtCategoryId(): Long? = dao.categoriesOnce().debtCategory()?.id
