@@ -616,6 +616,7 @@ fun TxForm(d: TxDraft, l: Ledger, compact: Boolean, modifier: Modifier = Modifie
         FieldLabel(Res.s(R.string.wallet_data))
         DateChooser(d.date, l.today, last = lastDate, onChange = { d.date = it })
         TxTimeChip(d)
+        TxPaidBeforeRow(d)
 
         if (!compact) {
             Spacer(Modifier.height(12.dp))
