@@ -190,7 +190,7 @@ class GuideFlowTest {
         assertEquals(3L, store.minutesSinceFirstOpen(1_000_000L + 3 * 60_000L))
         store.markShown(Lesson.BACKUP, day)
         store.markLater(day)
-        store.markSeen(Lesson.VOICE)
+        store.markSeen(Lesson.EDIT)
         store.markMoment(day)
         repeat(3) { store.count(GuideCount.INSIGHTS) }
         store.count(GuideCount.PHRASE)
