@@ -57,7 +57,7 @@ import java.io.File
 import java.time.LocalDate
 
 /**
- * O passeio "Como usar o Cryo" (PRD: RF-TOUR). Imagens das páginas em `app/screenshots/47..52_passeio_*.png`.
+ * O passeio "Como usar o Koshari" (PRD: RF-TOUR). Imagens das páginas em `app/screenshots/47..52_passeio_*.png`.
  * Com `-PtourGif=true`, também os quadros das animações (`app/screenshots/passeio_gif/`), para montar GIFs.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -124,14 +124,14 @@ class TourTest {
         rule.setContent { Wrap { CryoRoot(null) } }
         waitText("Saldo em contas")
         openSettings()
-        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Como usar o Cryo"))
-        rule.onNodeWithText("Como usar o Cryo").performClick()
+        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Como usar o Koshari"))
+        rule.onNodeWithText("Como usar o Koshari").performClick()
         waitText(titles[0])
         repeat(4) { rule.onNodeWithText("Próximo").performClick() }
         waitText(titles[4])
         rule.onNodeWithText("Entendi").performClick()
         rule.waitUntil(8000) { rule.onAllNodesWithText("Entendi").fetchSemanticsNodes().isEmpty() }
-        waitText("Como usar o Cryo")
+        waitText("Como usar o Koshari")
     }
 
     /** Quadros das animações para GIFs (só com -PtourGif=true). */
