@@ -3,7 +3,7 @@
 package io.github.h3yk0.cryo.ui.screens
 
 // voice import removed
-import io.github.h3yk0.cryo.voice.VoiceSettings
+// voice import removed
 import io.github.h3yk0.cryo.voice.WhisperModelStore
 import io.github.h3yk0.cryo.ui.components.Expandable
 import io.github.h3yk0.cryo.ui.components.CryoSheet
