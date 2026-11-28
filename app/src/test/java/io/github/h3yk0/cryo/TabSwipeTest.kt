@@ -114,19 +114,21 @@ class TabSwipeTest {
             rule.waitForIdle()
             rule.onAllNodes(hasText(label) and isSelected()).fetchSemanticsNodes().any()
         }
-        part("Orçamentos")
+        part("Próximas")
         rule.onRoot().drag(0.8f, 0.2f, y = 0.5f)
-        part("Contas fixas")
+        part("Orçamentos")
         assertTrue(tabSelected("Planejar"))
         rule.onRoot().drag(0.8f, 0.2f, y = 0.5f)
         part("Metas")
+        rule.onRoot().drag(0.8f, 0.2f, y = 0.5f)
+        part("Compromissos")
         rule.onRoot().drag(0.8f, 0.2f, y = 0.5f)
         waitTab("Análises")
         // E de volta: Análises › Planejar (na parte em que estava, Metas) › Contas fixas.
         rule.onRoot().drag(0.2f, 0.8f, y = 0.5f)
         waitTab("Planejar")
         rule.onRoot().drag(0.2f, 0.8f, y = 0.5f)
-        part("Contas fixas")
+        part("Metas")
     }
 
     /** RF-GES-03: arrastar o gráfico do ano mexe no gráfico, não troca de aba. */
