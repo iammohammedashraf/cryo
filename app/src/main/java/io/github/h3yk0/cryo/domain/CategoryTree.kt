@@ -18,6 +18,19 @@ object CategoryTree {
         return out
     }
 
+    /**
+     * Cleans parent links (used on import and restore). A parent is kept only when it exists, is not the category itself,
+     * is itself top-level (as it was before) and has the same kind. Anything else becomes top-level.
+     */
+    fun sanitize(all: List<Category>): List<Category> {
+        val byId = all.associateBy { it.id }
+        return all.map { c ->
+            val pid = c.parentId ?: return@map c
+            val p = byId[pid]
+            if (p != null && pid != c.id && p.parentId == null && p.kind == c.kind) c else c.copy(parentId = null)
+        }
+    }
+
     /** Categories that may be chosen as the parent of [self]: same kind, top-level, not itself, and only when [self] has no children. */
     fun parentChoices(all: List<Category>, self: Category?): List<Category> {
         if (self != null && all.any { it.parentId == self.id }) return emptyList()
