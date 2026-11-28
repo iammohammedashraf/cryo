@@ -20,7 +20,7 @@ enum class GuidePlace { HOME, TXS, PLAN, INSIGHTS }
 /** RF-GUI-02: as lições. [place] é a aba onde o assunto mora; [spot] = há um ponto fixo na tela para destacar. */
 enum class Lesson(val level: GuideLevel, val place: GuidePlace?, val spot: Boolean = false) {
     PHRASE(GuideLevel.START, GuidePlace.HOME, spot = true),
-    VOICE(GuideLevel.START, GuidePlace.HOME, spot = true),
+    // (voice lesson removed in 3.6.0)
     EDIT(GuideLevel.START, GuidePlace.TXS),
     CATEGORIES(GuideLevel.ORGANIZE, GuidePlace.TXS),
     CARD(GuideLevel.ORGANIZE, GuidePlace.HOME),
