@@ -47,7 +47,7 @@ object Backup {
      * [testMode]: cópia dos dados de teste (modo desenvolvedor); ela nunca substitui os dados de verdade.
      * [layouts]: RF-ORG-04 (1.7), a arrumação das telas (campo "layout", que as versões antigas ignoram).
      */
-    fun export(s: Snapshot, exportedAt: Long = System.currentTimeMillis(), testMode: Boolean = false, layouts: Map<String, String> = emptyMap()): String {
+    fun export(s: Snapshot, exportedAt: Long = System.currentTimeMillis(), testMode: Boolean = false, layouts: Map<String, String> = emptyMap(), credit: io.github.h3yk0.cryo.domain.CreditSettings? = io.github.h3yk0.cryo.domain.CreditUsed.current()): String {
         val root = JSONObject()
         root.put("app", "Cryo")
         root.put("version", VERSION)
