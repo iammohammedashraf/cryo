@@ -23,10 +23,7 @@ android {
                                         versionCode = 21
                                         versionName = "3.5.0"
 
-        // RF-VOZ-01: o Whisper de verdade só no ARM de 64 bits; nos outros, uma biblioteca "vazia" (plano B), para o
-        // APK continuar instalando em todo celular.
-        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86") }
-        externalNativeBuild { cmake { arguments += listOf("-DANDROID_STL=c++_static") } }
+        // No native voice engine: voice input was removed in 3.6.0.
     }
 
     // RF-VOZ-10: NDK e CMake fixos (o F-Droid usa os mesmos): outra versão do compilador daria outro binário.
