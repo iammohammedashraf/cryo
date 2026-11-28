@@ -479,6 +479,12 @@ fun TxForm(d: TxDraft, l: Ledger, compact: Boolean, modifier: Modifier = Modifie
         OutlinedTextField(
             value = d.description,
             onValueChange = { d.description = it },
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
+            colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
+                unfocusedContainerColor = io.github.h3yk0.cryo.ui.theme.CryoTheme.depth.card,
+                focusedContainerColor = io.github.h3yk0.cryo.ui.theme.CryoTheme.depth.card,
+                unfocusedBorderColor = Color.Transparent,
+            ),
             label = { Text(Res.s(R.string.tx_descricao)) },
             placeholder = { Text(if (d.type == TxType.INCOME) Res.s(R.string.plan_ex_salario) else Res.s(R.string.tx_ex_almoco)) },
             singleLine = true,
@@ -620,7 +626,10 @@ fun TxForm(d: TxDraft, l: Ledger, compact: Boolean, modifier: Modifier = Modifie
 
         if (!compact) {
             Spacer(Modifier.height(12.dp))
-            OutlinedTextField(
+            var noteOpen by rememberSaveable { mutableStateOf(d.note.isNotBlank()) }
+            if (!noteOpen) {
+                TextButton(onClick = { noteOpen = true }) { Text(Res.s(R.string.debt_observacao_opcional)) }
+            } else OutlinedTextField(
                 value = d.note, onValueChange = { d.note = it }, label = { Text(Res.s(R.string.debt_observacao_opcional)) },
                 modifier = Modifier.fillMaxWidth(), minLines = 2,
             )
@@ -636,24 +645,10 @@ private fun NoItemsText(text: String) {
 @Composable
 private fun CategorySection(d: TxDraft, l: Ledger, compact: Boolean) {
     val kind = if (d.type == TxType.INCOME) CategoryKind.INCOME else CategoryKind.EXPENSE
-    val cats = l.categories(kind)
-    var expanded by rememberSaveable(compact) { mutableStateOf(!compact || d.categoryId == null) }
-    val sel = d.categoryId?.let { l.category[it] }
-    if (!expanded && sel != null) {
-        FieldLabel(Res.s(R.string.plan_categoria))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            IconBadge(categoryIcon(sel.icon), Color(sel.color), 40.dp)
-            Spacer(Modifier.width(12.dp))
-            Text(sel.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-            TextButton(onClick = { expanded = true }) { Text(Res.s(R.string.onboarding_trocar)) }
-        }
-    } else {
-        FieldLabel(Res.s(R.string.plan_categoria))
-        CategoryGrid(cats, d.categoryId, onSelect = {
-            d.categoryId = it.id
-            if (it.icon != DefaultData.DEBT_ICON) d.debtId = null
-            if (compact) expanded = false
-        })
+    FieldLabel(Res.s(R.string.plan_categoria))
+    CategoryPicker(l, kind, d.categoryId) {
+        d.categoryId = it.id
+        if (it.icon != DefaultData.DEBT_ICON) d.debtId = null
     }
 }
 
