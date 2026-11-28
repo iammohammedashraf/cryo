@@ -25,7 +25,7 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], application = TestApp::class)
 class Gam3yaAtomicTest {
-    private val ctx = ApplicationProvider.getApplicationContext<Context>()
+    private val ctx = ApplicationProvider.getApplicationContext<android.app.Application>()
 
     @Test fun billsShareOneGroupId() {
         val (pay, get) = Gam3ya.bills("Circle", 100_000, 10, 4, 202611, 5, 0, "g-1")
