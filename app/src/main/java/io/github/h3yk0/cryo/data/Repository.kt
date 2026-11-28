@@ -264,7 +264,37 @@ class FinanceRepository(private val db: CryoDatabase, scope: CoroutineScope) {
     suspend fun undoImport(ids: List<Long>) = db.withTransaction { ids.chunked(500).forEach { dao.deleteTxs(it) } }
 
     /** Recoloca uma movimentação apagada (botão "Desfazer"). */
-    suspend fun restore(txs: List<Tx>) = dao.putTxs(txs)
+    suspend fun restore(txs: List<Tx>) { dao.putTxs(txs); dao.deleteTrashRef(trashRef(txs)) }
+
+    private fun trashRef(txs: List<Tx>) = txs.map { it.id }.sorted().joinToString(",")
+
+    /** Personal edition trash: keep a copy of deleted transactions (call before deleting them). */
+    suspend fun trashTxs(txs: List<Tx>) {
+        if (txs.isEmpty()) return
+        val first = txs.first()
+        val label = first.description.ifBlank { "Transaction" } + " (" + io.github.h3yk0.cryo.domain.Money.format(txs.sumOf { it.amount }) + ", " + first.date + ")"
+        dao.putTrash(TrashItem(kind = "TX", label = label, payload = Backup.export(io.github.h3yk0.cryo.domain.Snapshot(txs = txs)), ref = trashRef(txs), deletedAt = System.currentTimeMillis()))
+    }
+
+    /** A deleted debt keeps its adjustments and every linked payment, so restoring brings the whole folder back. */
+    suspend fun trashDebt(d: Debt) {
+        val s = io.github.h3yk0.cryo.domain.Snapshot(debts = listOf(d), debtAdjustments = dao.adjustmentsOnceOf(d.id), txs = dao.txsOnceOfDebt(d.id))
+        dao.putTrash(TrashItem(kind = "DEBT", label = d.name, payload = Backup.export(s), ref = "", deletedAt = System.currentTimeMillis()))
+    }
+
+    suspend fun trashOnce(): List<TrashItem> = dao.trashOnce()
+    suspend fun emptyTrash() = dao.clearTrash()
+    suspend fun deleteTrashItem(id: Long) = dao.deleteTrash(id)
+
+    /** Deletes trash entries older than [days] days (0 or less keeps them forever). */
+    suspend fun purgeTrash(days: Int) { if (days > 0) dao.purgeTrash(System.currentTimeMillis() - days * 86_400_000L) }
+
+    /** Puts a trash entry back. Returns false when it could not be restored. */
+    suspend fun restoreTrash(item: TrashItem): Boolean = try {
+        val s = Backup.import(item.payload).snapshot
+        db.withTransaction { dao.putDebts(s.debts); dao.putDebtAdjustments(s.debtAdjustments); dao.putTxs(s.txs); dao.deleteTrash(item.id) }
+        true
+    } catch (e: Exception) { false }
 
     suspend fun txById(id: Long): Tx? = dao.txById(id)
 
