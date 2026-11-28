@@ -108,8 +108,8 @@ class ScreensVisualTest {
         show { HomeScreen() }
         waitText("Saldo em contas")
         rule.waitUntil(10_000) { rule.onAllNodes(hasContentDescription("Abrir os avisos", substring = true)).fetchSemanticsNodes().isNotEmpty() }
-        // A lista de avisos e "O Cryo percebeu" saíram do meio do Início (DS-PSI-06).
-        assertTrue(gone("O Cryo percebeu"))
+        // A lista de avisos e "O Koshari percebeu" saíram do meio do Início (DS-PSI-06).
+        assertTrue(gone("O Koshari percebeu"))
         waitText(bill)
         waitText("Orçamentos")
         captureScreenRoboImage("screenshots/115_inicio_blocos.png")
@@ -159,7 +159,7 @@ class ScreensVisualTest {
     /** RF-ORC-10/11: o Geral no topo, os botões-bloco e as categorias em blocos; a folha do Geral com a sugestão. */
     @Config(qualifiers = "+w393dp-h1700dp-xxhdpi")
     @Test fun orcamentosComOGeral() {
-        show { PlanScreen(0) }
+        show { PlanScreen(1) }
         waitText("Geral")
         waitText("Dividido entre as categorias")
         waitText("Por categoria")
@@ -173,14 +173,14 @@ class ScreensVisualTest {
     @Test fun semOGeralOConvite() {
         runBlocking { c.repo.deleteBudget(GeneralBudget.ID) }
         rule.waitUntil(10_000) { c.repo.snapshot.value?.budgets?.none { it.categoryId == GeneralBudget.ID } == true }
-        show { PlanScreen(0) }
+        show { PlanScreen(1) }
         waitText("Definir o Geral")
     }
 
     /** RF-FIX-13: os três blocos, as que faltam primeiro e as pagas fechadas com setinha; "O que se repete" no fim. */
     @Config(qualifiers = "+w393dp-h1700dp-xxhdpi")
     @Test fun contasFixasLimpas() {
-        show { PlanScreen(1) }
+        show { PlanScreen(0) }
         waitText("Total do mês")
         waitText("O que se repete")
         captureScreenRoboImage("screenshots/121_contas_fixas.png")
