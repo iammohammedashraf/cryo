@@ -73,7 +73,7 @@ principal falha; S3 = texto, visual, acessibilidade.
 | ERR-029 | S2 | 1.5 | O painel do mês fechava sozinho: itens de tabelas diferentes com a mesma chave na lista (categoria 1 e remanejamento 1). | Chave de `LazyColumn` leva prefixo por tipo (`"b$id"`, `"a$id"`). | `Screens17Test.painelDoMes` |
 | ERR-030 | S3 | 1.5 | Com a fonte do sistema em 200%, rótulos curtos quebravam no meio da palavra e escondiam o botão de voz. | Abas e atalhos usam `CappedFontScale`; o resto cresce sem limite. | `Screens17Test.fonteGrande` |
 | ERR-031 | S3 | 1.4 | Texto escrito direto no código ou faltando em alguma das 10 línguas. | Todo texto em `strings.xml`, nas 10 línguas, no mesmo commit, com os mesmos marcadores. | `PrdConformanceTest.asDezLinguasTemTodosOsTextos`, `PrdConformanceTest.nenhumTextoEscritoNoCodigo` |
-| ERR-032 | S2 | 1.1 | O APK do GitHub saía diferente do que o F-Droid compilava. | Não mexer em `vcsInfo`, `dependenciesInfo` nem nas tarefas de ArtProfile; a voz não traz rede. | `PrdConformanceTest.vozSemRedeECompilacaoReproduzivel` |
+| ERR-032 | S2 | 1.1 | O APK do GitHub saía diferente do que o F-Droid compilava. | Não mexer em `vcsInfo`, `dependenciesInfo` nem nas tarefas de ArtProfile; a voz não traz rede. | `PrdConformanceTest.semInternetEPermissoesSoAsCombinadas` |
 | ERR-033 | S3 | 1.4 | Animação infinita travava os testes e gastava bateria. | Animação sempre finita e pelas APIs do Compose (DS-MOV-10). | `PrdConformanceTest.semAnimacaoInfinita` |
 
 ## Previsão
