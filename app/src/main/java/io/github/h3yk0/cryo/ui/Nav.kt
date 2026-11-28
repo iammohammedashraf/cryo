@@ -164,7 +164,6 @@ object Routes {
     /** RF-INI-19 (reforma visual da 1.6): a central de avisos, aberta pelo sino do Início. */
     const val INBOX = "inbox"
     /** RF-VOZ-16: Ajustes › Voz (o ouvido e o modelo de voz). */
-    const val VOICE_SETTINGS = "settings/voice"
     const val PROFILE = "profile"
     const val LEARN = "learn"
     const val IMPORTS = "imports"
@@ -284,7 +283,7 @@ fun CryoRoot(openOnStart: String?) {
         if (opened) return@LaunchedEffect
         opened = true
         when (openOnStart) {
-            "bills" -> navigator.open(Routes.plan(1))
+            "bills" -> navigator.open(Routes.plan(0))
             "debts" -> navigator.go(Routes.DEBTS)
             "backup" -> navigator.go(Routes.AUTO_BACKUP)
             // 1.7 (RF-AVI): para onde cada aviso leva.
@@ -292,7 +291,6 @@ fun CryoRoot(openOnStart: String?) {
             "goals" -> navigator.open(Routes.plan(2))
             "insights" -> navigator.tab(Routes.INSIGHTS)
             "wallet" -> navigator.go(Routes.WALLET)
-            "voice" -> typeOnStart = true
             "entry" -> typeOnStart = true
         }
     }
@@ -358,7 +356,7 @@ fun CryoRoot(openOnStart: String?) {
                     Column {
                         // Modo de teste (modo desenvolvedor): sempre à vista nas abas, para ninguém confundir com os dados de verdade.
                         if (c.sandbox) TestModeStrip()
-                        VoiceTabBar(currentPattern, navigator, onListen = { navigator.go(Routes.txNew()) }, onType = phrase.type)
+                        BottomBar(currentPattern, navigator, onListen = { navigator.go(Routes.txNew()) }, onType = phrase.type)
                     }
                 }
             },
@@ -551,17 +549,16 @@ fun CryoRoot(openOnStart: String?) {
     }
 }
 
-/** Quanto o botão de voz sobe acima da linha da barra. */
+/** Quanto o botão central sobe acima da linha da barra. */
 private val MIC_RISE = 0.dp
 
 /**
- * RF-ALC-01: a barra de baixo com o botão de voz no centro (como o "Fácil acesso" da One UI: o que mais se usa fica onde o
- * polegar alcança). Duas abas de cada lado; o botão tem 68 dp, volume (DS-PROF-05) e sobe um pouco acima da barra.
- * Tocar = falar; segurar = escrever.
+ * Koshari 5.0: a barra de baixo, com o único botão de adicionar no centro (quadrado arredondado, liso, 46 dp).
+ * Duas abas de cada lado. Tocar abre o novo lançamento; segurar abre a escrita rápida.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun VoiceTabBar(currentPattern: String?, navigator: Navigator, onListen: () -> Unit, onType: () -> Unit) {
+private fun BottomBar(currentPattern: String?, navigator: Navigator, onListen: () -> Unit, onType: () -> Unit) {
     val d = CryoTheme.depth
     val haptics = rememberHaptics()
     Box(Modifier.fillMaxWidth()) {
@@ -599,14 +596,14 @@ private fun VoiceTabBar(currentPattern: String?, navigator: Navigator, onListen:
         }
         val primary = MaterialTheme.colorScheme.primary
         val interaction = remember { MutableInteractionSource() }
-        val label = Res.s(R.string.quick_registrar_falando)
+        val label = Res.s(R.string.home_shortcut_new)
         val typeLabel = Res.s(R.string.bar_type_title)
         Box(
             Modifier.align(Alignment.Center)
-                .size(48.dp)
+                .size(46.dp)
                 .guideTarget(Lesson.PHRASE)
                 .pressScale(interaction, 0.92f)
-                .raised(CircleShape, primary, shadowColor = primary.copy(alpha = 0.42f), glow = 14.dp)
+                .clip(androidx.compose.foundation.shape.RoundedCornerShape(15.dp)).background(primary)
                 .combinedClickable(
                     interactionSource = interaction, indication = androidx.compose.material3.ripple(),
                     role = Role.Button, onClickLabel = label, onLongClickLabel = typeLabel,
