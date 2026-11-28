@@ -228,8 +228,8 @@ fun showLesson(l: Lesson, nav: Navigator, spots: GuideSpots?) {
         Lesson.EDIT -> { nav.home(); nav.tab(Routes.txs()) }
         Lesson.CATEGORIES -> nav.go(Routes.CATEGORIES)
         Lesson.CARD, Lesson.INVEST -> nav.go(Routes.WALLET)
-        Lesson.BILLS -> { nav.home(); nav.open(Routes.plan(1)) }
-        Lesson.BUDGETS -> { nav.home(); nav.open(Routes.plan(0)) }
+        Lesson.BILLS -> { nav.home(); nav.open(Routes.plan(0)) }
+        Lesson.BUDGETS -> { nav.home(); nav.open(Routes.plan(1)) }
         Lesson.MONTH -> nav.go(Routes.BUDGET_MONTH)
         Lesson.GOALS -> { nav.home(); nav.open(Routes.plan(2)) }
         Lesson.DEBTS -> nav.go(Routes.DEBTS)
