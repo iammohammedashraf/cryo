@@ -116,7 +116,7 @@ class SettingsRepository(context: Context, sandbox: Boolean = false) {
     val flow: Flow<AppSettings> = store.data.map { p ->
         AppSettings(
             themeMode = p[K.theme]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.SYSTEM,
-            dynamicColor = p[K.dynamic] ?: true,
+            dynamicColor = p[K.dynamic] ?: false,
             lockEnabled = p[K.lock] ?: false,
             hideValues = p[K.hide] ?: false,
             defaultAccountId = p[K.defaultAccount],
