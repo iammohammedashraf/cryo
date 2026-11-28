@@ -273,6 +273,7 @@ suspend fun saveDraft(d: TxDraft, repo: FinanceRepository, l: Ledger): SaveResul
     val base = (o ?: Tx(type = d.type, amount = d.amount, date = d.date)).copy(
         type = d.type, amount = (if (d.type == TxType.EXPENSE) d.amount + d.fee else if (d.type == TxType.INCOME) (d.amount - d.fee).coerceAtLeast(0L) else d.amount), date = d.date, description = d.description.trim(), note = d.note.trim(),
         categoryId = if (d.type == TxType.EXPENSE || d.type == TxType.INCOME) d.categoryId else null,
+        createdAt = if (o == null || d.timeTouched) d.date.atTime(d.time).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli() else o.createdAt,
         accountId = accId,
         toAccountId = if (d.type == TxType.TRANSFER) d.toAccountId else null,
         cardId = if (d.type == TxType.CARD_PAYMENT) o?.cardId else null,
