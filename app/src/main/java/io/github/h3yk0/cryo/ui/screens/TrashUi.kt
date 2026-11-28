@@ -76,8 +76,7 @@ val LocalAddAccount = androidx.compose.runtime.staticCompositionLocalOf<(() -> U
 fun AddAccountLink() {
     val go = LocalAddAccount.current ?: return
     androidx.compose.material3.TextButton(onClick = go) {
-        androidx.compose.material3.Icon(Icons.Rounded.Add, null, Modifier.size(18.dp))
-        androidx.compose.foundation.layout.Spacer(Modifier.width(6.dp))
+        // (plain text button, no icon)
         androidx.compose.material3.Text("Add account")
     }
 }
