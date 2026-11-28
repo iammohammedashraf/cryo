@@ -444,7 +444,8 @@ fun TxRow(
             .fillMaxWidth()
             // RF-EXT-10: o agendado tem fundo de outro tom (e um reloginho junto do valor).
             .then(if (future) Modifier.background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f)) else Modifier)
-            .clickable(onClick = onClick)
+            .then(if (selected) Modifier.background(MaterialTheme.colorScheme.primaryContainer) else Modifier)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
