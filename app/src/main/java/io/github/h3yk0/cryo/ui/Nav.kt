@@ -572,7 +572,9 @@ private fun VoiceTabBar(currentPattern: String?, navigator: Navigator, onListen:
         NavigationBar(
             containerColor = d.card,
             tonalElevation = 0.dp,
-            modifier = Modifier.padding(top = MIC_RISE).dropShadow(RectangleShape, Shadow(radius = 16.dp, color = d.shadow, offset = DpOffset(0.dp, (-2).dp))),
+            modifier = Modifier.padding(top = MIC_RISE, start = 14.dp, end = 14.dp, bottom = 8.dp)
+                .dropShadow(androidx.compose.foundation.shape.RoundedCornerShape(32.dp), Shadow(radius = 16.dp, color = d.shadow, offset = DpOffset(0.dp, (-2).dp)))
+                .clip(androidx.compose.foundation.shape.RoundedCornerShape(32.dp)),
         ) {
             tabs.forEachIndexed { i, t ->
                 if (i == 2) Spacer(Modifier.weight(1f))
