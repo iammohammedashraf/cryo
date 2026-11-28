@@ -130,6 +130,12 @@ class TxDraft(
     var debtId by mutableStateOf(debtId)
     /** Personal edition: optional extra fee typed in the form (cents); applied when saving. */
     var fee by mutableLongStateOf(0L)
+    /** Personal edition: time of day of the entry (kept in createdAt). New entries start at now; edits keep the saved time until changed. */
+    var time by mutableStateOf(
+        original?.let { java.time.Instant.ofEpochMilli(it.createdAt).atZone(java.time.ZoneId.systemDefault()).toLocalTime().withSecond(0).withNano(0) }
+            ?: java.time.LocalTime.now().withSecond(0).withNano(0),
+    )
+    var timeTouched by mutableStateOf(false)
 
     val isEditing get() = original != null
 
