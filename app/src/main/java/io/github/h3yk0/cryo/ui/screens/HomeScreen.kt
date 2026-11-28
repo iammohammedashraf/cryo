@@ -2,7 +2,19 @@
 // Copyright (C) 2026 Hanry Franco
 package io.github.h3yk0.cryo.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.ui.draw.clip
+import io.github.h3yk0.cryo.ui.components.IconBadge
+import io.github.h3yk0.cryo.ui.components.ProfileAvatar
+import io.github.h3yk0.cryo.ui.theme.CryoTone
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Arrangement
@@ -74,9 +86,7 @@ import io.github.h3yk0.cryo.ui.LocalNav
 import io.github.h3yk0.cryo.ui.Routes
 import io.github.h3yk0.cryo.ui.components.CardPadding
 import io.github.h3yk0.cryo.ui.components.CryoSection
-import io.github.h3yk0.cryo.ui.components.CryoTile
 import io.github.h3yk0.cryo.ui.components.Depth
-import io.github.h3yk0.cryo.ui.components.HomeHeader
 import io.github.h3yk0.cryo.ui.components.InfoCard
 import io.github.h3yk0.cryo.ui.components.LocalContainer
 import io.github.h3yk0.cryo.ui.components.LocalSettings
@@ -96,7 +106,6 @@ import io.github.h3yk0.cryo.ui.components.rememberLedger
 import io.github.h3yk0.cryo.ui.theme.CryoTheme
 import io.github.h3yk0.cryo.ui.tx.LoadingBox
 import io.github.h3yk0.cryo.ui.tx.QuickEntryBar
-import io.github.h3yk0.cryo.ui.tx.QuickEntryHint
 import io.github.h3yk0.cryo.domain.Layouts
 import io.github.h3yk0.cryo.ui.components.ArrangeGroup
 import io.github.h3yk0.cryo.ui.components.ArrangeSheet
@@ -144,16 +153,19 @@ fun HomeScreen() {
     Scaffold(contentWindowInsets = WindowInsets(0, 0, 0, 0)) { pad ->
         LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(bottom = 24.dp)) {
             item {
-                HomeHeader(
+                HomeTop(
                     name = settings.userName, subtitle = Dates.longDate(l.today), hideValues = hide,
                     onToggleHide = { c.launch { c.settings.setHideValues(!hide) } },
                     onProfile = { nav.go(Routes.PROFILE) },
-                    avatar = { io.github.h3yk0.cryo.ui.components.ProfileAvatar(settings, 40.dp, onHeader = true) },
+                    avatar = { ProfileAvatar(settings, 40.dp) },
                     bell = { InboxBell(unseen, newInsight) { nav.go(Routes.INBOX) } },
-                ) {
-                    // RF-INI-18 (1.6): a saúde financeira ao lado do saldo; só quando a nota existe.
-                    BalanceBlock(l, health = engine?.health?.takeIf { it.ready }, onClick = { nav.go(Routes.WALLET) }, onHealth = { nav.go(Routes.HEALTH) })
-                }
+                )
+            }
+            item(key = "hero") {
+                HomeHero(
+                    l, month.income, month.expense, monthEnd, health = engine?.health?.takeIf { it.ready },
+                    onWallet = { nav.go(Routes.WALLET) }, onHealth = { nav.go(Routes.HEALTH) }, onMonth = { nav.tab(Routes.INSIGHTS) },
+                )
             }
 
             // RF-ORG-01..05 (1.7, LA8): as partes do Início são blocos que a pessoa arruma. O cabeçalho fica no alto; a ida às
@@ -162,27 +174,22 @@ fun HomeScreen() {
             val recent = l.s.txs.filter { !it.date.isAfter(l.today) }.take(MAX_ROWS)
             val blocks = listOf(
                 Block("atalhos", Res.s(R.string.org_block_shortcuts)) {
-                    item(key = "atalhos") { HomeShortcutRow(l, nav, onShopping = if (c.sandbox) null else ({ shopping = true }), modifier = Modifier.padding(top = 16.dp)) }
+                    item(key = "atalhos") { HomeShortcutRow(l, nav, onShopping = if (c.sandbox) null else ({ shopping = true }), modifier = Modifier.padding(top = 14.dp)) }
                 },
                 Block("frase", Res.s(R.string.org_block_phrase)) {
-                    item(key = "frase") {
-                        Column(Modifier.padding(start = SectionPadding, end = SectionPadding, top = 12.dp)) {
-                            QuickEntryBar(l, Modifier.guideTarget(io.github.h3yk0.cryo.domain.Lesson.PHRASE))
-                            QuickEntryHint(Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp))
-                        }
-                    }
+                    // Koshari 5.0: the separate quick entry bar left Home; the centre + adds entries (hold it to type a phrase).
                 },
                 Block("mes", Res.s(R.string.org_block_month)) {
-                    item(key = "mes") { MonthCard(l, month.income, month.expense, monthEnd, hide) { nav.tab(Routes.INSIGHTS) } }
+                    // Koshari 5.0: o mês agora é a faixa do bloco do saldo (HomeHero); este bloco não desenha mais nada.
                 },
                 // RF-INI-21: os blocos, em duas colunas (DS-BLOCO), na ordem que a pessoa escolheu (RF-ORG-03).
                 Block("blocos", Res.s(R.string.org_group_tiles)) {
-                    tiles.chunked(2).forEachIndexed { i, row ->
-                        item(key = "blocos$i-" + row.joinToString("-") { it.key }) {
-                            TileRow(
-                                Modifier.padding(horizontal = Depth.Margin, vertical = TileGap / 2),
-                                first = row[0].slot, second = row.getOrNull(1)?.slot,
-                            )
+                    if (tiles.isNotEmpty()) item(key = "blocos") {
+                        Column(Modifier.padding(horizontal = Depth.Margin, vertical = 10.dp).depthCard(lifted = false)) {
+                            tiles.forEachIndexed { i, t ->
+                                if (i > 0) HorizontalDivider(Modifier.padding(start = 62.dp, end = 14.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+                                t.slot(Modifier.fillMaxWidth())
+                            }
                         }
                     }
                 },
@@ -335,12 +342,24 @@ private fun homeTiles(l: Ledger, nav: io.github.h3yk0.cryo.ui.Navigator, hide: B
         val st = inv.status(l.today)
         val used = (card.limitAmount - l.availableLimit(card)).toFloat() / card.limitAmount.coerceAtLeast(1)
         out += TileEntry("card${card.id}", card.name) { m ->
-            CryoTile(
+            HomeRow(
                 card.name, m, icon = Icons.Rounded.CreditCard, iconColor = Color(card.color),
                 subtitle = invoiceStatusText(st, inv.due, l), progress = used, progressColor = Color(card.color),
                 tone = if (st == InvoiceStatus.OVERDUE) tones.alert else null,
                 onClick = { nav.go(Routes.card(card.id)) },
-                valueContent = { MoneyText(if (st == InvoiceStatus.OPEN) inv.total else inv.remaining, style = MaterialTheme.typography.titleLarge) },
+                valueContent = { MoneyText(if (st == InvoiceStatus.OPEN) inv.total else inv.remaining, style = MaterialTheme.typography.titleMedium) },
+            )
+        }
+    }
+    val nextBill = l.billStatuses(l.today.ym()).filter { it.bill.kind == io.github.h3yk0.cryo.data.db.CategoryKind.EXPENSE && it.payment == null }.minByOrNull { it.due }
+    if (nextBill != null) {
+        out += TileEntry("proximas", Res.s(R.string.home_upcoming)) { m ->
+            HomeRow(
+                stringResource(R.string.home_upcoming), m, icon = Icons.Rounded.EventRepeat,
+                subtitle = nextBill.bill.name + " · " + Dates.short(nextBill.due),
+                tone = if (nextBill.due.isBefore(l.today)) tones.alert else null,
+                onClick = { nav.open(Routes.plan(0)) },
+                valueContent = { MoneyText(nextBill.bill.amount, style = MaterialTheme.typography.titleMedium) },
             )
         }
     }
@@ -348,11 +367,11 @@ private fun homeTiles(l: Ledger, nav: io.github.h3yk0.cryo.ui.Navigator, hide: B
     if (accounts.isNotEmpty()) {
         val main = accounts.firstOrNull { it.id == LocalSettings.current.defaultAccountId } ?: accounts.maxBy { l.balance(it.id) }
         out += TileEntry("contas", Res.s(R.string.home_accounts)) { m ->
-            CryoTile(
+            HomeRow(
                 stringResource(R.string.home_accounts), m, icon = accountIcon(main.type), iconColor = Color(main.color),
                 subtitle = if (accounts.size > 1) stringResource(R.string.home_tile_accounts_sub, main.name, accounts.size - 1) else main.name,
                 onClick = { nav.go(Routes.WALLET) },
-                valueContent = { MoneyText(l.balance(main.id), style = MaterialTheme.typography.titleLarge) },
+                valueContent = { MoneyText(l.balance(main.id), style = MaterialTheme.typography.titleMedium) },
             )
         }
     }
@@ -361,7 +380,7 @@ private fun homeTiles(l: Ledger, nav: io.github.h3yk0.cryo.ui.Navigator, hide: B
     if (budget != null || usages.isNotEmpty()) {
         out += TileEntry("orcamentos", Res.s(R.string.home_budgets_short)) { m ->
             val ratio = budget?.ratio ?: (usages.sumOf { it.spent }.toFloat() / usages.sumOf { it.limit }.coerceAtLeast(1))
-            CryoTile(
+            HomeRow(
                 stringResource(R.string.home_budgets_short), m, icon = Icons.Rounded.PieChart,
                 subtitle = if (budget != null) stringResource(R.string.home_tile_budget_general, fmt(budget.limit, hide))
                 else stringResource(R.string.home_tile_budget_used, Num.percent((ratio * 100).toInt())),
@@ -371,7 +390,7 @@ private fun homeTiles(l: Ledger, nav: io.github.h3yk0.cryo.ui.Navigator, hide: B
                     ratio >= 0.8f -> tones.attention
                     else -> null
                 },
-                onClick = { nav.open(Routes.plan(0)) },
+                onClick = { nav.open(Routes.plan(1)) },
                 valueContent = {
                     val left = budget?.remaining ?: (usages.sumOf { it.limit } - usages.sumOf { it.spent })
                     Text(
@@ -386,22 +405,22 @@ private fun homeTiles(l: Ledger, nav: io.github.h3yk0.cryo.ui.Navigator, hide: B
         val ov = l.debtOverview
         val next = ov.open.filter { it.nextDue != null && it.hasInstallments }.minByOrNull { it.nextDue!! }
         out += TileEntry("dividas", Res.s(R.string.home_debts)) { m ->
-            CryoTile(
-                stringResource(R.string.home_debts), m, icon = Icons.Rounded.RequestQuote, iconColor = CryoTheme.colors.expense,
+            HomeRow(
+                stringResource(R.string.home_debts), m, icon = Icons.Rounded.RequestQuote, iconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 subtitle = next?.let { stringResource(R.string.home_tile_debt_next, it.debt.name, Dates.short(it.nextDue!!)) },
                 tone = if (ov.open.any { it.state == DebtState.OVERDUE }) tones.alert else null,
                 onClick = { nav.go(Routes.DEBTS) },
-                valueContent = { MoneyText(ov.total, style = MaterialTheme.typography.titleLarge) },
+                valueContent = { MoneyText(ov.total, style = MaterialTheme.typography.titleMedium) },
             )
         }
     }
     if (l.activeInvestments.isNotEmpty()) {
         out += TileEntry("investimentos", Res.s(R.string.home_investments)) { m ->
-            CryoTile(
+            HomeRow(
                 stringResource(R.string.home_investments), m, icon = Icons.Rounded.Savings, iconColor = CryoTheme.colors.income,
                 subtitle = stringResource(R.string.home_tile_yield, if (hide) Money.HIDDEN else Money.signed(l.totalYield)),
                 onClick = { nav.go(Routes.WALLET) },
-                valueContent = { MoneyText(l.totalInvestments, style = MaterialTheme.typography.titleLarge) },
+                valueContent = { MoneyText(l.totalInvestments, style = MaterialTheme.typography.titleMedium) },
             )
         }
     }
@@ -409,12 +428,12 @@ private fun homeTiles(l: Ledger, nav: io.github.h3yk0.cryo.ui.Navigator, hide: B
         val saved = l.activeGoals.sumOf { l.goalSaved(it.id) }
         val target = l.activeGoals.sumOf { it.target }
         out += TileEntry("metas", Res.s(R.string.home_goals_short)) { m ->
-            CryoTile(
+            HomeRow(
                 stringResource(R.string.home_goals_short), m, icon = Icons.Rounded.Flag, iconColor = Color(l.activeGoals.first().color),
                 subtitle = stringResource(R.string.home_tile_goals_sub, l.activeGoals.size),
                 progress = saved.toFloat() / target.coerceAtLeast(1), progressColor = Color(l.activeGoals.first().color),
                 onClick = { nav.open(Routes.plan(2)) },
-                valueContent = { MoneyText(saved, style = MaterialTheme.typography.titleLarge) },
+                valueContent = { MoneyText(saved, style = MaterialTheme.typography.titleMedium) },
             )
         }
     }
@@ -426,7 +445,6 @@ private const val MAX_ROWS = 4
 
 /** RF-INI-12: as ações mais usadas, na ordem do dia a dia. "Fatura" só aparece com cartão. */
 private fun homeShortcuts(l: Ledger, nav: io.github.h3yk0.cryo.ui.Navigator, onShopping: (() -> Unit)?): List<ShortcutItem> = listOfNotNull(
-    ShortcutItem(Res.s(R.string.home_shortcut_new), Icons.Rounded.Add) { nav.go(Routes.txNew()) },
     ShortcutItem(Res.s(R.string.home_shortcut_import), Icons.Rounded.UploadFile) { nav.go(Routes.import()) },
     ShortcutItem(Res.s(R.string.home_shortcut_transfer), Icons.Rounded.SwapHoriz) { nav.go(Routes.txNew(TxType.TRANSFER)) },
     // RF-AVI-10: "Vou às compras" (o modo compras ao vivo).
@@ -434,9 +452,9 @@ private fun homeShortcuts(l: Ledger, nav: io.github.h3yk0.cryo.ui.Navigator, onS
     l.activeCards.takeIf { it.isNotEmpty() }?.let { cards ->
         ShortcutItem(Res.s(R.string.home_shortcut_invoice), Icons.Rounded.CreditCard) { if (cards.size == 1) nav.go(Routes.card(cards.single().id)) else nav.go(Routes.WALLET) }
     },
-    ShortcutItem(Res.s(R.string.home_shortcut_bills), Icons.Rounded.EventRepeat) { nav.open(Routes.plan(1)) },
+    ShortcutItem(Res.s(R.string.home_shortcut_bills), Icons.Rounded.EventRepeat) { nav.open(Routes.plan(0)) },
     ShortcutItem(Res.s(R.string.home_shortcut_goals), Icons.Rounded.Savings) { nav.open(Routes.plan(2)) },
-    ShortcutItem(Res.s(R.string.home_shortcut_budgets), Icons.Rounded.PieChart) { nav.open(Routes.plan(0)) },
+    ShortcutItem(Res.s(R.string.home_shortcut_budgets), Icons.Rounded.PieChart) { nav.open(Routes.plan(1)) },
     ShortcutItem(Res.s(R.string.home_shortcut_debts), Icons.Rounded.RequestQuote) { nav.go(Routes.DEBTS) },
 )
 
@@ -498,5 +516,124 @@ private fun Stat(label: String, value: Long, color: Color, icon: ImageVector, mo
             Text(label, style = MaterialTheme.typography.labelMedium, color = LocalContentColor.current.copy(alpha = 0.75f), maxLines = 2)
         }
         MoneyText(value, style = MaterialTheme.typography.titleSmall, color = color)
+    }
+}
+
+/** Koshari 5.0: a barra de cima do Início: bolinha do perfil, saudação, sino e olho. Compacta, sem faixa colorida. */
+@Composable
+private fun HomeTop(
+    name: String, subtitle: String, hideValues: Boolean, onToggleHide: () -> Unit, onProfile: () -> Unit,
+    avatar: @Composable () -> Unit, bell: @Composable () -> Unit,
+) {
+    val open = stringResource(R.string.prf_open)
+    Row(
+        Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier.size(48.dp).clip(CircleShape).clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onProfile)
+                .semantics { contentDescription = open },
+            contentAlignment = Alignment.Center,
+        ) { avatar() }
+        Spacer(Modifier.width(8.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                if (name.isNotBlank()) stringResource(R.string.home_hello, name.trim()) else stringResource(R.string.home_hello_anonymous),
+                style = MaterialTheme.typography.titleMedium, maxLines = 1,
+                modifier = Modifier.semantics { heading() },
+            )
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        bell()
+        IconButton(onClick = onToggleHide) {
+            Icon(
+                if (hideValues) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+                stringResource(if (hideValues) R.string.show_values else R.string.hide_values),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+/** Koshari 5.0: um bloco só com o saldo, o patrimônio e a faixa do mês (entrou, saiu, fim do mês). */
+@Composable
+private fun HomeHero(
+    l: Ledger, income: Long, expense: Long, end: io.github.h3yk0.cryo.domain.predict.MonthEnd,
+    health: io.github.h3yk0.cryo.domain.engine.Health?, onWallet: () -> Unit, onHealth: () -> Unit, onMonth: () -> Unit,
+) {
+    val cs = MaterialTheme.colorScheme
+    val on = cs.onPrimaryContainer
+    val endColor = if (end.total >= 0) on else CryoTheme.tones.alert.accent
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = Depth.Margin).clip(RoundedCornerShape(20.dp)).background(cs.primaryContainer)
+            .padding(horizontal = 18.dp, vertical = 14.dp),
+    ) {
+        androidx.compose.runtime.CompositionLocalProvider(LocalContentColor provides on) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.home_balance), style = MaterialTheme.typography.labelLarge, color = on.copy(alpha = 0.8f), modifier = Modifier.weight(1f))
+                if (health != null) {
+                    Row(
+                        Modifier.clip(RoundedCornerShape(8.dp)).clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onHealth)
+                            .padding(horizontal = 6.dp, vertical = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(Modifier.size(8.dp).clip(CircleShape).background(levelColor(health.level)))
+                        Spacer(Modifier.width(6.dp))
+                        Text(health.score.toString() + " · " + levelLabel(health.level), style = MaterialTheme.typography.labelMedium, color = on.copy(alpha = 0.8f))
+                    }
+                }
+            }
+            MoneyText(l.totalBalance, modifier = Modifier.clickable(onClick = onWallet), style = MaterialTheme.typography.displaySmall, color = on, animate = true)
+            Row(Modifier.clickable(onClick = onWallet).padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.home_net_worth), style = MaterialTheme.typography.bodyMedium, color = on.copy(alpha = 0.8f))
+                Spacer(Modifier.width(6.dp))
+                MoneyText(l.netWorth, style = MaterialTheme.typography.titleSmall, color = on, animate = true)
+                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, Modifier.size(18.dp))
+            }
+            HorizontalDivider(Modifier.padding(vertical = 10.dp), color = on.copy(alpha = 0.14f))
+            Row(Modifier.fillMaxWidth().clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onMonth)) {
+                HeroStat(stringResource(R.string.month_in), income, on, Modifier.weight(1f))
+                HeroStat(stringResource(R.string.month_out), expense, on, Modifier.weight(1f))
+                HeroStat(stringResource(R.string.month_end), end.total, endColor, Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+@Composable
+private fun HeroStat(label: String, value: Long, color: Color, modifier: Modifier = Modifier) {
+    Column(modifier) {
+        Text(label, style = MaterialTheme.typography.labelMedium, color = LocalContentColor.current.copy(alpha = 0.75f), maxLines = 2)
+        MoneyText(value, style = MaterialTheme.typography.titleSmall, color = color)
+    }
+}
+
+/** Koshari 5.0: uma linha da lista de contas e cartões do Início (ícone, nome, uma linha de detalhe e o valor). */
+@Composable
+private fun HomeRow(
+    title: String, modifier: Modifier = Modifier, icon: ImageVector? = null, iconColor: Color? = null, subtitle: String? = null,
+    tone: CryoTone? = null, progress: Float? = null, progressColor: Color? = null, onClick: (() -> Unit)? = null,
+    valueContent: (@Composable () -> Unit)? = null,
+) {
+    Row(
+        modifier.heightIn(min = 60.dp)
+            .then(if (onClick != null) Modifier.clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick) else Modifier)
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (icon != null) {
+            IconBadge(icon, iconColor ?: tone?.accent ?: MaterialTheme.colorScheme.primary, 36.dp)
+            Spacer(Modifier.width(12.dp))
+        }
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
+            if (subtitle != null) {
+                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = tone?.accent ?: MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+            }
+        }
+        if (valueContent != null) {
+            Spacer(Modifier.width(12.dp))
+            valueContent()
+        }
     }
 }
