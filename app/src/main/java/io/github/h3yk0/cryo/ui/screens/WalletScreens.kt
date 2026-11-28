@@ -791,6 +791,7 @@ fun CardDetailScreen(id: Long) {
     var paying by rememberSaveable { mutableStateOf(false) }
         var adjusting by rememberSaveable { mutableStateOf(false) }
     var openPurchase by androidx.compose.runtime.remember { mutableStateOf<io.github.h3yk0.cryo.data.db.Tx?>(null) }
+    var payPreset by androidx.compose.runtime.remember { mutableStateOf<Long?>(null) }
 
     Scaffold(
         topBar = {
