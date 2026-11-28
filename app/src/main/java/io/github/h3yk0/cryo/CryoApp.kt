@@ -49,6 +49,19 @@ class AppContainer(val app: Application, val sandbox: Boolean = false, lockFrom:
     val db = CryoDatabase.build(app, if (sandbox) CryoDatabase.TEST_NAME else CryoDatabase.NAME)
     val repo = FinanceRepository(db, appScope)
     init { appScope.launch { runCatching { repo.purgeTrash(io.github.h3yk0.cryo.ui.screens.TrashPrefs.days(app)) } } }
+    init {
+        // Personal edition: once, make the categories match the owner's own set (see CashewCategories).
+        if (!sandbox) appScope.launch {
+            runCatching {
+                val prefs = app.getSharedPreferences("koshari_prefs", android.content.Context.MODE_PRIVATE)
+                if (!prefs.getBoolean("cats_synced_v1", false)) {
+                    repo.ensureSeeded()
+                    repo.syncCashewCategories()
+                    prefs.edit().putBoolean("cats_synced_v1", true).apply()
+                }
+            }
+        }
+    }
     val settings = SettingsRepository(app, sandbox)
     /** O bloqueio vale para o app inteiro, inclusive no modo de teste. */
     val lockSettings: SettingsRepository = lockFrom ?: settings
