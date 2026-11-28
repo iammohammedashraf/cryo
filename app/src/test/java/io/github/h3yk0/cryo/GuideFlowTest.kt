@@ -166,7 +166,7 @@ class GuideFlowTest {
         val before = runBlocking { GuidePlanner.progress(guideFacts(c, day), c.guide.log()) }
         assertTrue("os dados de exemplo já usam várias coisas", before in 3 until GuidePlanner.total)
         // A lição da voz: volta para o Início e contorna o botão do meio da barra.
-        val voice = Res.s(Lesson.VOICE.titleRes())
+        val voice = Res.s(Lesson.PHRASE.titleRes())
         rule.onNodeWithText(voice).performClick()
         rule.waitUntil(10_000) { rule.onAllNodesWithContentDescription(voice).fetchSemanticsNodes().isNotEmpty() }
         assertTrue(c.guide.log().lessons[Lesson.VOICE]?.seen == true)
