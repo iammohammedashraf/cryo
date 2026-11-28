@@ -20,7 +20,7 @@ object Gam3ya {
 
     fun valid(monthly: Long, months: Int, turn: Int) = monthly > 0 && months >= 2 && turn in 1..months
 
-    fun bills(name: String, monthly: Long, months: Int, turn: Int, startYm: Int, dueDay: Int): List<Bill> {
+    fun bills(name: String, monthly: Long, months: Int, turn: Int, startYm: Int, dueDay: Int, paid: Int = 0): List<Bill> {
         val turnYm = addMonths(startYm, turn - 1)
         return listOf(
             Bill(name = name, amount = monthly, dueDay = dueDay, kind = CategoryKind.EXPENSE, startYm = startYm, endYm = addMonths(startYm, months - 1)),
