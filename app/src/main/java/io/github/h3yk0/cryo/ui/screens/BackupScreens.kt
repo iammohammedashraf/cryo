@@ -340,7 +340,7 @@ fun AutoBackupScreen() {
                         val restored = check.found.restored
                         val ok = runCatching {
                             c.repo.replaceAll(restored.snapshot, fromOldVersion = restored.version < Backup.VERSION)
-                            if (restored.layouts.isNotEmpty()) c.settings.setLayouts(restored.layouts)
+                            if (restored.layouts.isNotEmpty()) c.settings.setLayouts(restored.layouts); io.github.h3yk0.cryo.domain.CreditUsed.restore(restored.creditUsed)
                         }.isSuccess
                         if (ok) {
                             usePlace(c, ctx, p.t, p.uri, p.previous, restored = true, fresh = true, mode = p.mode)
