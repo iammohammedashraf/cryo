@@ -558,13 +558,7 @@ fun SettingsScreen() {
 const val SOURCE_URL = "https://github.com/H3yK0/cryo"
 const val DONATE_URL = "https://www.buymeacoffee.com/H3YK0"
 
-/** RF-VOZ-16: o resumo da linha da voz em Ajustes (o ouvido em uso e, no Whisper, o modelo). */
-private fun voiceSummary(ctx: Context): String = when {
-    !WhisperEngine.supported -> Res.s(R.string.settings_voice_sub_unsupported)
-    VoiceSettings(ctx).engine == VoiceEngineKind.PHONE -> Res.s(R.string.settings_voice_phone)
-    else -> WhisperModelStore(ctx).installed()?.let { Res.s(R.string.settings_voice_sub_whisper, Res.s(it.nameRes)) }
-        ?: Res.s(R.string.settings_voice_sub_whisper_none)
-}
+// The voice summary row was removed with voice input in 3.6.0.
 
 /** Toques na versão do app para ligar o modo desenvolvedor. */
 private const val DEV_TAPS = 7
