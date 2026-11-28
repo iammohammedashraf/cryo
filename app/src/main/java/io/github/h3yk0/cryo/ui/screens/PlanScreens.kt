@@ -1099,7 +1099,7 @@ private fun BillCycleFields(
             onPrev = { onStart(start.minusMonths(1).key()) },
             onNext = { onStart(start.plusMonths(1).key()) },
         )
-        InstalmentsStepper(parts, every, onParts)
+        InstalmentsDayPickerRow(parts, every, onParts)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             (1..0).forEach { n ->
                 FilterChip(
