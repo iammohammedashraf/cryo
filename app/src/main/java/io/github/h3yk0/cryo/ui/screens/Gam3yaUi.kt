@@ -62,6 +62,9 @@ fun Gam3yaRow(l: Ledger) {
                 AmountField(monthly, { monthly = it }, label = "Monthly amount")
                 OutlinedTextField(months, { months = it.filter(Char::isDigit).take(3) }, label = { Text("Number of months") }, singleLine = true, keyboardOptions = number, modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(turn, { turn = it.filter(Char::isDigit).take(3) }, label = { Text("Your turn (month number)") }, singleLine = true, keyboardOptions = number, modifier = Modifier.fillMaxWidth())
+                TextButton(onClick = { pickStart = true }) { Text("Start: " + startDate.month.name.lowercase().replaceFirstChar { it.uppercase() } + " " + startDate.year) }
+                if (pickStart) io.github.h3yk0.cryo.ui.components.DatePickerDialogField(startDate, onDismiss = { pickStart = false }, onPick = { startDate = it; pickStart = false })
+                OutlinedTextField(paid, { paid = it.filter(Char::isDigit).take(3) }, label = { Text("Months already paid (no transaction is made)") }, singleLine = true, keyboardOptions = number, modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(day, { day = it.filter(Char::isDigit).take(2) }, label = { Text("Payment day of month") }, singleLine = true, keyboardOptions = number, modifier = Modifier.fillMaxWidth())
                 if (ok) Text("You receive " + Money.format(Gam3ya.payout(monthly, m)) + " in month " + t, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
                 CryoButton(
