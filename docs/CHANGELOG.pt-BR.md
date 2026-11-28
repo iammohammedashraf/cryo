@@ -2,6 +2,10 @@
 
 [English](../CHANGELOG.md) · **Português**
 
+## 4.1.0 — Sistema de design, etapa 3 (primeira parte)
+
+- Valores de despesa nas listas, no cartão do mês do Início e no resumo da Atividade usam a cor normal do texto em vez de vermelho. O cartão do mês do Início é um cartão simples.
+
 ## 4.0.0 — Novo sistema de design (etapas 1-2)
 
 - Visual novo: tema escuro preto puro e tema claro cinza suave, uma cor de destaque calma, fonte Inter com números alinhados, cartões planos com borda fina e sem sombras.
