@@ -92,7 +92,7 @@ A polished, English-first personal finance planner for one person, used primaril
 - Extra fees: a tick box under the amount on a new transaction. Ticked, a fee field appears. Expense: fee is added to the amount. Income: fee is taken off the amount received. Transfer: the fee is saved as a separate expense on the source account (undo removes both). Editing an existing transaction does not show the box (the fee is already in its amount).
 - Balance correction: on an account page, enter the real balance and Cryo moves the account's opening balance by the difference. No fake transaction is added, so income and spending reports are not touched. English-only for now.
 - Gam3ya: on the Bills tab, enter the monthly amount, the start and end month, and your turn month. Cryo creates one monthly expense bill and one income bill for the payout month. Set the start month to skip months before you started using the app. No database change.
-- App name is now Koshari. Each APK carries its own version number: 2.1.0 is this batch (fees box, balance correction, Gam3ya). Later batches bump it (2.2.0 and so on).
+- App name is now Koshari. Each APK carries its own version number: 2.1.0 is this batch (fees box, balance correction, Gam3ya). Later batches bump it (2.2.0 and so on). Every version needs a section in CHANGELOG.md and docs/CHANGELOG.pt-BR.md; the per-language store changelog files are no longer required by the tests.
 
 ## Upstream implementation audit
 
