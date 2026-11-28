@@ -2,6 +2,10 @@
 
 **English** · [Português](docs/CHANGELOG.pt-BR.md)
 
+## 3.6.0.1 — Add account button
+
+- Fixed: every account list in the entry forms (and the main account sheet) now has an "Add account" button, so a new account can be created from there.
+
 ## 3.6.0 — Review fixes, voice removed
 
 - Fixed: clearing the trash really empties it, and restoring from the trash never overwrites an existing item.
