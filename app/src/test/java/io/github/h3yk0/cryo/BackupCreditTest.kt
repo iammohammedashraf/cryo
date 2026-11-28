@@ -11,6 +11,8 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 /** The "credit used" choices must survive a backup and restore, and old backups must still open. */
+@org.junit.runner.RunWith(org.robolectric.RobolectricTestRunner::class)
+@org.robolectric.annotation.Config(sdk = [35], application = TestApp::class)
 class BackupCreditTest {
     @After fun reset() {
         CreditUsed.current = { null }
