@@ -62,7 +62,7 @@ class Feature(val id: String, val label: String, val icon: ImageVector, val onCl
 
 /** Personal edition: which shortcuts show on Home, and in what order (saved on this phone). */
 object ShortcutPrefs {
-    val DEFAULT = listOf("new", "import", "transfer", "invoice", "bills", "goals", "budgets", "debts", "loans", "gam3ya")
+    val DEFAULT = listOf("transfer", "import", "invoice", "bills", "goals", "budgets", "debts", "loans", "gam3ya")
     private const val FILE = "koshari_prefs"
     private const val KEY = "home_shortcuts"
 
@@ -97,12 +97,12 @@ fun features(l: Ledger, nav: Navigator, onShopping: (() -> Unit)?): List<Feature
             if (cards.size == 1) nav.go(Routes.card(cards.single().id)) else nav.go(Routes.WALLET)
         }
     },
-    Feature("bills", Res.s(R.string.home_shortcut_bills), Icons.Rounded.EventRepeat) { nav.open(Routes.plan(1)) },
+    Feature("bills", Res.s(R.string.home_shortcut_bills), Icons.Rounded.EventRepeat) { nav.open(Routes.plan(0)) },
     Feature("goals", Res.s(R.string.home_shortcut_goals), Icons.Rounded.Savings) { nav.open(Routes.plan(2)) },
-    Feature("budgets", Res.s(R.string.home_shortcut_budgets), Icons.Rounded.PieChart) { nav.open(Routes.plan(0)) },
+    Feature("budgets", Res.s(R.string.home_shortcut_budgets), Icons.Rounded.PieChart) { nav.open(Routes.plan(1)) },
     Feature("debts", Res.s(R.string.home_shortcut_debts), Icons.Rounded.RequestQuote) { nav.go(Routes.DEBTS) },
     Feature("loans", "Loans", Icons.Rounded.Payments) { nav.go(Routes.DEBTS) },
-    Feature("gam3ya", "Gam3ya", Icons.Rounded.Groups) { nav.open(Routes.plan(1)) },
+    Feature("gam3ya", "Gam3ya", Icons.Rounded.Groups) { nav.open(Routes.plan(3)) },
     Feature("txs", "All transactions", Icons.Rounded.Payments) { nav.go(Routes.txs()) },
     Feature("wallet", "Wallet", Icons.Rounded.AccountBalanceWallet) { nav.open(Routes.WALLET) },
     Feature("insights", "Insights", Icons.Rounded.Insights) { nav.open(Routes.INSIGHTS) },
@@ -120,9 +120,9 @@ fun HomeShortcutRow(l: Ledger, nav: Navigator, onShopping: (() -> Unit)?, modifi
     val context = LocalContext.current
     var ids by remember { mutableStateOf(ShortcutPrefs.ids(context)) }
     var showAll by rememberSaveable { mutableStateOf(false) }
-    val all = features(l, nav, onShopping)
+    val all = features(l, nav, onShopping).filter { it.id != "new" }
     val byId = all.associateBy { it.id }
-    val items = ids.mapNotNull { byId[it] }.map { ShortcutItem(it.label, it.icon, it.onClick) } +
+    val items = ids.filter { it != "new" }.mapNotNull { byId[it] }.take(3).map { ShortcutItem(it.label, it.icon, it.onClick) } +
         ShortcutItem("More", Icons.Rounded.MoreHoriz) { showAll = true }
     Shortcuts(items, modifier)
     if (showAll) {
