@@ -38,9 +38,26 @@ object CreditUsedPrefs {
     val adjust = mutableStateMapOf<Long, Long>()
     private const val FILE = "koshari_prefs"
 
-    init { CreditUsed.provider = { id -> billedOnly to (adjust[id] ?: 0L) } }
+    private var appCtx: Context? = null
+
+    init {
+        CreditUsed.provider = { id -> billedOnly to (adjust[id] ?: 0L) }
+        CreditUsed.current = { CreditSettings(billedOnly, adjust.toMap()) }
+        CreditUsed.applier = { s ->
+            billedOnly = s.billedOnly
+            adjust.clear(); adjust.putAll(s.adjust)
+            appCtx?.getSharedPreferences(FILE, Context.MODE_PRIVATE)?.let { p ->
+                val e = p.edit()
+                p.all.keys.filter { it.startsWith("credit_adj_") }.forEach { e.remove(it) }
+                e.putBoolean("credit_billed_only", s.billedOnly)
+                s.adjust.forEach { (k, v) -> e.putLong("credit_adj_$k", v) }
+                e.apply()
+            }
+        }
+    }
 
     fun load(ctx: Context) {
+        appCtx = ctx.applicationContext
         val p = ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE)
         billedOnly = p.getBoolean("credit_billed_only", false)
         p.all.forEach { (k, v) -> if (k.startsWith("credit_adj_") && v is Long) k.removePrefix("credit_adj_").toLongOrNull()?.let { adjust[it] = v } }
