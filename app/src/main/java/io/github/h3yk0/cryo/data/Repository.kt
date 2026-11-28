@@ -269,7 +269,7 @@ class FinanceRepository(private val db: CryoDatabase, scope: CoroutineScope) {
                     installmentNumber = i + 1, installmentTotal = installments,
                 )
                 val id = dao.putTx(t)
-                if (i == 0) firstTx = t.copy(id = id)
+                if (firstTx == null) firstTx = t.copy(id = id)
             }
         }
         return firstTx!!
