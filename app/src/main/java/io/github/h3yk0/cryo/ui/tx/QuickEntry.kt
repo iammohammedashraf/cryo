@@ -112,23 +112,7 @@ fun QuickEntryBar(l: Ledger, modifier: Modifier = Modifier) {
     }
 }
 
-/** RF-VOZ-02: antes de o Android perguntar, o Cryo explica para que é o microfone e que o áudio não sai do celular. */
-@Composable
-fun MicPermissionSheet(onDismiss: () -> Unit, onAllow: () -> Unit) {
-    CryoSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 28.dp)) {
-            Icon(Icons.Rounded.Mic, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(36.dp))
-            Spacer(Modifier.height(12.dp))
-            Text(Res.s(R.string.voice_mic_title), style = MaterialTheme.typography.titleLarge)
-            Spacer(Modifier.height(8.dp))
-            Text(Res.s(R.string.voice_mic_text), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.height(20.dp))
-            CryoButton(onClick = onAllow, modifier = Modifier.fillMaxWidth().height(56.dp)) { Text(Res.s(R.string.voice_mic_allow)) }
-            Spacer(Modifier.height(8.dp))
-            OutlinedButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text(Res.s(R.string.wallet_cancelar)) }
-        }
-    }
-}
+// The microphone explanation sheet was removed with voice input in 3.6.0.
 
 /** Folha de conferência: mostra o que o app entendeu, com tudo editável, e salva com um toque. */
 @Composable
