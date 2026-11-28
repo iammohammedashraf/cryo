@@ -198,7 +198,7 @@ private fun depthFor(scheme: ColorScheme, dark: Boolean, dynamic: Boolean): Cryo
     ) else CryoDepth(
         grouped = scheme.surfaceContainer, card = scheme.surfaceContainerLowest, cardFaded = scheme.surfaceContainerLow,
         shadow = Color(0x00000000), shadowContact = Color(0x00000000), highlight = Color(0x00FFFFFF),
-        headerStart = start, headerEnd = end, headerGlow = Color(0x003CC6E3), headerShadow = Color(0x00000000),
+        headerStart = if (dynamic) start else Color(0xFF0B6B87), headerEnd = if (dynamic) end else Color(0xFF0B6B87), headerGlow = Color(0x003CC6E3), headerShadow = Color(0x00000000),
     )
 }
 
