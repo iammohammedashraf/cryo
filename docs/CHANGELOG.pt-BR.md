@@ -2,6 +2,12 @@
 
 [English](../CHANGELOG.md) · **Português**
 
+## 3.3.0 — Ordem, fundo preto, escolher parcelas
+
+- Setas para reordenar categorias e contas.
+- Ajustes: fundo preto no tema escuro.
+- Cartão: escolher quais parcelas pagar.
+
 ## 3.2.0 — Tela do cartão
 
 - Cada parcela mostra o número e o total da compra; toque para ver todas.
