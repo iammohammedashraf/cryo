@@ -262,7 +262,7 @@ private fun ThreeMonthPlanCard(months: List<io.github.h3yk0.cryo.domain.engine.C
                 PlanLine(if (index == 0) "Balance today" else "Opening balance", month.openingBalance, hide)
                 PlanLine("Expected income", month.income, hide, CryoTheme.colors.income)
                 if (month.otherInflows != 0L) PlanLine("Other cash inflows (collections / borrowing)", month.otherInflows, hide)
-                PlanLine("Bills & debt instalments", -month.committedOutflows, hide, CryoTheme.colors.expense)
+                PlanLine("Bills & debt instalments", -month.committedOutflows, hide, MaterialTheme.colorScheme.onSurface)
                 if (month.cardOutflows != 0L) PlanLine("Credit-card bills & instalments", -month.cardOutflows, hide, CryoTheme.colors.expense)
                 PlanLine("Day-to-day spending", -month.variableOutflows, hide, CryoTheme.colors.expense)
                 if (month.categoryOutflows.isNotEmpty()) {
