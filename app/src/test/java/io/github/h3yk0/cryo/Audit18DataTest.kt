@@ -92,7 +92,7 @@ class Audit18DataTest {
     /* --------------------------- backup estragado --------------------------- */
 
     private fun backup(tx: String = "", card: String = "", bill: String = "") = """
-        {"app":"Koshari","version":2,"exportedAt":1,
+        {"app":"Cryo","version":2,"exportedAt":1,
          "accounts":[{"id":1,"name":"Conta","type":"CHECKING","initialBalance":1000,"color":0}],
          "cards":[$card],"categories":[],"transactions":[$tx],"investments":[],"yields":[],"goals":[],"bills":[$bill],"budgets":[]}
     """.trimIndent()
