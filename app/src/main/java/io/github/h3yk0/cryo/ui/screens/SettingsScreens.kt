@@ -60,6 +60,7 @@ import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.TableChart
 import androidx.compose.material.icons.rounded.UploadFile
+import androidx.compose.material.icons.rounded.CreditCard
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.HorizontalDivider
@@ -329,6 +330,7 @@ fun SettingsScreen() {
                         main?.name ?: Res.s(R.string.settings_main_account_none),
                     ) { showMainAccount = true }
                     AddAccountRow()
+                    SettingLink(Icons.Rounded.CreditCard, Res.s(R.string.settings_new_card), Res.s(R.string.wallet_cartoes_credito)) { nav.go(Routes.cardEdit()) }
                     TrashRow()
                     SettingLink(Icons.Rounded.Category, Res.s(R.string.settings_categorias), Res.s(R.string.settings_nomes_icones_cores_palavras)) { nav.go(Routes.CATEGORIES) }
                 }
