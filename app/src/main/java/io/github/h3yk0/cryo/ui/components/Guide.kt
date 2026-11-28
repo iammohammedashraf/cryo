@@ -224,7 +224,7 @@ fun showLesson(l: Lesson, nav: Navigator, spots: GuideSpots?) {
     // As lições que moram numa aba fecham primeiro o que está por cima (o perfil, a lista), para a aba Início não
     // reabrir a lista quando a pessoa voltar a ela; as outras empilham a tela, e Voltar retorna para onde se estava.
     when (l) {
-        Lesson.PHRASE, Lesson.VOICE, Lesson.SHOPPING -> nav.home()
+        Lesson.PHRASE, Lesson.SHOPPING -> nav.home()
         Lesson.EDIT -> { nav.home(); nav.tab(Routes.txs()) }
         Lesson.CATEGORIES -> nav.go(Routes.CATEGORIES)
         Lesson.CARD, Lesson.INVEST -> nav.go(Routes.WALLET)
