@@ -95,6 +95,8 @@ A polished, English-first personal finance planner for one person, used primaril
 - App name is now Koshari. Each APK carries its own version number: 2.1.0 is this batch (fees box, balance correction, Gam3ya). Later batches bump it (2.2.0 and so on). Every version needs a section in CHANGELOG.md and docs/CHANGELOG.pt-BR.md; the per-language store changelog files are no longer required by the tests.
 - Pending badge: a future-dated income or expense shows a Pending badge. Tapping it moves its date to today, so it counts in the balance from then on. The ledger already ignores entries dated after today.
 - Deleting a debt also deletes its future installments.
+- Home shortcuts (3.0.0): the row is a saved list of feature ids (SharedPreferences koshari_prefs, key home_shortcuts). More, at the end of the row, opens the Features sheet (every screen) and Edit shortcuts (remove, add, reorder). Shopping is off by default; Loans and Gam3ya are on. English-only (FeaturesUi.kt).
+- Multi-select (3.0.0): long press a row in All Transactions or a category list. Select all, Mark paid (moves future dates to today) and Delete (to trash, with Undo). Pending and Paid filters added. Not yet in account statements or card invoices.
 - Trash (2.3.0): Settings > Trash. Deleted transactions and debts are kept as backup-format JSON in a new trash table (database version 9, manual migration 8 to 9). Restore, delete forever, empty, and an auto-delete choice (7, 14, 30 days or never; default 14). Deleting a debt keeps its adjustments and payments in the trash entry.
 
 ## Upstream implementation audit
