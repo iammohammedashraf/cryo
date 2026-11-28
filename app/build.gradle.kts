@@ -21,7 +21,7 @@ android {
         minSdk = 26
         targetSdk = 36
                                         versionCode = 23
-                                        versionName = "3.6.0"
+                                        versionName = "3.6.0.1"
 
         // No native voice engine: voice input was removed in 3.6.0.
     }
