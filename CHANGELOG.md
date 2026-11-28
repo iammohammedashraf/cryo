@@ -2,6 +2,15 @@
 
 **English** · [Português](docs/CHANGELOG.pt-BR.md)
 
+## 3.1.0 — Categories, time and bill fields
+
+- Categories now match your Cashew list (names, icons, colors, sub-categories).
+- Time picker next to the date on a new transaction.
+- First-launch intro cards removed.
+- Gam3ya: start date and months already paid, with no transactions created for them.
+- Card purchases in installments: say how many were already paid before.
+- New bill screen: day grid for the due day and a simple parts stepper.
+
 ## 3.0.0 — Shortcuts, Features and multi-select
 
 - **Home shortcuts are yours to edit.** Tap More at the end of the row, then Edit shortcuts to remove, add and reorder. Shopping is off by default. Loans and Gam3ya are on.
