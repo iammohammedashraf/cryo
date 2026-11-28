@@ -2,6 +2,18 @@
 
 [English](../CHANGELOG.md) · **Português**
 
+## 5.0.0 — Novo visual Koshari
+
+- Novo nome e visual: Koshari em tudo o que aparece, ícone com o monograma K e uma tela de boas-vindas nova com a frase "Cada centavo no seu lugar."
+- Início: barra de cima compacta, um bloco só com saldo, patrimônio e a faixa do mês (entrou, saiu, fim do mês), quatro atalhos iguais, a barra de registro rápido, e contas, cartões, orçamentos, dívidas, investimentos e metas numa lista agrupada. Adicionar fica só no + do centro da barra de baixo (também saiu de Atividade).
+- Novo lançamento: valor grande, descrição preenchida, categorias recentes em um toque e o seletor "Mais…" com busca e categorias-mãe que expandem, observação recolhida e botão Salvar com o valor. Categorias e subcategorias próprias funcionam como antes.
+- Cor: tema escuro em preto puro com grupos de tom suave e sem bordas, azul-petróleo mais calmo, categorias em tons discretos e cores de texto contidas (texto principal, secundário e terciário, receita em verde suave, despesa na cor normal, coral só para atrasado e acima do orçamento). Contraste conferido no padrão WCAG AA nos dois temas.
+- Texto sobre voz removido de todo o app (passeio, ajustes, dicas, todos os idiomas).
+- Nenhuma mudança em cálculos, tipos de lançamento, cartões, taxas ou dados.
+- O Planejar tem quatro abas: Próximos (seguro para gastar, previsão de caixa de três meses, contas, faturas, parcelas), Orçamentos, Metas e Compromissos ("Eu devo": dívidas, plano de quitação, assinaturas, Gam3ya; "Devem a mim": valores a receber).
+- O Início não tem mais a barra de registro rápido. O Extrato tem Importar e Lixeira na barra do topo.
+
+
 ## 4.4.0 — Sistema de design, etapas 3-4 (gráficos, linhas, navegação)
 
 - Gráficos: as barras de despesa do gráfico dos últimos seis meses são cinza, e o cartão de fim de mês das Análises é plano (sem fundo menta ou rosa), com a barra de despesas neutra.
