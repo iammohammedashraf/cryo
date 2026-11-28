@@ -2,6 +2,13 @@
 
 **English** · [Português](docs/CHANGELOG.pt-BR.md)
 
+## 4.0.0 — New design system (steps 1-2)
+
+- New look: pure black dark theme and a soft grey light theme, one calm accent colour, Inter font with aligned numbers, flat cards with thin borders and no shadows.
+- Expense amounts use the normal text colour. Red is kept for overdue and over budget only.
+- Bottom bar is flat with four tabs and one small round add button.
+- Wallpaper colours are now off by default (still available in Settings). No change to calculations, features or data.
+
 ## 3.6.0.1 — Add account button
 
 - Fixed: every account list in the entry forms (and the main account sheet) now has an "Add account" button, so a new account can be created from there.
