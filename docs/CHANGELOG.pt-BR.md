@@ -2,6 +2,10 @@
 
 [English](../CHANGELOG.md) · **Português**
 
+## 4.2.0 — Sistema de design, etapa 3 (cabeçalho)
+
+- O cabeçalho do Início é plano: cor de destaque sólida no tema claro, grafite no escuro, com cantos de baixo menores e sem brilho nem sombra.
+
 ## 4.1.0 — Sistema de design, etapa 3 (primeira parte)
 
 - Valores de despesa nas listas, no cartão do mês do Início e no resumo da Atividade usam a cor normal do texto em vez de vermelho. O cartão do mês do Início é um cartão simples.
