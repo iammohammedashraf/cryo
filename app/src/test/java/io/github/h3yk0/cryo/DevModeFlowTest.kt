@@ -100,7 +100,7 @@ class DevModeFlowTest {
         waitText("Saldo em contas")
         openSettings()
         waitText("Aparência")
-        val version = "Cryo ${BuildConfig.VERSION_NAME}"
+        val version = "Koshari ${BuildConfig.VERSION_NAME}"
         rule.onNode(hasScrollAction()).performScrollToNode(hasText(version))
         repeat(7) { rule.onNodeWithText(version).performClick() }
         waitText("Modo desenvolvedor")
@@ -180,7 +180,7 @@ class DevModeFlowTest {
         app.unlocked = false
         rule.activityRule.scenario.recreate()
         try {
-            waitText("Cryo bloqueado")
+            waitText("Koshari bloqueado")
             assertFalse(exists("Saldo em contas"))
         } finally {
             runBlocking { app.real.settings.clear() }
@@ -239,7 +239,7 @@ class DevModeFlowTest {
             rule.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
             ShadowSystemClock.advanceBy(Duration.ofSeconds(61))
             rule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
-            waitText("Cryo bloqueado")
+            waitText("Koshari bloqueado")
             // Nada do app fica à vista, nem o diálogo (ele fica numa janela própria, que ficaria por cima do bloqueio).
             assertFalse(exists("Sair da conferência?"))
             assertFalse(exists("Conferir extrato"))
@@ -248,7 +248,7 @@ class DevModeFlowTest {
             rule.runOnUiThread { rule.activity.unlock() }
             waitText("Conferir extrato")
             assertTrue(exists(SampleFiles.ofx(LocalDate.now()).name))
-            assertFalse(exists("Cryo bloqueado"))
+            assertFalse(exists("Koshari bloqueado"))
         } finally {
             cleanUp()
         }
@@ -294,7 +294,7 @@ class DevModeFlowTest {
         rule.activityRule.scenario.recreate()
         try {
             waitText("Saldo em contas")
-            assertFalse(exists("Cryo bloqueado"))
+            assertFalse(exists("Koshari bloqueado"))
         } finally {
             runBlocking { app.real.settings.clear() }
         }
