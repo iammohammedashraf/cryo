@@ -242,7 +242,7 @@ fun SettingsScreen() {
             item { Header(Res.s(R.string.settings_aparencia)) }
             item {
                 SettingsGroup {
-                    FieldLabel(Res.s(R.string.settings_tema))
+                    FieldLabel(Res.s(R.string.settings_tema)); BlackLookSwitch()
                     Segmented(
                         listOf(ThemeMode.SYSTEM to Res.s(R.string.settings_automatico), ThemeMode.LIGHT to Res.s(R.string.settings_claro), ThemeMode.DARK to Res.s(R.string.settings_escuro)), s.themeMode,
                         { m -> c.launch { c.settings.setTheme(m) } },
