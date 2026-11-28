@@ -179,7 +179,7 @@ class Screens19Test {
         rule.onNodeWithText("IPVA").performScrollTo().performClick()
         waitText("Uma vez por ano")
         waitText("Primeiro vencimento")
-        waitText("Pago em parcelas")
+        waitText("Pay in monthly parts")
         rule.onNodeWithText("3x").performScrollTo().performClick()
         waitText("Preço à vista")
         captureScreenRoboImage("screenshots/98_conta_fixa_anual.png")
