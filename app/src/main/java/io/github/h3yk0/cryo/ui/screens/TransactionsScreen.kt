@@ -121,6 +121,9 @@ fun TransactionsScreen(categoryFilter: Long?, initialMonth: Int? = null, onlyOut
     var pickingSource by rememberSaveable { mutableStateOf(false) }
     // RF-EXT-11 (1.6): o filtro "Previstas" mostra as contas fixas do mês ainda em aberto.
     var planned by rememberSaveable { mutableStateOf(false) }
+    // Personal edition: 0 = all, 1 = pending (future dated), 2 = paid. Long press a row to multi-select.
+    var status by rememberSaveable { mutableStateOf(0) }
+    var selected by remember { mutableStateOf(setOf<Long>()) }
     var selectedDay by rememberSaveable(ymKey) { mutableStateOf(if (ym == l.today.ym()) l.today.dayOfMonth else null as Int?) }
 
     // RF-EXT-07: com a busca aberta, o período é o que a pessoa escolheu (tudo, o mês ou o ano do seletor).
