@@ -263,7 +263,7 @@ fun CryoTheme(mode: ThemeMode = ThemeMode.SYSTEM, dynamicColor: Boolean = true, 
     val dynamic = dynamicColor && Build.VERSION.SDK_INT >= 31
     val depth = depthFor(scheme, dark, dynamic)
     // DS-PROF-02: o fundo das telas (e das barras de cima) é o "agrupado"; os cartões ficam por cima, mais claros.
-    val grouped = scheme.copy(background = depth.grouped, surface = depth.grouped)
+    val grouped = io.github.h3yk0.cryo.ui.screens.blackened(scheme.copy(background = depth.grouped, surface = depth.grouped), dark)
     CompositionLocalProvider(
         LocalCryoColors provides if (dark) DarkExt else LightExt,
         LocalCryoDepth provides depth,
