@@ -284,7 +284,7 @@ fun HomeHeader(
     }
     // DS-PROF-03: o degradê do ícone, um brilho suave atrás do saldo e cantos de baixo arredondados: o cabeçalho "pousa"
     // sobre a tela, com sombra.
-    val shape = RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp)
+    val shape = RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp)
     Box(
         Modifier.fillMaxWidth()
             .dropShadow(shape, Shadow(radius = 22.dp, color = d.headerShadow, offset = DpOffset(0.dp, 8.dp)))
