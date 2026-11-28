@@ -170,6 +170,7 @@ fun TransactionsScreen(categoryFilter: Long?, initialMonth: Int? = null, onlyOut
                 icon = { Icon(Icons.Rounded.Add, null) }, text = { Text(Res.s(R.string.home_shortcut_new)) },
             )
         },
+        bottomBar = { if (selected.isNotEmpty()) TxSelectionBar(txs, selected, l.today) { selected = it } },
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
     ) { pad ->
         LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(bottom = 96.dp)) {
