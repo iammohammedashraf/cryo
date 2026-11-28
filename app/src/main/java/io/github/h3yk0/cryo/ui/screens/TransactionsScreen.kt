@@ -3,6 +3,7 @@
 package io.github.h3yk0.cryo.ui.screens
 
 import androidx.compose.material.icons.rounded.EventRepeat
+import androidx.compose.material.icons.rounded.UploadFile
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.TextButton
@@ -154,20 +155,12 @@ fun TransactionsScreen(categoryFilter: Long?, initialMonth: Int? = null, onlyOut
             CryoTopBar(
                 title = Res.s(R.string.tab_transactions),
                 actions = {
+                    TrashAction()
+                    IconButton(onClick = { nav.go(Routes.import()) }) { Icon(Icons.Rounded.UploadFile, Res.s(R.string.txs_import)) }
                     IconButton(onClick = { searching = !searching; if (!searching) query = "" }) {
                         Icon(if (searching) Icons.Rounded.Close else Icons.Rounded.Search, if (searching) Res.s(R.string.txs_fechar_busca) else Res.s(R.string.txs_buscar))
                     }
                 },
-            )
-        },
-        floatingActionButton = {
-            val fabLabel = Res.s(R.string.home_shortcut_new)
-            ExtendedFloatingActionButton(
-                // ERR-046 sobe o botão quando a barra de desfazer aparece; ERR-047 dá nome a ele para o leitor de tela
-                // (o Material esconde o texto de dentro do botão estendido).
-                modifier = Modifier.fabLift().semantics { contentDescription = fabLabel },
-                onClick = { nav.go(Routes.txNew()) },
-                icon = { Icon(Icons.Rounded.Add, null) }, text = { Text(Res.s(R.string.home_shortcut_new)) },
             )
         },
         bottomBar = { if (selected.isNotEmpty()) TxSelectionBar(txs, selected, l.today) { selected = it } },
@@ -220,7 +213,7 @@ fun TransactionsScreen(categoryFilter: Long?, initialMonth: Int? = null, onlyOut
                         Text(Res.p(R.plurals.imports_count, found.first, found.first), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Row(Modifier.fillMaxWidth().padding(top = 4.dp)) {
                             SummaryCell(Res.s(R.string.month_in), found.second, CryoTheme.colors.income, Modifier.weight(1f))
-                            SummaryCell(Res.s(R.string.month_out), found.third, CryoTheme.colors.expense, Modifier.weight(1f))
+                            SummaryCell(Res.s(R.string.month_out), found.third, MaterialTheme.colorScheme.onSurface, Modifier.weight(1f))
                         }
                     }
                 }
