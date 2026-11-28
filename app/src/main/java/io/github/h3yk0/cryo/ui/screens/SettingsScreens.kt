@@ -9,7 +9,7 @@ import io.github.h3yk0.cryo.ui.components.Expandable
 import io.github.h3yk0.cryo.ui.components.CryoSheet
 import androidx.compose.material.icons.rounded.AccountBalance
 import androidx.compose.material.icons.rounded.Mic
-import io.github.h3yk0.cryo.voice.WhisperEngine
+// voice import removed
 import io.github.h3yk0.cryo.R
 import io.github.h3yk0.cryo.domain.Res
 import android.content.ActivityNotFoundException
