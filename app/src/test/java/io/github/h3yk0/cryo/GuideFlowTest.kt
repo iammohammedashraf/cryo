@@ -169,7 +169,7 @@ class GuideFlowTest {
         val voice = Res.s(Lesson.PHRASE.titleRes())
         rule.onNodeWithText(voice).performClick()
         rule.waitUntil(10_000) { rule.onAllNodesWithContentDescription(voice).fetchSemanticsNodes().isNotEmpty() }
-        assertTrue(c.guide.log().lessons[Lesson.VOICE]?.seen == true)
+        assertTrue(c.guide.log().lessons[Lesson.PHRASE]?.seen == true)
         assertEquals(before + 1, runBlocking { GuidePlanner.progress(guideFacts(c, day), c.guide.log()) })
         rule.onNodeWithContentDescription(voice).performClick()
         waitText("Saldo em contas")
