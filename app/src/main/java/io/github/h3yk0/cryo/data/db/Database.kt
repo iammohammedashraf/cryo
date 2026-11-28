@@ -112,6 +112,8 @@ interface CryoDao {
     @Query("DELETE FROM debt_adjustments WHERE debtId = :id") suspend fun deleteAdjustmentsOf(id: Long)
     @Query("DELETE FROM debt_adjustments WHERE id = :id") suspend fun deleteDebtAdjustment(id: Long)
     @Query("UPDATE transactions SET debtId = NULL WHERE debtId = :id") suspend fun unlinkDebt(id: Long)
+    /** Future installments of the debt have not happened yet: they go with it. */
+    @Query("DELETE FROM transactions WHERE debtId = :id AND date > :today") suspend fun deleteFutureDebtTxs(id: Long, today: LocalDate)
     @Query("DELETE FROM budget_adjustments WHERE moveGroup = :group") suspend fun deleteBudgetMove(group: String)
     @Query("DELETE FROM budget_adjustments WHERE id = :id") suspend fun deleteBudgetAdjustment(id: Long)
     @Query("DELETE FROM budget_adjustments WHERE categoryId = :id") suspend fun deleteBudgetAdjustmentsOf(id: Long)
