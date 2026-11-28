@@ -329,7 +329,7 @@ fun MoneyText(
 fun incomeColor() = CryoTheme.colors.income
 
 @Composable
-fun expenseColor() = CryoTheme.colors.expense
+fun expenseColor() = MaterialTheme.colorScheme.onSurface
 
 /* ============================ Movimentações ============================ */
 
