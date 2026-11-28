@@ -2,6 +2,11 @@
 
 [English](../CHANGELOG.md) · **Português**
 
+## 3.2.0 — Tela do cartão
+
+- Cada parcela mostra o número e o total da compra; toque para ver todas.
+- Limite usado: contar todas as parcelas ou só as já vencidas, com ajuste manual por cartão.
+
 ## 3.1.0 — Categorias, hora e contas
 
 - Categorias iguais às do Cashew.
