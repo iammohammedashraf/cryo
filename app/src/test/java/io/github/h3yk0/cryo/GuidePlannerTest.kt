@@ -120,7 +120,7 @@ class GuidePlannerTest {
 
     /** RF-GUI-04: mesma situação, mesma lição (não há sorteio). */
     @Test fun mesmoEstadoMesmaLicao() {
-        val g = GuidePlanner.shown(counted(GuideCount.PHRASE), Lesson.VOICE, day.minusDays(9))
+        val g = GuidePlanner.shown(counted(GuideCount.PHRASE), Lesson.EDIT, day.minusDays(9))
         val first = GuidePlanner.next(rich, g, day, GuidePlace.INSIGHTS)
         repeat(50) { assertEquals(first, GuidePlanner.next(rich, g, day, GuidePlace.INSIGHTS)) }
     }
