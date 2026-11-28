@@ -2,6 +2,12 @@
 
 **English** · [Português](docs/CHANGELOG.pt-BR.md)
 
+## 3.3.0 — Reordering, black look, pick installments
+
+- Up and down arrows to reorder categories (within their level) and accounts.
+- Settings, Appearance: pure black background switch for the dark theme.
+- Card screen: Pick installments to pay. Tick the installments, then pay that total. Unticked ones stay on the bill.
+
 ## 3.2.0 — Card screen
 
 - Each installment row on a card shows "Installment N of M, purchase total X". Tap it to see all installments of that purchase and edit any of them.
