@@ -358,7 +358,7 @@ class AlertPlanner(private val l: Ledger, private val report: EngineReport?, pri
         }
         return Alert(
             AlertKind.DAILY, "daily:$today", Res.s(R.string.alert_daily_title), text,
-            listOf(AlertAction.NO_SPEND, AlertAction.LOG), open = "voice",
+            listOf(AlertAction.NO_SPEND, AlertAction.LOG), open = "entry",
         )
     }
 
