@@ -177,7 +177,7 @@ fun GuideLevel.titleRes(): Int = when (this) {
 
 fun Lesson.icon(): ImageVector = when (this) {
     Lesson.PHRASE -> Icons.Rounded.AutoAwesome
-    Lesson.VOICE -> Icons.Rounded.Mic
+    // voice lesson removed in 3.6.0
     Lesson.EDIT -> Icons.Rounded.Edit
     Lesson.CATEGORIES -> Icons.Rounded.Category
     Lesson.CARD -> Icons.Rounded.CreditCard
