@@ -2,6 +2,13 @@
 
 [English](../CHANGELOG.md) · **Português**
 
+## 4.0.0 — Novo sistema de design (etapas 1-2)
+
+- Visual novo: tema escuro preto puro e tema claro cinza suave, uma cor de destaque calma, fonte Inter com números alinhados, cartões planos com borda fina e sem sombras.
+- Valores de despesa usam a cor normal do texto. O vermelho fica só para atrasado e acima do orçamento.
+- A barra de baixo é plana, com quatro abas e um botão redondo pequeno de adicionar.
+- As cores do papel de parede agora vêm desligadas (continuam nos Ajustes). Nada muda nos cálculos, nas funções nem nos dados.
+
 ## 3.6.0.1 — Botão de adicionar conta
 
 - Corrigido: toda lista de contas nos formulários de lançamento (e na folha da conta principal) agora tem um botão "Add account" para criar uma conta ali mesmo.
