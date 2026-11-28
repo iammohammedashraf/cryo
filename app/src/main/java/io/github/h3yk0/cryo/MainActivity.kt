@@ -140,7 +140,7 @@ class MainActivity : FragmentActivity() {
             }
             val s = settings
             val mode = s?.themeMode ?: ThemeMode.SYSTEM
-            CryoTheme(mode = mode, dynamicColor = s?.dynamicColor ?: true) {
+            CryoTheme(mode = mode, dynamicColor = s?.dynamicColor ?: false) {
                 val dark = isDarkTheme(mode)
                 DisposableEffect(dark) {
                     enableEdgeToEdge(
