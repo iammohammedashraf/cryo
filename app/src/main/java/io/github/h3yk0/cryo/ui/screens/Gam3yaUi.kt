@@ -2,6 +2,20 @@
 package io.github.h3yk0.cryo.ui.screens
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.Alignment
+import io.github.h3yk0.cryo.R
+import io.github.h3yk0.cryo.domain.Res
+import io.github.h3yk0.cryo.ui.components.MoneyText
+import io.github.h3yk0.cryo.ui.components.rememberEngine
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
@@ -81,5 +95,127 @@ fun Gam3yaRow(l: Ledger) {
                 ) { Text("Save gam3ya") }
             }
         }
+    }
+}
+
+@Composable
+private fun CommitLine(title: String, sub: String?, onClick: () -> Unit, value: (@Composable () -> Unit)? = null) {
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
+            if (sub != null) Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+        }
+        if (value != null) value()
+    }
+}
+
+/** Koshari 5.0: Plan > Commitments. "I owe" (debts, payoff plan, subscriptions, Gam3ya) and "Owed to me" (receivables). */
+@Composable
+fun CommitmentsTab(l: Ledger, onOpenUpcoming: () -> Unit) {
+    val nav = io.github.h3yk0.cryo.ui.LocalNav.current
+    val ov = l.debtOverview
+    val ym = java.time.YearMonth.of(l.today.year, l.today.monthValue)
+    val receivable = l.billStatuses(ym).filter { it.bill.kind == io.github.h3yk0.cryo.data.db.CategoryKind.INCOME }
+    val group = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 16.dp).background(MaterialTheme.colorScheme.surfaceContainer, androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp)) {
+        Text(Res.s(R.string.commit_i_owe), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Column(group) {
+            CommitLine(Res.s(R.string.home_debts), Res.s(R.string.commit_debts_sub, ov.open.size), { nav.go(io.github.h3yk0.cryo.ui.Routes.DEBTS) }) {
+                MoneyText(ov.total, style = MaterialTheme.typography.titleMedium)
+            }
+            HorizontalDivider(Modifier.padding(horizontal = 14.dp))
+            CommitLine(Res.s(R.string.commit_payoff), Res.s(R.string.commit_payoff_sub), { nav.go(io.github.h3yk0.cryo.ui.Routes.DEBT_PLAN) })
+            HorizontalDivider(Modifier.padding(horizontal = 14.dp))
+            CommitLine(Res.s(R.string.commit_recurring), Res.s(R.string.commit_recurring_sub), { nav.go(io.github.h3yk0.cryo.ui.Routes.RECURRING) })
+        }
+        Text(Res.s(R.string.commit_gam3ya), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Column(group.padding(horizontal = 14.dp, vertical = 8.dp)) {
+            Text(Res.s(R.string.commit_gam3ya_sub), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Gam3yaList(l)
+            Gam3yaRow(l)
+        }
+        Text(Res.s(R.string.commit_owed_to_me), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Column(group) {
+            CommitLine(Res.s(R.string.commit_receivables), Res.s(R.string.commit_receivables_sub, receivable.size), onOpenUpcoming) {
+                MoneyText(receivable.sumOf { it.bill.amount }, style = MaterialTheme.typography.titleMedium)
+            }
+        }
+    }
+}
+
+/** Koshari 5.0: the top of Plan > Upcoming: safe to spend, the three-month cash-flow plan and the card statements. */
+@Composable
+fun UpcomingTop(l: Ledger) {
+    val nav = io.github.h3yk0.cryo.ui.LocalNav.current
+    val settings = io.github.h3yk0.cryo.ui.components.LocalSettings.current
+    val engine = rememberEngine()
+    val months = engine?.projection?.cashFlow?.take(3).orEmpty()
+    val group = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainer, androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (months.isNotEmpty()) {
+            val safe = months.first().safeToSpend(settings.minimumCashReserve)
+            Column(group.padding(horizontal = 16.dp, vertical = 14.dp)) {
+                Text(Res.s(R.string.upcoming_safe), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                MoneyText(safe, style = MaterialTheme.typography.headlineMedium, color = if (safe >= 0) MaterialTheme.colorScheme.onSurface else io.github.h3yk0.cryo.ui.theme.CryoTheme.colors.expense)
+            }
+            ThreeMonthPlanCard(months)
+        }
+        if (l.activeCards.isNotEmpty()) {
+            Text(Res.s(R.string.upcoming_cards), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Column(group) {
+                l.activeCards.forEachIndexed { i, card ->
+                    if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 14.dp))
+                    val inv = l.focusInvoice(card)
+                    val st = inv.status(l.today)
+                    CommitLine(card.name, invoiceStatusText(st, inv.due, l), { nav.go(io.github.h3yk0.cryo.ui.Routes.card(card.id)) }) {
+                        MoneyText(if (st == io.github.h3yk0.cryo.domain.InvoiceStatus.OPEN) inv.total else inv.remaining, style = MaterialTheme.typography.titleMedium)
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+/** Koshari 5.0: the Gam3ya management list: each circle with its monthly payment, last month and payout, and a remove action. */
+@Composable
+private fun Gam3yaList(l: Ledger) {
+    val c = LocalContainer.current
+    val groups = l.bills.filter { it.gam3yaGroup != null }.groupBy { it.gam3yaGroup }
+    var removing by rememberSaveable { mutableStateOf<String?>(null) }
+    for ((g, list) in groups) {
+        val pay = list.firstOrNull { it.kind == io.github.h3yk0.cryo.data.db.CategoryKind.EXPENSE }
+        val payout = list.firstOrNull { it.kind == io.github.h3yk0.cryo.data.db.CategoryKind.INCOME }
+        val title = pay?.name ?: payout?.name?.removeSuffix(" payout") ?: "Gam3ya"
+        val sub = buildString {
+            if (pay != null && pay.endYm > 0) append("Ends " + (pay.endYm % 100) + "/" + (pay.endYm / 100))
+            if (payout != null) { if (isNotEmpty()) append(" · "); append("Payout " + Money.format(payout.amount) + " on " + (payout.startYm % 100) + "/" + (payout.startYm / 100)) }
+        }
+        Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
+                if (sub.isNotEmpty()) Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+            }
+            if (pay != null) MoneyText(pay.amount, style = MaterialTheme.typography.titleMedium)
+            TextButton(onClick = { removing = g }) { Text("Remove") }
+        }
+    }
+    if (removing != null) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { removing = null },
+            title = { Text("Remove this gam3ya?") },
+            text = { Text("Its monthly bill and payout bill are removed. Transactions you already recorded stay.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    val g = removing
+                    removing = null
+                    c.launch { groups[g]?.forEach { b -> runCatching { c.repo.deleteBill(b) } } }
+                }) { Text("Remove") }
+            },
+            dismissButton = { TextButton(onClick = { removing = null }) { Text("Cancel") } },
+        )
     }
 }
