@@ -864,7 +864,12 @@ fun CardDetailScreen(id: Long) {
                 item { Text(Res.s(R.string.wallet_nenhuma_compra_nesta_fatura), Modifier.padding(horizontal = 20.dp), color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
             val purchases = inv.items.sortedByDescending { it.date }
-            itemsIndexed(purchases, key = { _, t -> t.id }) { i, t -> TxRow(t, l, onClick = { nav.go(Routes.txEdit(t.id)) }, showDate = true, modifier = Modifier.groupedRow(i, purchases.size)) }
+                        itemsIndexed(purchases, key = { _, t -> t.id }) { i, t ->
+                Column {
+                    TxRow(t, l, onClick = { if (t.installmentGroup != null) openPurchase = t else nav.go(Routes.txEdit(t.id)) }, showDate = true, modifier = Modifier.groupedRow(i, purchases.size))
+                    InstallmentCaption(t, l)
+                }
+            }
             val payments = l.s.txs.filter { it.type == TxType.CARD_PAYMENT && it.cardId == id && it.invoiceYm == ymKey }
             if (payments.isNotEmpty()) {
                 item { SectionTitle(Res.s(R.string.wallet_pagamentos), Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
