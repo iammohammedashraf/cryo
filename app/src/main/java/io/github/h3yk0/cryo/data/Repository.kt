@@ -255,6 +255,8 @@ class FinanceRepository(private val db: CryoDatabase, scope: CoroutineScope) {
             val t = base.copy(cardId = card.id, accountId = null, invoiceYm = first.key())
             return t.copy(id = dao.putTx(t))
         }
+        // Personal edition: the first [skip] installments were paid before the app, so no transaction is made for them.
+        val skip = skipPaid.coerceIn(0, installments - 1)
         val group = UUID.randomUUID().toString()
         val parts = CardMath.split(base.amount, installments)
         var firstTx: Tx? = null
