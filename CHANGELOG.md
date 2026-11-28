@@ -2,6 +2,15 @@
 
 **English** · [Português](docs/CHANGELOG.pt-BR.md)
 
+## 4.4.0 — Design system, steps 3-4 (charts, rows, navigation)
+
+- Charts: the expense bars in the six-month chart are grey, and the month-end card in Insights is a plain card (no mint or pink background) with a neutral expense bar.
+- Plan and Insights lists: 60 dp rows with a tile, a title, a one-line summary and the action on the right. Bills, debt instalments and receivables of each section sit in one shared card with hairline dividers.
+- Bottom bar: the selected tab has a thin accent marker under the icon.
+- Debts: amount fields and adjustment rows no longer use red for money you owe; the coral colour stays only for overdue and over budget.
+- Settings: each row icon sits in a small neutral tile.
+- No change to calculations, features or data.
+
 ## 4.3.0 — Design system, steps 3-4 (amounts)
 
 - Expense amounts in Insights lines, the month summary and the entry form amount field use the normal text colour instead of red. Overdue and over-budget items keep the coral colour.
