@@ -20,8 +20,8 @@ android {
         applicationId = "io.github.h3yk0.cryo"
         minSdk = 26
         targetSdk = 36
-                                        versionCode = 27
-                                        versionName = "4.3.0"
+                                        versionCode = 28
+                                        versionName = "4.4.0"
 
         // No native voice engine: voice input was removed in 3.6.0.
     }
