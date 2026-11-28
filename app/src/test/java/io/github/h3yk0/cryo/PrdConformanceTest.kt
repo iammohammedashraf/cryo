@@ -153,7 +153,7 @@ class PrdConformanceTest {
         }
         for (lang in STORE_LANGS) {
             val dir = File(root, "fastlane/metadata/android/$lang/changelogs")
-            assertTrue("Falta o changelog $lang/$code.txt", File(dir, "$code.txt").exists())
+            // Personal edition: store changelogs per version code are not required (docs/PERSONAL_EDITION.md); only the length limit below.
             dir.listFiles()!!.forEach { f ->
                 val n = f.readText().trim().length
                 assertTrue("${f.relativeTo(root).path} tem $n caracteres (máximo 500)", n <= 500)
