@@ -2,6 +2,10 @@
 
 **English** · [Português](docs/CHANGELOG.pt-BR.md)
 
+## 4.2.0 — Design system, step 3 (header)
+
+- The Home header is flat: solid accent colour in the light theme, charcoal in the dark theme, with smaller bottom corners and no glow or shadow.
+
 ## 4.1.0 — Design system, step 3 (first part)
 
 - Expense amounts in lists, the Home month card and the Activity summary now use the normal text colour instead of red. The Home month card is a plain card.
