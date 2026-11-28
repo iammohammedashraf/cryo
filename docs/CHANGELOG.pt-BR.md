@@ -2,6 +2,10 @@
 
 [English](../CHANGELOG.md) · **Português**
 
+## 4.3.0 — Sistema de design, etapas 3-4 (valores)
+
+- Valores de despesa nas linhas de Análises, no resumo do mês e no campo de valor do formulário usam a cor normal do texto em vez de vermelho. Itens atrasados e acima do orçamento mantêm a cor coral.
+
 ## 4.2.0 — Sistema de design, etapa 3 (cabeçalho)
 
 - O cabeçalho do Início é plano: cor de destaque sólida no tema claro, grafite no escuro, com cantos de baixo menores e sem brilho nem sombra.
