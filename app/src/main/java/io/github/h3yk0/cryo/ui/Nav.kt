@@ -589,7 +589,7 @@ private fun VoiceTabBar(currentPattern: String?, navigator: Navigator, onListen:
         Box(
             Modifier.align(Alignment.TopCenter)
                 .size(68.dp)
-                .guideTarget(Lesson.VOICE)
+                .guideTarget(Lesson.PHRASE)
                 .pressScale(interaction, 0.92f)
                 .raised(CircleShape, primary, shadowColor = primary.copy(alpha = 0.42f), glow = 14.dp)
                 .combinedClickable(
