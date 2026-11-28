@@ -236,7 +236,7 @@ class FinanceRepository(private val db: CryoDatabase, scope: CoroutineScope) {
                 it.id !in touched && it.kind == kind &&
                     (it.name.equals(s.name, ignoreCase = true) || (s.icon == DefaultData.DEBT_ICON && it.icon == DefaultData.DEBT_ICON))
             }
-            val parentId = s.parent?.let { ids[kind.name + "|" + it] }
+            val parentId = if (old != null && old.id in usedEarly) null else s.parent?.let { ids[kind.name + "|" + it] }
             val base = old ?: Category(name = s.name, kind = kind, icon = s.icon, color = s.color)
             val id = dao.putCategory(base.copy(name = s.name, icon = s.icon, color = s.color, parentId = parentId, archived = false, sortOrder = i))
             val real = if (old != null) old.id else id
