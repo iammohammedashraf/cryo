@@ -517,7 +517,7 @@ fun CryoRoot(openOnStart: String?) {
                 composable(Routes.BUDGET_INCOME) { io.github.h3yk0.cryo.ui.screens.BudgetIncomeScreen() }
                 composable(Routes.ALERT_SETTINGS) { AlertSettingsScreen() }
                 composable(Routes.INBOX) { io.github.h3yk0.cryo.ui.screens.InboxScreen() }
-                composable(Routes.VOICE_SETTINGS) { io.github.h3yk0.cryo.ui.screens.VoiceSettingsScreen() }
+                // voice settings screen removed in 3.6.0
                 composable(
                     Routes.CATEGORY_EDIT,
                     arguments = listOf(
