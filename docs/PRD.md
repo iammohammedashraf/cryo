@@ -313,7 +313,7 @@ voz" opcional instalado à parte, ou APKs por processador (economiza só ~1–2 
 
 Custos aceitos pelo Hanry: APK de ~5 MB para ~65 MB (o modelo; desde a 1.6 o modelo é baixado à parte e o APK tem ~9 MB, RF-VOZ-15); a permissão de microfone. Código previsto: whisper.cpp (cópia do
 código-fonte, MIT) compilado pelo NDK, uma ponte JNI, a tela de "ouvindo" e as regras novas de frases faladas. O protótipo aprovado virou a tela de verdade
-(`ui/tx/VoiceSheet.kt`); as imagens saem do `VoiceFlowTest`.
+(ui/tx/VoiceSheet.kt (removed in 3.6.0)); as imagens saem do `VoiceFlowTest`.
 | RF-VOZ-16 | **A voz numa segunda tela** (pedido do Hanry, LA13-2) | Em Ajustes, a voz é uma linha só, com o ouvido em uso e o modelo ("Whisper · Base (5 bits)", "Reconhecedor do celular", "Este celular não roda o Whisper"); tocar abre **Ajustes › Voz** (TELA-VOZ) com a escolha do ouvido e a seção do modelo de voz (RF-VOZ-15). | Imagem e fluxo (`ScreensVisualTest`). | ✅ 1.6 |
 
 ### 6.3 Lançamento completo — RF-LAN (TELA-LANCAR, TELA-LANC-EDITAR)
