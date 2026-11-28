@@ -158,6 +158,7 @@ class GuideFlowTest {
         waitText("Saldo em contas")
         rule.onNodeWithContentDescription("Perfil e ajustes").performClick()
         waitText("Todos os ajustes")
+        rule.onNodeWithText("Todos os ajustes").performClick()
         rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Aprender o Koshari"))
         rule.onNodeWithText("Aprender o Koshari").performClick()
         waitText("Você já conhece")
