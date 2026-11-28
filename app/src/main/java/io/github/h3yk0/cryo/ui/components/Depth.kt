@@ -65,7 +65,6 @@ fun Modifier.depthCard(shape: Shape = Depth.CardShape, color: Color = CryoTheme.
         )
         .clip(shape)
         .background(color)
-        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
 }
 
 /**
