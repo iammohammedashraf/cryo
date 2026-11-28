@@ -48,28 +48,7 @@ class PrdConformanceTest {
         assertTrue("allowBackup precisa ser false", manifest.contains("""android:allowBackup="false""""))
     }
 
-    @Test fun vozSemRedeECompilacaoReproduzivel() { // RF-VOZ-10, RNF-PRIV-01
-        // O código de voz (Kotlin e a ponte nativa) não fala com a rede nem grava o áudio em arquivo.
-        val voice = kotlinFiles(File(main, "voice")) + listOf(File(app, "src/main/cpp/cryo_whisper.cpp"), File(app, "src/main/cpp/cryo_whisper_stub.cpp"))
-        val net = Regex("""\b(?:java\.net|okhttp|HttpURLConnection|URL\(|Socket|socket\(|connect\(|curl)""")
-        val file = Regex("""\b(?:FileOutputStream|fopen|ofstream|MediaRecorder\.OutputFormat)""")
-        fun code(f: File) = f.readText().lines().filterNot { it.trim().startsWith("//") || it.trim().startsWith("*") }.joinToString("\n")
-        voice.forEach { f ->
-            assertTrue("rede em ${f.name}", !net.containsMatchIn(code(f)))
-            // RF-VOZ-15 (1.6): o único arquivo que a voz grava é o modelo que a pessoa escolheu, conferido, na pasta dele.
-            if (f.name != "WhisperModelStore.kt") assertTrue("arquivo em ${f.name}", !file.containsMatchIn(code(f)))
-        }
-        val store = code(File(main, "voice/WhisperModelStore.kt"))
-        assertTrue("o modelo fica em noBackupFilesDir/whisper", store.contains("File(app.noBackupFilesDir, \"whisper\")"))
-        assertTrue("o guardião do modelo não mexe com áudio", !Regex("""AudioRecord|MicInput|FloatArray|pcm""").containsMatchIn(store))
-        // Compilação nativa igual em qualquer máquina.
-        val cmake = File(app, "src/main/cpp/CMakeLists.txt").readText()
-        listOf("GGML_NATIVE OFF", "GGML_CPU_KLEIDIAI OFF", "GGML_OPENMP OFF", "-ffile-prefix-map=\${CMAKE_SOURCE_DIR}", "-ffile-prefix-map=\${ANDROID_NDK}", "-g0", "CRYO_GGML_COMMIT")
-            .forEach { assertTrue("falta $it no CMakeLists.txt", cmake.contains(it)) }
-        val gradle = File(app, "build.gradle.kts").readText()
-        assertTrue("NDK fixo", Regex("""ndkVersion = "\d+\.\d+\.\d+"""").containsMatchIn(gradle))
-        assertTrue("CMake fixo", Regex("""version = "\d+\.\d+\.\d+"""").containsMatchIn(gradle))
-    }
+    // (the voice privacy test was removed together with voice input in 3.6.0)
 
     @Test fun nenhumEmojiDeTeclado() { // RF-ILU-01
         // Emoji = símbolos coloridos do teclado (rostos, objetos, "festa"...) e o seletor que pede a versão colorida (FE0F).
