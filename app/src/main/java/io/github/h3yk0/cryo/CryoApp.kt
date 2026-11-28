@@ -48,7 +48,7 @@ class AppContainer(val app: Application, val sandbox: Boolean = false, lockFrom:
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val db = CryoDatabase.build(app, if (sandbox) CryoDatabase.TEST_NAME else CryoDatabase.NAME)
     val repo = FinanceRepository(db, appScope)
-        init { io.github.h3yk0.cryo.ui.screens.CreditUsedPrefs.load(app) }
+        init { io.github.h3yk0.cryo.ui.screens.CreditUsedPrefs.load(app); io.github.h3yk0.cryo.ui.screens.BlackLook.load(app) }
     init { appScope.launch { runCatching { repo.purgeTrash(io.github.h3yk0.cryo.ui.screens.TrashPrefs.days(app)) } } }
     init {
         // Personal edition: once, make the categories match the owner's own set (see CashewCategories).
