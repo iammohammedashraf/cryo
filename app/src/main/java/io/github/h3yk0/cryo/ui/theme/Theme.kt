@@ -37,12 +37,12 @@ private val LightColors = lightColorScheme(
     secondaryContainer = Color(0xFFE4E7EB), onSecondaryContainer = Color(0xFF101215),
     tertiary = Color(0xFF6B5A9E), onTertiary = Color(0xFFFFFFFF),
     tertiaryContainer = Color(0xFFE6E0F5), onTertiaryContainer = Color(0xFF1E1538),
-    error = Color(0xFFC4493F), onError = Color(0xFFFFFFFF),
+    error = Color(0xFFB8453C), onError = Color(0xFFFFFFFF),
     errorContainer = Color(0xFFF8E3E0), onErrorContainer = Color(0xFF5A1D18),
-    background = Color(0xFFF6F7F9), onBackground = Color(0xFF101215),
-    surface = Color(0xFFF6F7F9), onSurface = Color(0xFF101215),
-    surfaceVariant = Color(0xFFEEF0F3), onSurfaceVariant = Color(0xFF5C636D),
-    outline = Color(0xFF8A919B), outlineVariant = Color(0xFFE4E7EB),
+    background = Color(0xFFF6F7F9), onBackground = Color(0xFF0F1215),
+    surface = Color(0xFFF6F7F9), onSurface = Color(0xFF0F1215),
+    surfaceVariant = Color(0xFFEEF0F3), onSurfaceVariant = Color(0xFF545D67),
+    outline = Color(0xFF6A727C), outlineVariant = Color(0xFFE4E7EB),
     inverseSurface = Color(0xFF16181B), inverseOnSurface = Color(0xFFF3F4F6), inversePrimary = Color(0xFF79C7E3),
     surfaceContainerLowest = Color(0xFFFFFFFF), surfaceContainerLow = Color(0xFFF1F3F5),
     surfaceContainer = Color(0xFFF6F7F9), surfaceContainerHigh = Color(0xFFEEF0F3),
@@ -50,22 +50,22 @@ private val LightColors = lightColorScheme(
 )
 
 private val DarkColors = darkColorScheme(
-    primary = Color(0xFF79C7E3), onPrimary = Color(0xFF00252F),
+    primary = Color(0xFF72BDD8), onPrimary = Color(0xFF00252F),
     primaryContainer = Color(0xFF1B3A46), onPrimaryContainer = Color(0xFFCDEBF6),
     secondary = Color(0xFF9BA1AA), onSecondary = Color(0xFF101215),
     secondaryContainer = Color(0xFF1E2024), onSecondaryContainer = Color(0xFFF3F4F6),
     tertiary = Color(0xFFB58AE6), onTertiary = Color(0xFF26104A),
     tertiaryContainer = Color(0xFF2B2140), onTertiaryContainer = Color(0xFFE6DAF8),
-    error = Color(0xFFE27D73), onError = Color(0xFF3A0905),
+    error = Color(0xFFDD8A80), onError = Color(0xFF3A0905),
     errorContainer = Color(0xFF3A1F1C), onErrorContainer = Color(0xFFFFDAD5),
-    background = Color(0xFF000000), onBackground = Color(0xFFF3F4F6),
-    surface = Color(0xFF000000), onSurface = Color(0xFFF3F4F6),
-    surfaceVariant = Color(0xFF16181B), onSurfaceVariant = Color(0xFF9BA1AA),
-    outline = Color(0xFF656B74), outlineVariant = Color(0xFF24272C),
+    background = Color(0xFF000000), onBackground = Color(0xFFF2F3F5),
+    surface = Color(0xFF000000), onSurface = Color(0xFFF2F3F5),
+    surfaceVariant = Color(0xFF16181B), onSurfaceVariant = Color(0xFFA4AAB2),
+    outline = Color(0xFF858C96), outlineVariant = Color(0xFF24272C),
     inverseSurface = Color(0xFFF3F4F6), inverseOnSurface = Color(0xFF16181B), inversePrimary = Color(0xFF0B6B87),
     surfaceContainerLowest = Color(0xFF000000), surfaceContainerLow = Color(0xFF0A0B0D),
-    surfaceContainer = Color(0xFF0D0E10), surfaceContainerHigh = Color(0xFF16181B),
-    surfaceContainerHighest = Color(0xFF1E2024),
+    surfaceContainer = Color(0xFF131518), surfaceContainerHigh = Color(0xFF1B1E22),
+    surfaceContainerHighest = Color(0xFF24272C),
 )
 
 /** Cores de significado fixo (entrada = verde, saída = vermelho, atenção = âmbar), sempre com bom contraste. */
@@ -105,16 +105,16 @@ data class CryoDepth(
 )
 
 private val LightExt = CryoColors(
-    income = Color(0xFF1E8A55), incomeContainer = Color(0xFFDDF1E5), onIncomeContainer = Color(0xFF0C3D24),
-    expense = Color(0xFFC4493F), expenseContainer = Color(0xFFF8E3E0), onExpenseContainer = Color(0xFF5A1D18),
+    income = Color(0xFF1F7A4F), incomeContainer = Color(0xFFDDF1E5), onIncomeContainer = Color(0xFF0C3D24),
+    expense = Color(0xFFB8453C), expenseContainer = Color(0xFFF8E3E0), onExpenseContainer = Color(0xFF5A1D18),
     warning = Color(0xFF8A5100), warningContainer = Color(0xFFFFDCBE), onWarningContainer = Color(0xFF2C1600),
     gold = Color(0xFFF0A81E), goldDeep = Color(0xFFB9780A),
     isDark = false,
 )
 
 private val DarkExt = CryoColors(
-    income = Color(0xFF62C48D), incomeContainer = Color(0xFF17352A), onIncomeContainer = Color(0xFFCBEFDC),
-    expense = Color(0xFFE27D73), expenseContainer = Color(0xFF3A1F1C), onExpenseContainer = Color(0xFFFFDAD5),
+    income = Color(0xFF6DBB92), incomeContainer = Color(0xFF17352A), onIncomeContainer = Color(0xFFCBEFDC),
+    expense = Color(0xFFDD8A80), expenseContainer = Color(0xFF3A1F1C), onExpenseContainer = Color(0xFFFFDAD5),
     warning = Color(0xFFFFB870), warningContainer = Color(0xFF693C00), onWarningContainer = Color(0xFFFFDCBE),
     gold = Color(0xFFFFC94D), goldDeep = Color(0xFFB9780A),
     isDark = true,
