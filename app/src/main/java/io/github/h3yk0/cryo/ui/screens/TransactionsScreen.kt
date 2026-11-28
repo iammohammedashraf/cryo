@@ -297,6 +297,8 @@ fun TransactionsScreen(categoryFilter: Long?, initialMonth: Int? = null, onlyOut
                         TxFilter.entries.forEach { f ->
                             FilterChip(selected = !planned && filter == f, onClick = { filter = f; planned = false }, label = { Text(f.label) })
                         }
+                        FilterChip(selected = status == 1, onClick = { status = if (status == 1) 0 else 1 }, label = { Text("Pending") })
+                        FilterChip(selected = status == 2, onClick = { status = if (status == 2) 0 else 2 }, label = { Text("Paid") })
                         if (!searching) {
                             FilterChip(
                                 selected = planned, onClick = { planned = !planned },
