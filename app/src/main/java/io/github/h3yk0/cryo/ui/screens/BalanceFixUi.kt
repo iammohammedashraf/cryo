@@ -40,7 +40,7 @@ fun BalanceFixRow(l: Ledger, a: Account) {
             Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
                 Text("Correct balance", style = MaterialTheme.typography.titleLarge)
                 Text(
-                    "Type what the account really holds now. Cryo moves the opening balance by the difference, so your income and expense reports stay as they are.",
+                    "Type what the account really holds now. Koshari moves the opening balance by the difference, so your income and expense reports stay as they are.",
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 4.dp, bottom = 12.dp),
                 )
