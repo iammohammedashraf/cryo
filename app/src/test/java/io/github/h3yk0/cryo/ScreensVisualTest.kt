@@ -14,6 +14,7 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performClick
 import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
@@ -181,8 +182,8 @@ class ScreensVisualTest {
     @Config(qualifiers = "+w393dp-h1700dp-xxhdpi")
     @Test fun contasFixasLimpas() {
         show { PlanScreen(0) }
-        waitText("Total do mês")
-        waitText("O que se repete")
+        rule.waitUntil(10_000) { runCatching { rule.onNode(androidx.compose.ui.test.hasScrollAction()).performScrollToNode(androidx.compose.ui.test.hasText("Total do mês", substring = true)) }; rule.onAllNodesWithText("Total do mês", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        rule.waitUntil(10_000) { runCatching { rule.onNode(androidx.compose.ui.test.hasScrollAction()).performScrollToNode(androidx.compose.ui.test.hasText("O que se repete", substring = true)) }; rule.onAllNodesWithText("O que se repete", substring = true).fetchSemanticsNodes().isNotEmpty() }
         captureScreenRoboImage("screenshots/121_contas_fixas.png")
     }
 
