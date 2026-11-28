@@ -207,7 +207,8 @@ fun ScoreRing(score: Int, color: Color, modifier: Modifier = Modifier, size: Dp 
 @Composable
 fun MonthBarsChart(bars: List<MonthBar>, modifier: Modifier = Modifier, height: Dp = 180.dp) {
     val inc = CryoTheme.colors.income
-    val exp = CryoTheme.colors.expense
+    // Reforma 4.4.0: as barras de saída são cinza (o coral fica só para atrasado e acima do orçamento).
+    val exp = MaterialTheme.colorScheme.onSurfaceVariant
     val labelColor = MaterialTheme.colorScheme.onSurfaceVariant
     val selColor = MaterialTheme.colorScheme.surfaceContainerHighest
     val measurer = rememberTextMeasurer()
