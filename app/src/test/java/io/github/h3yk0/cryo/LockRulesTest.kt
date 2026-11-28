@@ -37,7 +37,7 @@ class LockRulesTest {
         assertFalse(LockRules.relock(true, 10_000, 0, ownLaunch = true))
         assertFalse(LockRules.relock(true, LockRules.OWN_LAUNCH_GRACE_MS, 0, ownLaunch = true))
         assertTrue(LockRules.relock(true, LockRules.OWN_LAUNCH_GRACE_MS + 1, 0, ownLaunch = true))
-        // A saída conta como "do Cryo" só se veio logo depois de ele abrir a outra tela.
+        // A saída conta como "do Koshari" só se veio logo depois de ele abrir a outra tela.
         assertTrue(LockRules.stopByOwnLaunch(ownLaunchAt = 1_000, stoppedAt = 1_400))
         assertFalse(LockRules.stopByOwnLaunch(ownLaunchAt = 1_000, stoppedAt = 1_000 + LockRules.OWN_LAUNCH_WINDOW_MS + 1))
         assertFalse(LockRules.stopByOwnLaunch(ownLaunchAt = 0, stoppedAt = 500))
