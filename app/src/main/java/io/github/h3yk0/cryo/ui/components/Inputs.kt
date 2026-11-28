@@ -302,10 +302,13 @@ fun SourceChips(
 
 @Composable
 fun AccountChips(accounts: List<Account>, selectedId: Long?, onSelect: (Long) -> Unit, exclude: Long? = null) {
-    SourceChips(
-        accounts = accounts.filter { it.id != exclude }, cards = emptyList(),
-        selected = selectedId?.let { Source.Acc(it) }, onSelect = { if (it is Source.Acc) onSelect(it.id) },
-    )
+    Column {
+        SourceChips(
+            accounts = accounts.filter { it.id != exclude }, cards = emptyList(),
+            selected = selectedId?.let { Source.Acc(it) }, onSelect = { if (it is Source.Acc) onSelect(it.id) },
+        )
+        io.github.h3yk0.cryo.ui.screens.AddAccountLink()
+    }
 }
 
 /* ================================= Data ================================= */
