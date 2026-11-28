@@ -146,9 +146,9 @@ class ScreensTest {
 
     @Test fun transactions() = shot("05_movimentos") { TransactionsScreen(null) }
 
-    @Test fun budgets() = shot("06_orcamentos") { PlanScreen(0) }
+    @Test fun budgets() = shot("06_orcamentos") { PlanScreen(1) }
 
-    @Test fun bills() = shot("07_contas_fixas") { PlanScreen(1) }
+    @Test fun bills() = shot("07_contas_fixas") { PlanScreen(0) }
 
     @Test fun goals() = shot("08_metas") { PlanScreen(2) }
 
@@ -197,7 +197,7 @@ class ScreensTest {
     @Test fun debtsDark() = shot("24_dividas_escuro", dark = true) { DebtsScreen() }
 
     @Config(qualifiers = "+w393dp-h1600dp-xxhdpi")
-    @Test fun billsWithDebts() = shot("25_contas_fixas_com_parcelas") { PlanScreen(1) }
+    @Test fun billsWithDebts() = shot("25_contas_fixas_com_parcelas") { PlanScreen(0) }
 
     @Config(qualifiers = "+w393dp-h1400dp-xxhdpi")
     @Test fun debtDetailPaidOff() = shot("26_divida_quitada") { DebtDetailScreen(4) }
