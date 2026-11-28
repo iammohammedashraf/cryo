@@ -23,7 +23,7 @@ fun TintedTile(icon: ImageVector, color: Color, size: Dp = 40.dp, contentDescrip
         modifier = Modifier
             .size(size)
             .clip(RoundedCornerShape(size * 0.3f))
-            .background(color.copy(alpha = 0.15f)),
+            .background(color.copy(alpha = if (CryoTheme.colors.isDark) 0.20f else 0.14f)),
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, contentDescription, tint = color.forBadge(), modifier = Modifier.size(size * 0.55f))
