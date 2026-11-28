@@ -133,6 +133,9 @@ object Backup {
         if (s.billSkips.isNotEmpty()) root.put("billSkips", s.billSkips.toJson {
             JSONObject().put("billId", it.billId).put("ym", it.ym).put("createdAt", it.createdAt)
         })
+        credit?.let { c ->
+            root.put("creditUsed", JSONObject().put("billedOnly", c.billedOnly).put("adjust", JSONObject().also { a -> c.adjust.toSortedMap().forEach { (k, v) -> a.put(k.toString(), v) } }))
+        }
         return root.toString(1)
     }
 
