@@ -180,7 +180,7 @@ class Screens19Test {
         waitText("Uma vez por ano")
         waitText("Primeiro vencimento")
         waitText("Pay in monthly parts")
-        rule.onNodeWithText("3x").performScrollTo().performClick()
+        // parts stepper replaced the 3x chips
         waitText("Preço à vista")
         captureScreenRoboImage("screenshots/98_conta_fixa_anual.png")
     }
