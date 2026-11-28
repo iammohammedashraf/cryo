@@ -255,17 +255,13 @@ fun CryoRoot(openOnStart: String?) {
     // Uma vez só: o app sai da tela enquanto está bloqueado e, ao desbloquear, volta para onde a pessoa estava, e não
     // de novo para a tela do aviso.
     var opened by rememberSaveable { mutableStateOf(false) }
-    var voiceOnStart by remember { mutableStateOf(false) }
     // RF-WID-05 (1.7): o "Lançar" do widget abre o registro por frase escrita.
     var typeOnStart by remember { mutableStateOf(false) }
-    // RF-ALC-01: a voz (tocar) e a frase escrita (segurar) a partir do botão do meio, em qualquer aba.
+    // The written phrase entry from the bottom bar, from any tab (voice input was removed in 3.6.0).
     val ledger = rememberLedger()
-    val voice = rememberVoiceLauncher(ledger)
-    LaunchedEffect(voiceOnStart, ledger != null) {
-        if (voiceOnStart && ledger != null) { voiceOnStart = false; voice.listen() }
-    }
+    val phrase = rememberPhraseLauncher(ledger)
     LaunchedEffect(typeOnStart, ledger != null) {
-        if (typeOnStart && ledger != null) { typeOnStart = false; voice.type() }
+        if (typeOnStart && ledger != null) { typeOnStart = false; phrase.type() }
     }
     // RF-AVI-11: pergunta o horário do lembrete do dia, uma vez (não no modo de teste: os avisos são dos dados de verdade).
     val context = androidx.compose.ui.platform.LocalContext.current
