@@ -144,6 +144,8 @@ object Backup {
         val testMode: Boolean = false,
         /** RF-ORG-04 (1.7): a arrumação das telas que veio no backup (vazio nos backups antigos). */
         val layouts: Map<String, String> = emptyMap(),
+        /** The "credit used" choices that came in the backup (null in old backups). */
+        val creditUsed: io.github.h3yk0.cryo.domain.CreditSettings? = null,
     )
 
     /** Backup de uma versão mais nova do Cryo (a mensagem é a de cada língua; quem precisa saber o motivo olha o tipo). */
