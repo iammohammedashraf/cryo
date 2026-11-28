@@ -69,7 +69,7 @@ fun Gam3yaRow(l: Ledger) {
                 if (ok) Text("You receive " + Money.format(Gam3ya.payout(monthly, m)) + " in month " + t, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
                 CryoButton(
                     onClick = {
-                        val start = l.today.year * 100 + l.today.monthValue
+                        val start = startDate.year * 100 + startDate.monthValue
                         val bills = Gam3ya.bills(name.trim().ifEmpty { "Gam3ya" }, monthly, m, t, start, d)
                         c.launch { bills.forEach { b -> c.repo.saveBill(b) } }
                         open = false
