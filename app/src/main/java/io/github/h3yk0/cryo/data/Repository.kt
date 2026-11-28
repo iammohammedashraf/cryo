@@ -22,6 +22,7 @@ import io.github.h3yk0.cryo.data.db.CategoryKind
 import io.github.h3yk0.cryo.data.db.CreditCard
 import io.github.h3yk0.cryo.data.db.CryoDatabase
 import io.github.h3yk0.cryo.data.db.Debt
+import io.github.h3yk0.cryo.data.db.TrashItem
 import io.github.h3yk0.cryo.data.db.DebtDirection
 import io.github.h3yk0.cryo.data.db.DebtAdjustment
 import io.github.h3yk0.cryo.data.db.Goal
