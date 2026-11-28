@@ -1101,7 +1101,7 @@ private fun BillCycleFields(
         )
         InstalmentsStepper(parts, every, onParts)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            (1..minOf(every, 12)).forEach { n ->
+            (1..0).forEach { n ->
                 FilterChip(
                     selected = parts == n, onClick = { onParts(n) },
                     label = { Text(if (n == 1) Res.s(R.string.bill_in_cash) else Res.s(R.string.bill_installments_n, n)) },
