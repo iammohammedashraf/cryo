@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Hanry Franco
 package io.github.h3yk0.cryo.ui.screens
 
-import io.github.h3yk0.cryo.voice.VoiceEngineKind
+// voice import removed
 import io.github.h3yk0.cryo.voice.VoiceSettings
 import io.github.h3yk0.cryo.voice.WhisperModelStore
 import io.github.h3yk0.cryo.ui.components.Expandable
