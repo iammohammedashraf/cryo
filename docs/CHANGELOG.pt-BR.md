@@ -2,6 +2,15 @@
 
 [English](../CHANGELOG.md) · **Português**
 
+## 4.4.0 — Sistema de design, etapas 3-4 (gráficos, linhas, navegação)
+
+- Gráficos: as barras de despesa do gráfico dos últimos seis meses são cinza, e o cartão de fim de mês das Análises é plano (sem fundo menta ou rosa), com a barra de despesas neutra.
+- Listas de Planejar e Análises: linhas de 60 dp com azulejo, título, resumo numa linha só e a ação à direita. As contas fixas, as parcelas de dívidas e as contas a receber de cada seção ficam num cartão só, separadas por um fio.
+- Barra inferior: a aba escolhida tem um marcador fino no tom de destaque sob o ícone.
+- Dívidas: os campos de valor e as linhas de ajuste não usam mais vermelho para o que você deve; o coral fica só para atrasado e acima do orçamento.
+- Ajustes: o ícone de cada linha fica num azulejo neutro pequeno.
+- Nenhuma mudança em cálculos, funções ou dados.
+
 ## 4.3.0 — Sistema de design, etapas 3-4 (valores)
 
 - Valores de despesa nas linhas de Análises, no resumo do mês e no campo de valor do formulário usam a cor normal do texto em vez de vermelho. Itens atrasados e acima do orçamento mantêm a cor coral.
