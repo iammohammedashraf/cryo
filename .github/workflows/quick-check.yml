@@ -27,7 +27,7 @@ jobs:
       - run: sdkmanager "platforms;android-36" "ndk;27.2.12479018" "cmake;3.22.1"
       - uses: gradle/actions/setup-gradle@v4
       - name: Compile app and tests without running them
-                run: |
+        run: |
           set +e
           ./gradlew compileDebugKotlin compileDebugUnitTestKotlin --console=plain > /tmp/out.txt 2>&1
           rc=$?
