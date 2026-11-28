@@ -73,11 +73,11 @@ class WidgetFlowTest {
     @Test fun comOBloqueioPassaPeloDesbloqueioAntes() {
         runBlocking { app.real.settings.setLock(true) }
         ActivityScenario.launch<MainActivity>(fromWidget()).use { scenario ->
-            waitFor { exists("Cryo bloqueado") }
+            waitFor { exists("Koshari bloqueado") }
             assertFalse(exists("Escrever o lançamento"))
             scenario.onActivity { it.unlock() }
             waitFor { exists("Escrever o lançamento") }
-            assertFalse(exists("Cryo bloqueado"))
+            assertFalse(exists("Koshari bloqueado"))
         }
     }
 
