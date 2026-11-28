@@ -103,7 +103,7 @@ import io.github.h3yk0.cryo.ui.components.MomentHost
 import io.github.h3yk0.cryo.ui.components.pressScale
 import io.github.h3yk0.cryo.ui.components.raised
 import io.github.h3yk0.cryo.ui.components.rememberLedger
-import io.github.h3yk0.cryo.ui.tx.rememberVoiceLauncher
+import io.github.h3yk0.cryo.ui.tx.rememberPhraseLauncher
 import io.github.h3yk0.cryo.notify.AlertState
 import io.github.h3yk0.cryo.domain.ym
 import io.github.h3yk0.cryo.domain.key
