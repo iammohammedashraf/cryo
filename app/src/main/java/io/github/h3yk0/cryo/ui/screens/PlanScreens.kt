@@ -162,24 +162,25 @@ import io.github.h3yk0.cryo.ui.components.arranged
 @Composable
 fun PlanScreen(initialTab: Int) {
     val l = rememberLedger() ?: return LoadingBox()
-    val tabState = rememberSaveable(initialTab) { mutableIntStateOf(initialTab.coerceIn(0, 2)) }
+    val tabState = rememberSaveable(initialTab) { mutableIntStateOf(initialTab.coerceIn(0, 3)) }
     var tab by tabState
     // RF-GES-02 (1.7, LA7): arrastar para o lado anda entre as partes antes de ir para a aba vizinha.
-    val step = remember(tabState) { { dir: Int -> val t = tabState.intValue + dir; if (t in 0..2) { tabState.intValue = t; true } else false } }
+    val step = remember(tabState) { { dir: Int -> val t = tabState.intValue + dir; if (t in 0..3) { tabState.intValue = t; true } else false } }
     io.github.h3yk0.cryo.ui.components.TabSwipeInner(step)
     Scaffold(topBar = { CryoTopBar(Res.s(R.string.tab_plan)) }, contentWindowInsets = WindowInsets(0, 0, 0, 0)) { pad ->
         Column(Modifier.padding(pad).fillMaxSize()) {
             PrimaryTabRow(selectedTabIndex = tab) {
-                listOf(Res.s(R.string.home_shortcut_budgets), Res.s(R.string.home_shortcut_bills), Res.s(R.string.home_shortcut_goals)).forEachIndexed { i, t ->
+                listOf(Res.s(R.string.plan_tab_upcoming), Res.s(R.string.home_shortcut_budgets), Res.s(R.string.home_shortcut_goals), Res.s(R.string.plan_tab_commitments)).forEachIndexed { i, t ->
                     Tab(selected = tab == i, onClick = { tab = i }, text = { Text(t, maxLines = 1) })
                 }
             }
             // DS-MOV-09: a parte nova entra pelo lado do passo (para a frente ou para trás).
             androidx.compose.animation.AnimatedContent(tab, transitionSpec = { with(io.github.h3yk0.cryo.ui.components.Motion) { steps() } }, label = "planTab") { t ->
                 when (t) {
-                    0 -> BudgetsTab(l)
-                    1 -> BillsTab(l)
-                    else -> GoalsTab(l)
+                    0 -> BillsTab(l)
+                    1 -> BudgetsTab(l)
+                    2 -> GoalsTab(l)
+                    else -> CommitmentsTab(l, onOpenUpcoming = { tab = 0 })
                 }
             }
         }
@@ -647,7 +648,7 @@ private fun BillsTab(l: Ledger) {
                 Dates.monthYear(ym, l.today), { ymKey = ym.minusMonths(1).key() }, { ymKey = ym.plusMonths(1).key() },
             )
         }
-        item { Gam3yaRow(l) }
+        item { UpcomingTop(l) }
         if (statuses.isEmpty() && installments.isEmpty()) {
             item {
                 EmptyState(
