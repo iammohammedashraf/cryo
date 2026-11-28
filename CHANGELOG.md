@@ -2,6 +2,14 @@
 
 **English** · [Português](docs/CHANGELOG.pt-BR.md)
 
+## 2.1.0 — Koshari: extra fees, balance correction and Gam3ya
+
+- **Extra fees**: a tick box under the amount on a new transaction adds a fee to an expense, takes it off an income, or saves it as a separate expense for a transfer.
+- **Balance correction**: on an account page, enter the real balance and the opening balance is adjusted. Reports are untouched.
+- **Gam3ya**: on the Bills tab, create a savings circle as a monthly bill plus a payout bill.
+- **Sub-categories** and a hex colour field; voice entry removed.
+- The app is now called Koshari.
+
 ## 1.7 — a home-screen widget, a lock you can tune, swipe between tabs and screens you arrange
 
 **Lock and privacy** (requested by users, issues #6 and #7)
