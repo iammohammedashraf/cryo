@@ -314,7 +314,7 @@ object Backup {
                     startYm = it.getInt("startYm"), createdAt = it.optLong("createdAt"),
                     // 1.5: ritmo, parcelas e prazo. Backup antigo não tem: vira a conta mensal de sempre.
                     every = it.optInt("every", 1), installments = it.optInt("installments", 1),
-                    cashAmount = it.optLong("cashAmount", 0), endYm = it.optInt("endYm", 0),
+                    cashAmount = it.optLong("cashAmount", 0), endYm = it.optInt("endYm", 0), gam3yaGroup = it.optString("gam3yaGroup", "").ifEmpty { null },
                 )
             },
             budgets = root.getJSONArray("budgets").mapObj {
