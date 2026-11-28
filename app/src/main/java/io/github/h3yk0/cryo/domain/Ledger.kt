@@ -224,7 +224,7 @@ class Ledger(val s: Snapshot, val today: LocalDate) {
         return CreditUsed.compute(cardOutstanding(cardId), billed, billedOnly, adjust)
     }
 
-    fun availableLimit(c: CreditCard): Long = c.limitAmount - max(0, creditUsed(c.id)) - max(0, cardOutstanding(c.id))
+    fun availableLimit(c: CreditCard): Long = c.limitAmount - max(0, creditUsed(c.id))
 
     private val invoiceCache = HashMap<Pair<Long, Int>, Invoice>()
 
