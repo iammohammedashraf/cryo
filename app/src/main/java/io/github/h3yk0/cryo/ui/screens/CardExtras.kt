@@ -42,7 +42,7 @@ object CreditUsedPrefs {
 
     init {
         CreditUsed.provider = { id -> billedOnly to (adjust[id] ?: 0L) }
-        CreditUsed.current = { CreditSettings(billedOnly, adjust.toMap()) }
+        CreditUsed.current = { if (appCtx == null) null else CreditSettings(billedOnly, adjust.toMap()) }
         CreditUsed.applier = { s ->
             billedOnly = s.billedOnly
             adjust.clear(); adjust.putAll(s.adjust)
