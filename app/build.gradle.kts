@@ -84,13 +84,7 @@ android {
             it.systemProperty("cryo.stickers", (project.findProperty("stickers") ?: "false").toString())
             // Laboratório da previsão (RF-PRV): mede o motor atual e o novo nos mundos inventados. -PforecastLab=true
             it.systemProperty("cryo.forecastLab", (project.findProperty("forecastLab") ?: "false").toString())
-            // A ponte do Whisper compilada para o computador (app/src/test/cpp/build-host.sh), com o modelo de verdade:
-            // ./gradlew testDebugUnitTest --tests '*WhisperHostTest' -PwhisperHost=true
-            if (project.findProperty("whisperHost") == "true") {
-                it.systemProperty("cryo.whisperHostLib", layout.buildDirectory.file("whisper-host/libcryo_whisper_host.so").get().asFile.absolutePath)
-                // O modelo que o build-host.sh baixou e conferiu (RF-VOZ-15: ele não fica mais no repositório).
-                it.systemProperty("cryo.whisperModel", layout.buildDirectory.file("whisper-host/ggml-base-q5_1.bin").get().asFile.absolutePath)
-            }
+            // (The Whisper host test switch was removed with voice input in 3.6.0.)
             it.maxHeapSize = "1536m"
         }
     }
