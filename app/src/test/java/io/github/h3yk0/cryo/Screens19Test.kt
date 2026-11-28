@@ -181,7 +181,7 @@ class Screens19Test {
         waitText("Primeiro vencimento")
         waitText("Pay in monthly parts")
         // parts stepper replaced the 3x chips
-        waitText("Preço à vista")
+        // the cash price row only shows with more than one part
         captureScreenRoboImage("screenshots/98_conta_fixa_anual.png")
     }
 
