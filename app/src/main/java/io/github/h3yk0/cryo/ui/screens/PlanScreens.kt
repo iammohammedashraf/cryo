@@ -45,6 +45,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -679,15 +680,19 @@ private fun BillsTab(l: Ledger) {
                     BillStat(Res.s(R.string.bills_total), pay.sumOf { it.payment?.amount ?: it.bill.amount }, hide, Modifier.weight(1f))
                 }
             }
-            items(open, key = { "p${it.bill.id}" }) { s ->
-                // RF-CFX-06: antes de criar um pagamento, o Cryo olha se ele já está no Extrato.
-                BillRow(s, l, hide, onPay = { onPayBill(s) }, onUndo = { onUndoBill(s) }, onSkip = { skipBillWithUndo(c, s.bill, s.ym) })
+            item(key = "pagar_lista") {
+                FlatItem {
+                    open.forEachIndexed { i, s ->
+                        // RF-CFX-06: antes de criar um pagamento, o Cryo olha se ele já está no Extrato.
+                        BillRow(s, l, hide, onPay = { onPayBill(s) }, onUndo = { onUndoBill(s) }, onSkip = { skipBillWithUndo(c, s.bill, s.ym) }, showDivider = i > 0)
+                    }
+                }
             }
             if (paid.isNotEmpty()) {
                 item(key = "pagas") {
                     Expandable(Res.s(R.string.bills_paid_group, paid.size), Modifier.padding(horizontal = 4.dp)) {
-                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            paid.forEach { s -> BillRow(s, l, hide, onPay = { onPayBill(s) }, onUndo = { onUndoBill(s) }, onSkip = null) }
+                        FlatItem {
+                            paid.forEachIndexed { i, s -> BillRow(s, l, hide, onPay = { onPayBill(s) }, onUndo = { onUndoBill(s) }, onSkip = null, showDivider = i > 0) }
                         }
                     }
                 }
@@ -700,13 +705,17 @@ private fun BillsTab(l: Ledger) {
                     installments.sumOf { it.info.debt.installmentAmount }, hide,
                 )
             }
-            items(installments.filter { !it.paid }, key = { "d${it.info.debt.id}" }) { m -> DebtInstallmentRow(m, l, hide, onPay = { payingDebt = m.info }) }
+            item(key = "dividas_lista") {
+                FlatItem {
+                    installments.filter { !it.paid }.forEachIndexed { i, m -> DebtInstallmentRow(m, l, hide, onPay = { payingDebt = m.info }, showDivider = i > 0) }
+                }
+            }
             val paidDebts = installments.filter { it.paid }
             if (paidDebts.isNotEmpty()) {
                 item(key = "dpagas") {
                     Expandable(Res.s(R.string.bills_debts_paid_group, paidDebts.size), Modifier.padding(horizontal = 4.dp)) {
-                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            paidDebts.forEach { m -> DebtInstallmentRow(m, l, hide, onPay = { payingDebt = m.info }) }
+                        FlatItem {
+                            paidDebts.forEachIndexed { i, m -> DebtInstallmentRow(m, l, hide, onPay = { payingDebt = m.info }, showDivider = i > 0) }
                         }
                     }
                 }
@@ -718,15 +727,19 @@ private fun BillsTab(l: Ledger) {
                 val got = receive.count { it.payment != null }
                 SummaryLine(Res.s(R.string.plan_receber), Res.s(R.string.plan_recebidos, got, receive.size), total, hide)
             }
-            items(receive.filter { it.payment == null }, key = { "r${it.bill.id}" }) { s ->
-                BillRow(s, l, hide, onPay = { onPayBill(s) }, onUndo = { onUndoBill(s) }, onSkip = { skipBillWithUndo(c, s.bill, s.ym) })
+            item(key = "receber_lista") {
+                FlatItem {
+                    receive.filter { it.payment == null }.forEachIndexed { i, s ->
+                        BillRow(s, l, hide, onPay = { onPayBill(s) }, onUndo = { onUndoBill(s) }, onSkip = { skipBillWithUndo(c, s.bill, s.ym) }, showDivider = i > 0)
+                    }
+                }
             }
             val received = receive.filter { it.payment != null }
             if (received.isNotEmpty()) {
                 item(key = "recebidas") {
                     Expandable(Res.s(R.string.bills_received_group, received.size), Modifier.padding(horizontal = 4.dp)) {
-                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            received.forEach { s -> BillRow(s, l, hide, onPay = { onPayBill(s) }, onUndo = { onUndoBill(s) }, onSkip = null) }
+                        FlatItem {
+                            received.forEachIndexed { i, s -> BillRow(s, l, hide, onPay = { onPayBill(s) }, onUndo = { onUndoBill(s) }, onSkip = null, showDivider = i > 0) }
                         }
                     }
                 }
@@ -919,7 +932,7 @@ private fun BillSuggestionsSheet(list: List<BillSuggestion>, l: Ledger, onOther:
 
 /** Parcela de uma dívida no mês escolhido (vem da área de Dívidas, não é uma conta fixa). */
 @Composable
-private fun DebtInstallmentRow(m: DebtMath.MonthInstallment, l: Ledger, hide: Boolean, onPay: () -> Unit) {
+private fun DebtInstallmentRow(m: DebtMath.MonthInstallment, l: Ledger, hide: Boolean, onPay: () -> Unit, showDivider: Boolean = false) {
     val nav = LocalNav.current
     val info = m.info
     val d = info.debt
@@ -930,17 +943,23 @@ private fun DebtInstallmentRow(m: DebtMath.MonthInstallment, l: Ledger, hide: Bo
         ChronoUnit.DAYS.between(l.today, m.due) <= 3 -> Res.s(R.string.bill_due, Dates.relative(m.due, l.today)) to CryoTheme.colors.warning
         else -> Res.s(R.string.plan_vence_dia, m.due.dayOfMonth) to MaterialTheme.colorScheme.onSurfaceVariant
     }
-    FlatItem(onClick = { nav.go(Routes.debt(d.id)) }) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            IconBadge(debtKindIcon(d.kind), Color(d.color))
+    // Reforma 4.4.0: linha de 60 dp; as parcelas do mês ficam num cartão só, separadas por um fio.
+    Column {
+        if (showDivider) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 60.dp)
+                .clickable(role = androidx.compose.ui.semantics.Role.Button) { nav.go(Routes.debt(d.id)) }
+                .padding(vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconBadge(debtKindIcon(d.kind), Color(d.color), 32.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(d.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(
-                    Res.s(R.string.plan_parcela, if (hide) Money.HIDDEN else Money.format(amount), m.number, info.installmentsTotal),
-                    style = MaterialTheme.typography.bodyMedium,
+                    Res.s(R.string.plan_parcela, if (hide) Money.HIDDEN else Money.format(amount), m.number, info.installmentsTotal) + " · " + status,
+                    style = MaterialTheme.typography.bodySmall, color = statusColor, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
-                Text(status, style = MaterialTheme.typography.bodySmall, color = statusColor)
             }
             Spacer(Modifier.width(8.dp))
             when {
@@ -961,7 +980,7 @@ private fun DebtInstallmentRow(m: DebtMath.MonthInstallment, l: Ledger, hide: Bo
             Text(
                 Res.s(R.string.plan_antes_desta_falta_pagar, info.installmentsPaid + 1),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 6.dp),
+                modifier = Modifier.padding(bottom = 6.dp),
             )
         }
     }
@@ -985,7 +1004,7 @@ private fun BillStat(label: String, value: Long, hide: Boolean, modifier: Modifi
 
 @Composable
 private fun SummaryLine(title: String, sub: String, total: Long, hide: Boolean) {
-    Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
             Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -995,7 +1014,7 @@ private fun SummaryLine(title: String, sub: String, total: Long, hide: Boolean) 
 }
 
 @Composable
-private fun BillRow(s: BillStatus, l: Ledger, hide: Boolean, onPay: () -> Unit, onUndo: () -> Unit, onSkip: (() -> Unit)? = null) {
+private fun BillRow(s: BillStatus, l: Ledger, hide: Boolean, onPay: () -> Unit, onUndo: () -> Unit, onSkip: (() -> Unit)? = null, showDivider: Boolean = false) {
     val nav = LocalNav.current
     val b = s.bill
     val cat = b.categoryId?.let { l.category[it] }
@@ -1009,33 +1028,34 @@ private fun BillRow(s: BillStatus, l: Ledger, hide: Boolean, onPay: () -> Unit, 
         BillState.DUE_SOON -> Res.s(if (income) R.string.bill_arrives else R.string.bill_due, Dates.relative(s.due, l.today)) to CryoTheme.colors.warning
         BillState.UPCOMING -> Res.s(if (income) R.string.bill_arrives_day else R.string.bill_due_day, s.due.dayOfMonth) to MaterialTheme.colorScheme.onSurfaceVariant
     }
-    FlatItem(onClick = { nav.go(Routes.billEdit(b.id, b.kind)) }) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            if (cat != null) IconBadge(categoryIcon(cat.icon), Color(cat.color)) else IconBadge(Icons.Rounded.EventRepeat, MaterialTheme.colorScheme.primary)
+    // RF-CFX-09/10: só quando não é a conta mensal de sempre, para não poluir a lista.
+    val freq = if (b.every > 1 || s.parts > 1) {
+        Res.s(
+            when (b.every) {
+                2 -> R.string.bill_every_2; 3 -> R.string.bill_every_3
+                6 -> R.string.bill_every_6; 12 -> R.string.bill_every_12
+                else -> R.string.bill_every_1
+            },
+        ) + (if (s.parts > 1) " · " + Res.s(R.string.bill_part_of, s.part, s.parts) else "")
+    } else null
+    // Reforma 4.4.0: linha de 60 dp (azulejo, nome, valor e estado numa linha só, ação à direita); as contas do grupo
+    // ficam num cartão só, separadas por um fio.
+    Column {
+        if (showDivider) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 60.dp)
+                .clickable(role = androidx.compose.ui.semantics.Role.Button) { nav.go(Routes.billEdit(b.id, b.kind)) }
+                .padding(vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (cat != null) IconBadge(categoryIcon(cat.icon), Color(cat.color), 32.dp) else IconBadge(Icons.Rounded.EventRepeat, MaterialTheme.colorScheme.primary, 32.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(b.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(
-                    value, style = MaterialTheme.typography.bodyMedium,
-                    color = if (income) CryoTheme.colors.income else MaterialTheme.colorScheme.onSurface,
+                    value + " · " + status + (freq?.let { " · $it" } ?: ""),
+                    style = MaterialTheme.typography.bodySmall, color = statusColor, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
-                Text(status, style = MaterialTheme.typography.bodySmall, color = statusColor)
-                // RF-CFX-09/10: só quando não é a conta mensal de sempre, para não poluir a lista.
-                if (b.every > 1 || s.parts > 1) {
-                    val freq = Res.s(
-                        when (b.every) {
-                            2 -> R.string.bill_every_2; 3 -> R.string.bill_every_3
-                            6 -> R.string.bill_every_6; 12 -> R.string.bill_every_12
-                            else -> R.string.bill_every_1
-                        },
-                    )
-                    val part = if (s.parts > 1) " · " + Res.s(R.string.bill_part_of, s.part, s.parts) else ""
-                    Text(freq + part, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                // RF-FIX-12 (1.6): pular o mês (sem lançamento nenhum), com desfazer.
-                if (onSkip != null && s.payment == null) {
-                    TextButton(onClick = onSkip, contentPadding = PaddingValues(0.dp)) { Text(Res.s(R.string.bill_skip)) }
-                }
             }
             Spacer(Modifier.width(8.dp))
             if (s.payment == null) {
@@ -1055,6 +1075,10 @@ private fun BillRow(s: BillStatus, l: Ledger, hide: Boolean, onPay: () -> Unit, 
                     Text(if (income) Res.s(R.string.plan_recebido) else Res.s(R.string.wallet_paga), color = CryoTheme.colors.income)
                 }
             }
+        }
+        // RF-FIX-12 (1.6): pular o mês (sem lançamento nenhum), com desfazer.
+        if (onSkip != null && s.payment == null) {
+            TextButton(onClick = onSkip, contentPadding = PaddingValues(0.dp)) { Text(Res.s(R.string.bill_skip)) }
         }
     }
 }
