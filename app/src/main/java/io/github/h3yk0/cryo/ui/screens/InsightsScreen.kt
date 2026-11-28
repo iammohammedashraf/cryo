@@ -139,12 +139,6 @@ fun InsightsScreen() {
                 Block("fim", Res.s(R.string.insights_previsao_fim_mes)) {
                     item(key = "fim") { if (isCurrent) MonthEndCard(end) else MonthResultCard(summary) }
                 },
-                // Personal edition: rolling three-month cash-flow planner from the same projection engine.
-                engine?.projection?.cashFlow?.takeIf { isCurrent && it.isNotEmpty() }?.let { months ->
-                    Block("plan3", "3-month cash-flow plan") {
-                        item(key = "plan3") { ThreeMonthPlanCard(months.take(3)) }
-                    }
-                },
                 // DS-PSI-02: a comparação rápida logo abaixo do mês.
                 Block("seis", Res.s(R.string.insights_ultimos_6_meses)) {
                     item(key = "seis_titulo") { SectionTitle(Res.s(R.string.insights_ultimos_6_meses)) }
@@ -214,7 +208,7 @@ private val INSIGHTS_BLOCKS = listOf(
 
 /** Rolling cash-flow planner: projected closing balance comes from the engine's P10/P50/P90 scenarios. */
 @Composable
-private fun ThreeMonthPlanCard(months: List<io.github.h3yk0.cryo.domain.engine.CashFlowMonth>) {
+internal fun ThreeMonthPlanCard(months: List<io.github.h3yk0.cryo.domain.engine.CashFlowMonth>) {
     val settings = LocalSettings.current
     val container = LocalContainer.current
     val hide = settings.hideValues
