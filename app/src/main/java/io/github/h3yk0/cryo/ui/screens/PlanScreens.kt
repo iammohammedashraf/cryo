@@ -171,7 +171,9 @@ fun PlanScreen(initialTab: Int) {
         Column(Modifier.padding(pad).fillMaxSize()) {
             PrimaryTabRow(selectedTabIndex = tab) {
                 listOf(Res.s(R.string.plan_tab_upcoming), Res.s(R.string.home_shortcut_budgets), Res.s(R.string.home_shortcut_goals), Res.s(R.string.plan_tab_commitments)).forEachIndexed { i, t ->
-                    Tab(selected = tab == i, onClick = { tab = i }, text = { Text(t, maxLines = 1) })
+                    Tab(selected = tab == i, onClick = { tab = i }) {
+                        Text(t, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 4.dp, vertical = 14.dp))
+                    }
                 }
             }
             // DS-MOV-09: a parte nova entra pelo lado do passo (para a frente ou para trás).
