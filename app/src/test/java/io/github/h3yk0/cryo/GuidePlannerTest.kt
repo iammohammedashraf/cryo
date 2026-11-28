@@ -83,7 +83,7 @@ class GuidePlannerTest {
         assertNotNull(GuidePlanner.next(base, g, day.plusDays(14), null))
 
         var h = GuidePlanner.later(GuidePlanner.later(GuideLog(), day), day)
-        h = GuidePlanner.later(GuidePlanner.seen(h, Lesson.VOICE), day)
+        h = GuidePlanner.later(GuidePlanner.seen(h, Lesson.EDIT), day)
         assertEquals(0L, h.pausedUntil)
         assertEquals(1, h.laterStreak)
     }
