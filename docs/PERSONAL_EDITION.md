@@ -110,9 +110,11 @@ A polished, English-first personal finance planner for one person, used primaril
 - Gam3ya bills share one group id (`bills.gam3yaGroup`, nullable). Migration 9 to 10 adds the column; older bills stay ungrouped. Backups export and import the group, and old backup files still import.
 - Credit used (card settings) is saved in backups (`creditUsed`) and restored on import, onboarding restore and settings restore.
 
-## 4.0.0 redesign (in progress, steps 1-2 done)
+## 4.x redesign (done through 4.4.0)
 
-Approved design system: Inter font (bundled as base64 text assets, decoded to the app cache at start), tabular numbers for money, pure black dark theme and grey light theme, one accent colour, flat cards with a thin border and no shadows, tinted 40 dp category tiles, radii 8/12/16/24/28. Expense amounts use the normal text colour; the coral colour is only for overdue and over budget. Bottom bar: four tabs and one small round add button. Wallpaper colours are off by default. Steps 3 (Home, Activity, Plan, Insights) and 4 (forms, Settings) are still to do. Calculations, features and the database are unchanged.
+Approved design system: Inter font (bundled as base64 text assets, decoded to the app cache at start), tabular numbers for money, pure black dark theme and grey light theme, one accent colour, flat cards with a thin border and no shadows, tinted 40 dp category tiles, radii 8/12/16/24/28. Expense amounts use the normal text colour; the coral colour is only for overdue and over budget. Bottom bar: four tabs and one small round add button. Wallpaper colours are off by default. Calculations, features and the database are unchanged.
+
+Done after the theme and shared components (4.0.0 to 4.3.0): flat nav bar with the small add button, flat Home header, plain Home month card, neutral expense amounts in lists, Home, the Activity summary, Insights lines and the entry form, and one card per day with day totals in Activity. Done in 4.4.0: grey expense bars in the six-month chart, plain month-end card in Insights, 60 dp rows (tile, title, one-line summary, action on the right) in Plan and Insights with one card per section and hairline dividers, a thin accent marker under the selected tab, debt amount fields and adjustment rows without red, and neutral icon tiles in Settings. Still open: on-device review by the owner and the remaining forms polish.
 
 ## Upstream implementation audit
 
