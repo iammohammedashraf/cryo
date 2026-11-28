@@ -292,7 +292,7 @@ private fun MonthCard(l: Ledger, income: Long, expense: Long, end: io.github.h3y
             .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
             .padding(horizontal = CardPadding, vertical = 16.dp),
     ) {
-        androidx.compose.runtime.CompositionLocalProvider(LocalContentColor provides tone.onContainer) {
+        androidx.compose.runtime.CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     Dates.monthName(l.today.ym()), style = MaterialTheme.typography.titleMedium,
