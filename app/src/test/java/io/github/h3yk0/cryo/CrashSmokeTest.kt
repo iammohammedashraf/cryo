@@ -60,7 +60,7 @@ import io.github.h3yk0.cryo.ui.screens.RecurringScreen
 import io.github.h3yk0.cryo.ui.screens.SettingsScreen
 import io.github.h3yk0.cryo.ui.screens.TourScreen
 import io.github.h3yk0.cryo.ui.screens.TransactionsScreen
-import io.github.h3yk0.cryo.ui.screens.VoiceSettingsScreen
+// voice settings removed in 3.6.0
 import io.github.h3yk0.cryo.ui.screens.WalletArchiveScreen
 import io.github.h3yk0.cryo.ui.screens.WalletScreen
 import io.github.h3yk0.cryo.ui.theme.CryoTheme
