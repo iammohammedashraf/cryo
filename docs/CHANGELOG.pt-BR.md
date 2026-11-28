@@ -2,6 +2,16 @@
 
 [English](../CHANGELOG.md) · **Português**
 
+## 3.6.0 — Correções da revisão, voz removida
+
+- Corrigido: esvaziar a lixeira realmente esvazia, e restaurar da lixeira nunca sobrescreve um item existente.
+- Corrigido: o crédito usado do cartão ignora pagamentos e estornos com data futura.
+- Corrigido: o valor do alerta inclui a taxa, e os alertas de orçamento usam o mesmo valor.
+- Corrigido: importar um backup com árvore de categorias quebrada (ciclos, pais ausentes) agora é corrigido sem travar.
+- Corrigido: criar uma Gam3ya salva todas as parcelas de uma vez, ou nenhuma. As parcelas passam a ter um grupo em comum (banco versão 10, migração segura dos dados existentes).
+- Corrigido: o crédito usado agora entra no backup e volta com ele.
+- Removido: a entrada por voz por completo (tela de escuta, ação de voz nos alertas, entrada de voz do widget, permissão de microfone, consulta ao serviço de fala, código nativo de fala no build). Digitar uma frase continua funcionando.
+
 ## 3.5.0 — Seletores mais limpos
 
 - Seletor de categorias: as categorias pai ficam fechadas, com uma setinha. Toque para ver as subcategorias.
