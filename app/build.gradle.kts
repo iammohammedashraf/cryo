@@ -21,7 +21,7 @@ android {
         minSdk = 26
         targetSdk = 36
                 versionCode = 17
-        versionName = "3.0.0"
+                versionName = "3.1.0"
 
         // RF-VOZ-01: o Whisper de verdade só no ARM de 64 bits; nos outros, uma biblioteca "vazia" (plano B), para o
         // APK continuar instalando em todo celular.
