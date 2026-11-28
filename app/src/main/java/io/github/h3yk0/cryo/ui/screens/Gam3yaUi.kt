@@ -41,6 +41,9 @@ fun Gam3yaRow(l: Ledger) {
         var months by rememberSaveable { mutableStateOf("10") }
         var turn by rememberSaveable { mutableStateOf("1") }
         var day by rememberSaveable { mutableStateOf(l.today.dayOfMonth.coerceAtMost(28).toString()) }
+        var paid by rememberSaveable { mutableStateOf("0") }
+        var pickStart by rememberSaveable { mutableStateOf(false) }
+        var startDate by androidx.compose.runtime.remember { mutableStateOf(l.today) }
         val m = months.toIntOrNull() ?: 0
         val t = turn.toIntOrNull() ?: 0
         val d = (day.toIntOrNull() ?: 1).coerceIn(1, 28)
