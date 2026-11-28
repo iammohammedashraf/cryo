@@ -68,6 +68,20 @@ fun TrashRow() {
     if (open) TrashSheet { open = false }
 }
 
+/** Set by the navigation host: opens the new-account editor. Null in isolated previews and tests. */
+val LocalAddAccount = androidx.compose.runtime.staticCompositionLocalOf<(() -> Unit)?> { null }
+
+/** A visible "Add account" button, shown under every account chip list so an account can be created from there. */
+@Composable
+fun AddAccountLink() {
+    val go = LocalAddAccount.current ?: return
+    androidx.compose.material3.TextButton(onClick = go) {
+        androidx.compose.material3.Icon(Icons.Rounded.Add, null, Modifier.size(18.dp))
+        androidx.compose.foundation.layout.Spacer(Modifier.width(6.dp))
+        androidx.compose.material3.Text("Add account")
+    }
+}
+
 /** Personal edition: a way to add an account from Settings, in case the Home block is hidden. */
 @Composable
 fun AddAccountRow() {
