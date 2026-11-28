@@ -661,6 +661,13 @@ fun CategoriesScreen() {
                             Text(if (n > 0) Res.p(R.plurals.category_keywords, n, n) else Res.s(R.string.settings_sem_palavras_chave))
                         },
                         leadingContent = { IconBadge(categoryIcon(cat.icon), Color(cat.color)) },
+                        trailingContent = {
+                            val sib = categorySiblings(l, cat); val ix = sib.indexOfFirst { it.id == cat.id }
+                            val c = LocalContainer.current
+                            ReorderArrows(ix > 0, ix in 0 until sib.size - 1,
+                                { c.launch { reorderedCategories(l, cat, true).forEach { c.repo.saveCategory(it) } } },
+                                { c.launch { reorderedCategories(l, cat, false).forEach { c.repo.saveCategory(it) } } })
+                        },
                         modifier = Modifier.padding(start = if (isChild) 32.dp else 0.dp).clickable { nav.go(Routes.categoryEdit(cat.id, kind)) },
                     )
                     HorizontalDivider(Modifier.padding(start = 72.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
