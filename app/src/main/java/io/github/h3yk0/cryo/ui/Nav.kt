@@ -333,7 +333,7 @@ fun CryoRoot(openOnStart: String?) {
     val fabLift by androidx.compose.animation.core.animateDpAsState(snackHeight, tween(Motion.SHORT), label = "fabLift")
 
     androidx.compose.runtime.CompositionLocalProvider(
-        LocalNav provides navigator,
+        LocalNav provides navigator, io.github.h3yk0.cryo.ui.screens.LocalAddAccount provides { navigator.go(Routes.accountEdit()) },
         io.github.h3yk0.cryo.ui.components.LocalTabSwipe provides swipe,
         io.github.h3yk0.cryo.ui.components.LocalGuideSpots provides guideSpots,
         io.github.h3yk0.cryo.ui.components.LocalFabLift provides fabLift,
