@@ -2,6 +2,11 @@
 
 **English** · [Português](docs/CHANGELOG.pt-BR.md)
 
+## 3.2.0 — Card screen
+
+- Each installment row on a card shows "Installment N of M, purchase total X". Tap it to see all installments of that purchase and edit any of them.
+- Credit used is now your choice: count all installments (as before) or only installments dated today or earlier, plus a manual add or subtract per card. Tap "Credit used" on the card screen. Saved on the phone, not in backups.
+
 ## 3.1.0 — Categories, time and bill fields
 
 - Categories now match your Cashew list (names, icons, colors, sub-categories).
