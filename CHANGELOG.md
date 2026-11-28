@@ -2,6 +2,12 @@
 
 **English** · [Português](docs/CHANGELOG.pt-BR.md)
 
+## 2.2.0 — Pending badges and a cleaner debt delete
+
+- **Pending badge** on future-dated income and expenses: tap it to mark the entry as paid or collected. It then counts in your balance from today. Until then it stays out of the balance.
+- **Deleting a debt** now also removes its future installments, so nothing is left behind in Upcoming.
+- Sub-category parent choices are limited to the same kind (expense or income).
+
 ## 2.1.0 — Koshari: extra fees, balance correction and Gam3ya
 
 - **Extra fees**: a tick box under the amount on a new transaction adds a fee to an expense, takes it off an income, or saves it as a separate expense for a transfer.
