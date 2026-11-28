@@ -140,7 +140,7 @@ class StoreAssetsTest {
                     androidx.compose.foundation.Image(painterResource(R.drawable.ic_cryo_mark), null, modifier = Modifier.size(width = 150.dp, height = 168.dp))
                     Spacer(Modifier.width(48.dp))
                     Column {
-                        Text("Cryo", color = Color.White, fontSize = 104.sp, fontWeight = FontWeight.Bold, lineHeight = 108.sp)
+                        Text("Koshari", color = Color.White, fontSize = 104.sp, fontWeight = FontWeight.Bold, lineHeight = 108.sp)
                         Text(tagline, color = Color.White, fontSize = 36.sp, fontWeight = FontWeight.Medium)
                         Spacer(Modifier.height(18.dp))
                         Text(sub, color = Color.White.copy(alpha = 0.85f), fontSize = 24.sp)
