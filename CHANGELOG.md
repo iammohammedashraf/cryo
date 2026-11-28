@@ -2,6 +2,12 @@
 
 **English** · [Português](docs/CHANGELOG.pt-BR.md)
 
+## 3.5.0 — Tidier pickers
+
+- Category picker: parent categories are collapsed, with a small arrow. Tap one to show its sub-categories.
+- Welcome cards are back on first start.
+- Settings: removed the empty Voice card, the Trash row now matches the other rows, and there is an Add account row under Entries.
+
 ## 3.4.0 — New look
 
 - Rounded, tinted icon tiles for categories, accounts and cards.
