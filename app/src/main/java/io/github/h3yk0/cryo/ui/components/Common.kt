@@ -406,7 +406,7 @@ fun TxLeadingBadge(t: Tx, l: Ledger, size: Dp = 40.dp) {
 @Composable
 fun TxRow(
     t: Tx, l: Ledger, onClick: () -> Unit, modifier: Modifier = Modifier, showDate: Boolean = false,
-    showSource: Boolean = true, balanceAfter: Long? = null,
+    showSource: Boolean = true, balanceAfter: Long? = null, onLongClick: (() -> Unit)? = null, selected: Boolean = false,
 ) {
     val signed = txSignedAmount(t)
     val future = t.date.isAfter(l.today)
