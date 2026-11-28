@@ -2,6 +2,10 @@
 
 [English](../CHANGELOG.md) · **Português**
 
+## 2.3.0 — Lixeira
+
+- Lixeira em Ajustes: lançamentos e dívidas apagados ficam lá para você restaurar. Escolha por quanto tempo ficam (7, 14, 30 dias ou nunca), apague de vez ou esvazie.
+
 ## 2.2.0 — Selo de pendente e exclusão de dívida mais limpa
 
 - Selo Pendente em lançamentos futuros: toque para marcar como pago ou recebido. A exclusão de uma dívida também remove as parcelas futuras.
