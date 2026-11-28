@@ -136,6 +136,8 @@ class TxDraft(
             ?: java.time.LocalTime.now().withSecond(0).withNano(0),
     )
     var timeTouched by mutableStateOf(false)
+    /** Personal edition: installments already paid before the app (no transactions are made for them). */
+    var paidBefore by mutableIntStateOf(0)
 
     val isEditing get() = original != null
 
