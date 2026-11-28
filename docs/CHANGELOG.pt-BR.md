@@ -2,6 +2,10 @@
 
 [English](../CHANGELOG.md) · **Português**
 
+## 2.1.0 — Koshari: taxas extras, correção de saldo e Gam3ya
+
+- Taxas extras, correção de saldo, Gam3ya, subcategorias e campo de cor em hexadecimal. A entrada por voz foi removida. O app agora se chama Koshari.
+
 ## 1.7 — widget na tela inicial, bloqueio do seu jeito, arrastar entre as abas e telas que você organiza
 
 **Bloqueio e privacidade** (pedido de quem usa, issues #6 e #7)
