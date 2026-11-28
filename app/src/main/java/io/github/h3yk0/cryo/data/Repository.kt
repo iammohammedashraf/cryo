@@ -262,6 +262,7 @@ class FinanceRepository(private val db: CryoDatabase, scope: CoroutineScope) {
         var firstTx: Tx? = null
         db.withTransaction {
             parts.forEachIndexed { i, v ->
+                if (i < skip) return@forEachIndexed
                 val t = base.copy(
                     id = 0, amount = v, date = base.date.plusMonths(i.toLong()), cardId = card.id, accountId = null,
                     invoiceYm = first.plusMonths(i.toLong()).key(), installmentGroup = group,
