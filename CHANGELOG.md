@@ -2,6 +2,14 @@
 
 **English** · [Português](docs/CHANGELOG.pt-BR.md)
 
+## 3.0.0 — Shortcuts, Features and multi-select
+
+- **Home shortcuts are yours to edit.** Tap More at the end of the row, then Edit shortcuts to remove, add and reorder. Shopping is off by default. Loans and Gam3ya are on.
+- **Features** sheet (More on Home): every screen in one list.
+- **Multi-select** in All Transactions and in a category list: long press a row, tap more rows, then Select all, Mark paid or Delete (goes to the trash, with Undo).
+- New **Pending** and **Paid** filters in All Transactions.
+- Includes the 2.3.0 trash bin.
+
 ## 2.3.0 — Trash
 
 - **Trash** in Settings: deleted entries and debts wait there so you can bring them back. Choose how long they stay (7, 14 or 30 days, or never), delete one forever, or empty the trash.
