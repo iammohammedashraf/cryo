@@ -72,6 +72,7 @@ fun AddAccountRow() {
         Icons.Rounded.AccountBalance, "Add account",
         "Create a new account to log entries on",
     ) { nav.go(io.github.h3yk0.cryo.ui.Routes.accountEdit()) }
+}
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
