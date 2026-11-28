@@ -57,13 +57,21 @@ object TrashPrefs {
 @Composable
 fun TrashRow() {
     var open by rememberSaveable { mutableStateOf(false) }
-    ListItem(
-        headlineContent = { Text("Trash") },
-        supportingContent = { Text("Deleted entries and debts wait here so you can bring them back") },
-        modifier = Modifier.clickable { open = true },
-    )
+    SettingLink(
+        Icons.Rounded.Delete, "Trash",
+        "Deleted entries and debts wait here so you can bring them back",
+    ) { open = true }
     if (open) TrashSheet { open = false }
 }
+
+/** Personal edition: a way to add an account from Settings, in case the Home block is hidden. */
+@Composable
+fun AddAccountRow() {
+    val nav = io.github.h3yk0.cryo.ui.LocalNav.current
+    SettingLink(
+        Icons.Rounded.AccountBalance, "Add account",
+        "Create a new account to log entries on",
+    ) { nav.go(io.github.h3yk0.cryo.ui.Routes.accountEdit()) }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
