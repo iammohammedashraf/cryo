@@ -248,7 +248,7 @@ class FinanceRepository(private val db: CryoDatabase, scope: CoroutineScope) {
     suspend fun saveTx(tx: Tx): Long = dao.putTx(tx)
 
     /** Compra no cartão, opcionalmente parcelada: cria uma movimentação por parcela, cada uma na sua fatura. */
-    suspend fun saveCardPurchase(base: Tx, card: CreditCard, installments: Int, firstInvoice: YearMonth? = null): Tx {
+    suspend fun saveCardPurchase(base: Tx, card: CreditCard, installments: Int, firstInvoice: YearMonth? = null, skipPaid: Int = 0): Tx {
         // RF-CAR-10: a primeira fatura pode vir escolhida pela pessoa; as parcelas seguem dela em diante.
         val first = firstInvoice ?: CardMath.invoiceFor(card, base.date)
         if (installments <= 1) {
