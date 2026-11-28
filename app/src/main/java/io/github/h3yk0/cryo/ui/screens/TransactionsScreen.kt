@@ -128,7 +128,7 @@ fun TransactionsScreen(categoryFilter: Long?, initialMonth: Int? = null, onlyOut
 
     // RF-EXT-07: com a busca aberta, o período é o que a pessoa escolheu (tudo, o mês ou o ano do seletor).
     var scope by rememberSaveable { mutableStateOf(SearchScope.ALL) }
-    val txs = remember(l, ymKey, filter, query, category, searching, scope, source) {
+    val txs = remember(l, ymKey, filter, query, category, searching, scope, source, status) {
         val base = if (searching) TxSearch.inScope(l.s.txs, scope, ym) else l.monthTxs(ym)
         base.filter { t ->
             val okType = when (filter) {
