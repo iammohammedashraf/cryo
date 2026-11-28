@@ -781,7 +781,8 @@ fun CardDetailScreen(id: Long) {
     val inv = l.invoice(card, ym)
     val st = inv.status(l.today)
     var paying by rememberSaveable { mutableStateOf(false) }
-    var adjusting by rememberSaveable { mutableStateOf(false) }
+        var adjusting by rememberSaveable { mutableStateOf(false) }
+    var openPurchase by androidx.compose.runtime.remember { mutableStateOf<io.github.h3yk0.cryo.data.db.Tx?>(null) }
 
     Scaffold(
         topBar = {
