@@ -271,7 +271,7 @@ object Alerts {
         val pi = if (act == AlertAction.LOG || act == AlertAction.OPEN) {
             val open = Intent(ctx, MainActivity::class.java)
                 .setAction("${ctx.packageName}.alert.${act.name}.$id")
-                .putExtra(Reminders.EXTRA_OPEN, if (act == AlertAction.LOG) "voice" else a.open)
+                .putExtra(Reminders.EXTRA_OPEN, if (act == AlertAction.LOG) "entry" else a.open)
                 .putExtra(EXTRA_KIND, a.kind.name)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             PendingIntent.getActivity(ctx, id + 10 + act.ordinal, open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
