@@ -22,7 +22,8 @@ object Gam3ya {
 
     fun bills(name: String, monthly: Long, months: Int, turn: Int, startYm: Int, dueDay: Int, paid: Int = 0): List<Bill> {
         val turnYm = addMonths(startYm, turn - 1)
-        return listOf(
+        // [paid] months were paid before the app: no transaction is made, the bill just starts after them.
+        return listOfNotNull(
             Bill(name = name, amount = monthly, dueDay = dueDay, kind = CategoryKind.EXPENSE, startYm = startYm, endYm = addMonths(startYm, months - 1)),
             Bill(name = "$name payout", amount = payout(monthly, months), dueDay = dueDay, kind = CategoryKind.INCOME, startYm = turnYm, endYm = turnYm),
         )
