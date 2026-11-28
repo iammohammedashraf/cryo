@@ -8,12 +8,7 @@
     <!-- RF-AVI-10: o modo compras "ao vivo" (Android 16+). Permissão comum: não pergunta nada à pessoa e não tem relação com rede. -->
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
 
-    <!-- Android 11+: para achar o reconhecedor de voz do celular (plano B, só no aparelho). -->
-    <queries>
-        <intent>
-            <action android:name="android.speech.RecognitionService" />
-        </intent>
-    </queries>
+    <!-- No speech recognizer lookup: the app has no voice input (removed in 3.6.0). -->
 
     <application
         android:name=".CryoApp"
