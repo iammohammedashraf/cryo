@@ -194,47 +194,40 @@ fun FlatItem(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, faded
 /** Um atalho do Início. */
 data class ShortcutItem(val label: String, val icon: ImageVector, val onClick: () -> Unit)
 
-/** DS-COMP-15: fila de atalhos redondos, com rolagem para o lado. */
+/** Koshari 5.0: fila de atalhos de largura igual (sem rolagem para o lado); cada um é um quadrado arredondado com o nome embaixo. */
 @Composable
 fun Shortcuts(items: List<ShortcutItem>, modifier: Modifier = Modifier) {
-    LazyRow(
-        // RF-GES-03: a fileira rola para o lado; o arrasto entre abas não começa nela.
-        modifier.fillMaxWidth().noTabSwipe(),
-        contentPadding = PaddingValues(horizontal = SectionPadding - 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    Row(
+        modifier.fillMaxWidth().padding(horizontal = SectionPadding),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        // Pela posição, não pelo rótulo: duas traduções iguais derrubariam o Início ("chave repetida").
-        items(items.size, key = { it }) { Shortcut(items[it]) }
+        items.forEach { item -> Box(Modifier.weight(1f)) { Shortcut(item) } }
     }
 }
 
-/** Um atalho: círculo de 64 dp com o ícone na cor do Cryo e o nome embaixo. O toque inteiro (círculo e nome) é um botão. */
+/** Um atalho: quadrado de 44 dp com o ícone na cor do Cryo e o nome embaixo. O toque inteiro (quadrado e nome) é um botão. */
 @Composable
 fun Shortcut(item: ShortcutItem) {
-    // DS-MOV-08: o círculo encolhe de leve enquanto o dedo está nele.
     val interaction = remember { MutableInteractionSource() }
     val haptics = rememberHaptics()
     Column(
-        Modifier.width(80.dp).clip(MaterialTheme.shapes.medium)
+        Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium)
             .clickable(interactionSource = interaction, indication = androidx.compose.material3.ripple(), onClick = { haptics.tap(); item.onClick() })
-            .semantics { role = Role.Button }
-            .padding(vertical = 4.dp),
+            .semantics { role = Role.Button },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // DS-PROF-04: círculo com volume (luz em cima, fio de luz e sombra suave).
         Box(
-            Modifier.pressScale(interaction).size(64.dp).raised(CircleShape, CryoTheme.depth.card),
+            Modifier.pressScale(interaction).fillMaxWidth().height(44.dp)
+                .clip(RoundedCornerShape(14.dp)).background(CryoTheme.depth.card),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(item.icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
+            Icon(item.icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
         }
-        Spacer(Modifier.height(8.dp))
-        // RF-ALC-04: rótulo curto embaixo do ícone; com a fonte muito grande ele cresce até 1,3x (senão quebraria no meio
-        // da palavra). O leitor de tela continua lendo o nome inteiro.
+        Spacer(Modifier.height(6.dp))
         CappedFontScale {
             Text(
                 item.label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center,
-                maxLines = 2, overflow = TextOverflow.Ellipsis,
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
     }
