@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -152,7 +153,7 @@ fun InsightsScreen() {
                             MonthBarsChart(bars)
                             Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                                 LegendDot(CryoTheme.colors.income); Text(Res.s(R.string.insights_entradas), style = MaterialTheme.typography.labelMedium)
-                                LegendDot(CryoTheme.colors.expense); Text(Res.s(R.string.insights_saidas), style = MaterialTheme.typography.labelMedium)
+                                LegendDot(MaterialTheme.colorScheme.onSurfaceVariant); Text(Res.s(R.string.insights_saidas), style = MaterialTheme.typography.labelMedium)
                             }
                         }
                     }
@@ -329,57 +330,53 @@ private fun HeatBlock(l: io.github.h3yk0.cryo.domain.Ledger, ym: java.time.YearM
 }
 
 /**
- * RF-PRV-10 e RF-ANA-07: o fim do mês real, na cor do resultado (DS-TOM: menta quando sobra, rosa quando falta). O número,
- * a frase de quanto dá por dia, Renda × Despesas em duas barras e "Como cheguei nesse número" fechado com setinha (DS-EXP).
- * ERR-056: o número de cima é sempre a soma das linhas de baixo (e o mesmo do Início).
+ * RF-PRV-10 e RF-ANA-07: o fim do mês real. Reforma 4.4.0: cartão plano (sem o fundo menta/rosa); o número e o total
+ * guardam o tom do resultado, a barra de despesas é cinza e as linhas de saída ficam na cor normal do texto. ERR-056:
+ * o número de cima é sempre a soma das linhas de baixo (e o mesmo do Início).
  */
 @Composable
 private fun MonthEndCard(end: MonthEnd) {
     val hide = LocalSettings.current.hideValues
     val tone = if (end.total >= 0) CryoTheme.tones.good else CryoTheme.tones.alert
-    Column(
-        Modifier.fillMaxWidth().padding(vertical = 5.dp)
-            .depthCard(shape = MaterialTheme.shapes.large, color = tone.container)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-    ) {
-        CompositionLocalProvider(LocalContentColor provides tone.onContainer) {
-            Text(Res.s(R.string.insights_previsao_fim_mes), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-            Row(verticalAlignment = Alignment.Bottom) {
-                MoneyText(end.total, signed = true, style = MaterialTheme.typography.headlineMedium, color = tone.accent)
-                Text(
-                    if (end.total >= 0) Res.s(R.string.insights_devem_sobrar) else Res.s(R.string.insights_devem_faltar),
-                    style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 4.dp),
-                )
-            }
+    FlatItem {
+        Text(Res.s(R.string.insights_previsao_fim_mes), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+        Row(verticalAlignment = Alignment.Bottom) {
+            MoneyText(end.total, signed = true, style = MaterialTheme.typography.headlineMedium, color = tone.accent)
             Text(
-                when {
-                    end.total > 0 -> Res.s(R.string.home_month_left, money(end.total, hide), money(end.perDay, hide))
-                    end.total < 0 -> Res.s(R.string.home_month_short, money(-end.total, hide))
-                    else -> Res.s(R.string.home_month_even)
-                },
-                style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 2.dp),
+                if (end.total >= 0) Res.s(R.string.insights_devem_sobrar) else Res.s(R.string.insights_devem_faltar),
+                style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 4.dp),
             )
-            Spacer(Modifier.height(14.dp))
-            val top = maxOf(end.income, end.expenses).coerceAtLeast(1)
-            EndBar(Res.s(R.string.insights_end_income), end.income, top, CryoTheme.colors.income)
-            Spacer(Modifier.height(10.dp))
-            EndBar(Res.s(R.string.insights_end_expenses), end.expenses, top, CryoTheme.colors.expense)
-            Spacer(Modifier.height(6.dp))
-            Expandable(Res.s(R.string.insights_como_cheguei_nesse_numero)) {
-                Text(
-                    Res.s(R.string.insights_end_note), style = MaterialTheme.typography.bodySmall,
-                    color = LocalContentColor.current.copy(alpha = 0.8f), modifier = Modifier.padding(bottom = 6.dp),
+        }
+        Text(
+            when {
+                end.total > 0 -> Res.s(R.string.home_month_left, money(end.total, hide), money(end.perDay, hide))
+                end.total < 0 -> Res.s(R.string.home_month_short, money(-end.total, hide))
+                else -> Res.s(R.string.home_month_even)
+            },
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 2.dp),
+        )
+        Spacer(Modifier.height(14.dp))
+        val top = maxOf(end.income, end.expenses).coerceAtLeast(1)
+        EndBar(Res.s(R.string.insights_end_income), end.income, top, CryoTheme.colors.income)
+        Spacer(Modifier.height(10.dp))
+        EndBar(Res.s(R.string.insights_end_expenses), end.expenses, top, MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(6.dp))
+        Expandable(Res.s(R.string.insights_como_cheguei_nesse_numero)) {
+            Text(
+                Res.s(R.string.insights_end_note), style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 6.dp),
+            )
+            for (item in end.items) {
+                Line(
+                    endLineLabel(item.line), item.amount,
+                    if (item.amount >= 0) CryoTheme.colors.income else MaterialTheme.colorScheme.onSurface,
+                    detail = pendingText(item, hide),
                 )
-                for (item in end.items) {
-                    Line(
-                        endLineLabel(item.line), item.amount,
-                        if (item.amount >= 0) CryoTheme.colors.income else CryoTheme.colors.expense,
-                        detail = pendingText(item, hide),
-                    )
-                }
-                HorizontalDivider(Modifier.padding(vertical = 6.dp), color = LocalContentColor.current.copy(alpha = 0.2f))
-                Line(Res.s(R.string.month_end), end.total, tone.accent, bold = true)
             }
+            HorizontalDivider(Modifier.padding(vertical = 6.dp), color = MaterialTheme.colorScheme.outlineVariant)
+            Line(Res.s(R.string.month_end), end.total, tone.accent, bold = true)
         }
     }
 }
@@ -570,10 +567,17 @@ private fun CategoriesBlock(cats: List<io.github.h3yk0.cryo.domain.CategoryTotal
             }
         }
         Spacer(Modifier.height(12.dp))
-        cats.take(TOP_CATEGORIES).forEach { CategoryLine(it, total, onOpen) }
+        val shown = cats.take(TOP_CATEGORIES)
+        shown.forEachIndexed { i, ct ->
+            if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            CategoryLine(ct, total, onOpen)
+        }
         if (cats.size > TOP_CATEGORIES) {
             Expandable(Res.s(R.string.insights_cats_all), Modifier.padding(top = 4.dp)) {
-                cats.drop(TOP_CATEGORIES).forEach { CategoryLine(it, total, onOpen) }
+                cats.drop(TOP_CATEGORIES).forEachIndexed { i, ct ->
+                    if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    CategoryLine(ct, total, onOpen)
+                }
             }
         }
     }
@@ -584,8 +588,9 @@ private const val TOP_CATEGORIES = 4
 @Composable
 private fun CategoryLine(ct: io.github.h3yk0.cryo.domain.CategoryTotal, total: Long, onOpen: (Long) -> Unit) {
     val cat = ct.category
+    // Reforma 4.4.0: linha de 60 dp (azulejo, nome, porcentagem e valor à direita).
     Row(
-        Modifier.fillMaxWidth().clickable(enabled = cat != null) { cat?.let { onOpen(it.id) } }.padding(vertical = 8.dp),
+        Modifier.fillMaxWidth().heightIn(min = 60.dp).clickable(enabled = cat != null) { cat?.let { onOpen(it.id) } }.padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (cat != null) IconBadge(categoryIcon(cat.icon), Color(cat.color), 32.dp)
