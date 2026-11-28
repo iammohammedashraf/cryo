@@ -41,7 +41,7 @@ class PrdConformanceTest {
         val manifest = File(app, "src/main/AndroidManifest.xml").readText()
         val declared = Regex("""<uses-permission[^>]*android:name="([^"]+)"""").findAll(manifest).map { it.groupValues[1] }.toSet()
         assertEquals(
-            setOf("android.permission.POST_NOTIFICATIONS", "android.permission.USE_BIOMETRIC", "android.permission.RECORD_AUDIO", "android.permission.POST_PROMOTED_NOTIFICATIONS"),
+            setOf("android.permission.POST_NOTIFICATIONS", "android.permission.USE_BIOMETRIC", "android.permission.POST_PROMOTED_NOTIFICATIONS"),
             declared,
         )
         assertTrue("O app não pode ter permissão de internet", !manifest.contains("android.permission.INTERNET"))
