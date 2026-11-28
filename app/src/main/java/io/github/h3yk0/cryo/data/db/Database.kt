@@ -114,6 +114,14 @@ interface CryoDao {
     @Query("UPDATE transactions SET debtId = NULL WHERE debtId = :id") suspend fun unlinkDebt(id: Long)
     /** Future installments of the debt have not happened yet: they go with it. */
     @Query("DELETE FROM transactions WHERE debtId = :id AND date > :today") suspend fun deleteFutureDebtTxs(id: Long, today: LocalDate)
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun putTrash(t: TrashItem): Long
+    @Query("SELECT * FROM trash ORDER BY deletedAt DESC, id DESC") suspend fun trashOnce(): List<TrashItem>
+    @Query("DELETE FROM trash WHERE id = :id") suspend fun deleteTrash(id: Long)
+    @Query("DELETE FROM trash WHERE kind = 'TX' AND ref = :ref") suspend fun deleteTrashRef(ref: String)
+    @Query("DELETE FROM trash") suspend fun clearTrash()
+    @Query("DELETE FROM trash WHERE deletedAt < :before") suspend fun purgeTrash(before: Long)
+    @Query("SELECT * FROM debt_adjustments WHERE debtId = :id") suspend fun adjustmentsOnceOf(id: Long): List<DebtAdjustment>
+    @Query("SELECT * FROM transactions WHERE debtId = :id") suspend fun txsOnceOfDebt(id: Long): List<Tx>
     @Query("DELETE FROM budget_adjustments WHERE moveGroup = :group") suspend fun deleteBudgetMove(group: String)
     @Query("DELETE FROM budget_adjustments WHERE id = :id") suspend fun deleteBudgetAdjustment(id: Long)
     @Query("DELETE FROM budget_adjustments WHERE categoryId = :id") suspend fun deleteBudgetAdjustmentsOf(id: Long)
