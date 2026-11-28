@@ -237,6 +237,14 @@ private fun FlatCategoryGrid(categories: List<Category>, selectedId: Long?, onSe
                             )
                         }
                         IconBadge(categoryIcon(c.icon), Color(c.color), size = 44.dp)
+                        val expanded = marks[c.id]
+                        if (expanded != null) {
+                            Icon(
+                                if (expanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown, null,
+                                Modifier.align(Alignment.BottomEnd).size(16.dp).clip(CircleShape)
+                                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                            )
+                        }
                     }
                     Spacer(Modifier.height(4.dp))
                     Text(
