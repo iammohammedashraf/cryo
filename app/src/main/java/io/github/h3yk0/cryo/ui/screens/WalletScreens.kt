@@ -911,7 +911,7 @@ fun CardDetailScreen(id: Long) {
     if (paying) {
         MoneyActionSheet(
             title = Res.s(R.string.wallet_pagar_fatura), subtitle = Res.s(R.string.wallet_fatura, Dates.monthInSentence(ym), card.name),
-            initialAmount = (inv.total - inv.paid).coerceAtLeast(0), l = l, accountLabel = Res.s(R.string.wallet_pagar_com_conta),
+            initialAmount = payPreset ?: (inv.total - inv.paid).coerceAtLeast(0), l = l, accountLabel = Res.s(R.string.wallet_pagar_com_conta),
             initialAccount = card.payAccountId ?: LocalSettings.current.defaultAccountId, confirmLabel = Res.s(R.string.wallet_confirmar_pagamento),
             onDismiss = { paying = false },
             onConfirm = { amount, acc, date ->
