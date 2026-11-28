@@ -400,7 +400,7 @@ private fun ReceivableCreateSheet(ledger: Ledger, onDismiss: () -> Unit) {
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
             )
             Spacer(Modifier.height(12.dp))
-            AmountField(amount, { amount = it }, label = "Amount lent", color = CryoTheme.colors.expense)
+            AmountField(amount, { amount = it }, label = "Amount lent")
             FieldLabel("Paid from account")
             AccountChips(ledger.activeAccounts, accountId, { accountId = it })
             FieldLabel("Date lent")
@@ -462,7 +462,7 @@ private fun ReceivableMoneySheet(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(16.dp))
-            AmountField(amount, { amount = it }, label = if (lendMore) "Additional amount lent" else "Amount collected", color = if (lendMore) CryoTheme.colors.expense else CryoTheme.colors.income)
+            AmountField(amount, { amount = it }, label = if (lendMore) "Additional amount lent" else "Amount collected", color = if (lendMore) MaterialTheme.colorScheme.onSurface else CryoTheme.colors.income)
             FieldLabel(if (lendMore) "Paid from account" else "Received into account")
             AccountChips(ledger.activeAccounts, accountId, { accountId = it })
             FieldLabel("Date")
@@ -910,7 +910,7 @@ private fun AdjustmentRow(a: DebtAdjustment, hide: Boolean, today: LocalDate, on
     val up = a.amount > 0
     val title = a.note.ifBlank { if (up) Res.s(R.string.debt_juros_encargos) else Res.s(R.string.debt_desconto) }
     Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-        IconBadge(if (up) Icons.AutoMirrored.Rounded.TrendingUp else Icons.AutoMirrored.Rounded.TrendingDown, if (up) CryoTheme.colors.expense else CryoTheme.colors.income)
+        IconBadge(if (up) Icons.AutoMirrored.Rounded.TrendingUp else Icons.AutoMirrored.Rounded.TrendingDown, if (up) MaterialTheme.colorScheme.onSurfaceVariant else CryoTheme.colors.income)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -923,7 +923,7 @@ private fun AdjustmentRow(a: DebtAdjustment, hide: Boolean, today: LocalDate, on
         Spacer(Modifier.width(8.dp))
         Text(
             if (hide) Money.HIDDEN else (if (up) "+ " else "− ") + Money.format(kotlin.math.abs(a.amount)),
-            style = MaterialTheme.typography.titleSmall, color = if (up) CryoTheme.colors.expense else CryoTheme.colors.income,
+            style = MaterialTheme.typography.titleSmall, color = if (up) MaterialTheme.colorScheme.onSurface else CryoTheme.colors.income,
         )
         IconButton(onClick = { ask = true }) { Icon(Icons.Rounded.Close, Res.s(R.string.debt_remover_ajuste_2, title)) }
     }
@@ -984,7 +984,7 @@ fun DebtPaySheet(info: DebtInfo, l: Ledger, payoff: Boolean, onDismiss: () -> Un
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(16.dp))
-            AmountField(amount, { amount = it }, label = Res.s(R.string.debt_valor_pago), color = CryoTheme.colors.expense)
+            AmountField(amount, { amount = it }, label = Res.s(R.string.debt_valor_pago))
 
             when {
                 payoff && amount in 1 until remaining -> Hint(Res.s(R.string.debt_desconto_divida_fica_quitada, Money.format(remaining - amount)))
@@ -1192,7 +1192,7 @@ fun DebtEditorScreen(id: Long?) {
         }
 
         FieldLabel(if (creating) Res.s(R.string.debt_quanto_falta_pagar) else Res.s(R.string.debt_falta_pagar_hoje))
-        AmountField(balance, { balance = it; balanceTouched = true }, label = Res.s(R.string.debt_falta_pagar), color = CryoTheme.colors.expense)
+        AmountField(balance, { balance = it; balanceTouched = true }, label = Res.s(R.string.debt_falta_pagar))
         Text(
             when {
                 !creating -> Res.s(R.string.debt_se_voce_mudar_este)
@@ -1322,7 +1322,7 @@ fun DebtSummaryContent(l: Ledger, hide: Boolean) {
     val next = ov.open.filter { it.nextDue != null && it.hasInstallments }.minByOrNull { it.nextDue!! }
     Column {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconBadge(Icons.Rounded.RequestQuote, CryoTheme.colors.expense)
+            IconBadge(Icons.Rounded.RequestQuote, MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(Res.s(R.string.debt_voce_deve), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
