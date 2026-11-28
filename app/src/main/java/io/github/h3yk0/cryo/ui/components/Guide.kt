@@ -124,7 +124,7 @@ fun Modifier.guideTarget(l: Lesson): Modifier = composed {
 @StringRes
 fun Lesson.titleRes(): Int = when (this) {
     Lesson.PHRASE -> R.string.lesson_phrase_t
-    Lesson.VOICE -> R.string.lesson_voice_t
+    // voice lesson removed in 3.6.0
     Lesson.EDIT -> R.string.lesson_edit_t
     Lesson.CATEGORIES -> R.string.lesson_categories_t
     Lesson.CARD -> R.string.lesson_card_t
