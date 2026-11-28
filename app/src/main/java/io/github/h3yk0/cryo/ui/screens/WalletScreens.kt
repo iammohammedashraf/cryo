@@ -837,7 +837,7 @@ fun CardDetailScreen(id: Long) {
                     }
                     if (inv.remaining > 0 && st != InvoiceStatus.OPEN || (st == InvoiceStatus.OPEN && inv.total > inv.paid)) {
                         Spacer(Modifier.height(12.dp))
-                        CryoButton(onClick = { paying = true }, modifier = Modifier.fillMaxWidth()) { Text(Res.s(R.string.wallet_pagar_fatura)) }
+                        CryoButton(onClick = { payPreset = null; paying = true }, modifier = Modifier.fillMaxWidth()) { Text(Res.s(R.string.wallet_pagar_fatura)) }
                     }
                 }
             }
