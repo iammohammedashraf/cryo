@@ -574,6 +574,7 @@ private fun HomeHero(
                 if (health != null) {
                     Row(
                         Modifier.clip(RoundedCornerShape(8.dp)).clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onHealth)
+                            .semantics { contentDescription = io.github.h3yk0.cryo.domain.Res.s(R.string.home_health_cd, health.score, levelLabel(health.level)) }
                             .padding(horizontal = 6.dp, vertical = 2.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
