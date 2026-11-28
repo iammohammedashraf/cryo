@@ -184,7 +184,7 @@ fun UpcomingTop(l: Ledger) {
 @Composable
 private fun Gam3yaList(l: Ledger) {
     val c = LocalContainer.current
-    val groups = l.bills.filter { it.gam3yaGroup != null }.groupBy { it.gam3yaGroup }
+    val groups = l.s.bills.filter { it.gam3yaGroup != null }.groupBy { it.gam3yaGroup }
     var removing by rememberSaveable { mutableStateOf<String?>(null) }
     for ((g, list) in groups) {
         val pay = list.firstOrNull { it.kind == io.github.h3yk0.cryo.data.db.CategoryKind.EXPENSE }
