@@ -172,7 +172,7 @@ class MainActivity : FragmentActivity() {
                                     // DS-MOV-09: da apresentação para o app, fade. (O bloqueio, logo acima, nunca anima: DS-MOV-10.)
                                     AnimatedContent(
                                         // Personal edition: no intro screens, the app opens straight to Home.
-                                        true,
+                                        s.onboardingDone,
                                         transitionSpec = {
                                             fadeIn(tween(Motion.MEDIUM, delayMillis = Motion.SHORT / 2)) togetherWith fadeOut(tween(Motion.SHORT))
                                         },
