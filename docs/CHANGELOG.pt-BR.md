@@ -2,6 +2,12 @@
 
 [English](../CHANGELOG.md) · **Português**
 
+## 3.5.0 — Seletores mais limpos
+
+- Seletor de categorias: as categorias pai ficam fechadas, com uma setinha. Toque para ver as subcategorias.
+- Os cartões de boas-vindas voltaram na primeira abertura.
+- Ajustes: sem o cartão de Voz vazio, a Lixeira igual às outras linhas e uma linha para adicionar conta.
+
 ## 3.4.0 — Visual novo
 
 - Ícones em quadrados arredondados e coloridos.
