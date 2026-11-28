@@ -288,7 +288,7 @@ private fun MonthCard(l: Ledger, income: Long, expense: Long, end: io.github.h3y
     val tone = if (end.total >= 0) CryoTheme.tones.good else CryoTheme.tones.alert
     Column(
         Modifier.fillMaxWidth().padding(horizontal = Depth.Margin, vertical = 6.dp)
-            .depthCard(color = tone.container)
+            .depthCard()
             .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
             .padding(horizontal = CardPadding, vertical = 16.dp),
     ) {
