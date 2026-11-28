@@ -467,7 +467,7 @@ fun TxForm(d: TxDraft, l: Ledger, compact: Boolean, modifier: Modifier = Modifie
         }
 
         val amountColor = when (d.type) {
-            TxType.EXPENSE -> CryoTheme.colors.expense
+            TxType.EXPENSE -> MaterialTheme.colorScheme.onSurface
             TxType.INCOME -> CryoTheme.colors.income
             else -> MaterialTheme.colorScheme.onSurface
         }
