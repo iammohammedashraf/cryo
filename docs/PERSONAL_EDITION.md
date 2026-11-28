@@ -103,7 +103,7 @@ A polished, English-first personal finance planner for one person, used primaril
 - New bill (3.1.0): the Due on day row opens a day grid (BillFields.kt). The old row of 2x to 12x chips is replaced by a Pay in monthly parts stepper with a one-line explanation (it splits each payment of a non-monthly bill into N monthly parts, Bill.installments).
 - Trash (2.3.0): Settings > Trash. Deleted transactions and debts are kept as backup-format JSON in a new trash table (database version 9, manual migration 8 to 9). Restore, delete forever, empty, and an auto-delete choice (7, 14, 30 days or never; default 14). Deleting a debt keeps its adjustments and payments in the trash entry.
 
-## 3.6.0 changes (database version 10)
+## 3.6.0 and 3.6.0.1 changes (database version 10). 3.6.0.1 adds an "Add account" button under every account chip list in the entry forms
 
 - Seven review findings fixed with regression tests: trash clear and restore, card credit with future items, alert amount with fee, category import sanitising, atomic Gam3ya creation, credit used in backups, and no microphone permission.
 - Voice input is removed completely: the listening sheet, the alert "Log" voice action, the widget voice entry, the RECORD_AUDIO permission, the speech service query, and the native speech build. Typing a phrase is the quick entry. A few unused parser and string leftovers (Spoken parser, voice strings, native source folders under app/src/main/cpp and app/src/test/cpp) are still in the tree but are not built or reachable.
