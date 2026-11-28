@@ -238,7 +238,7 @@ fun TransactionsScreen(categoryFilter: Long?, initialMonth: Int? = null, onlyOut
                     FlatItem(Modifier.padding(horizontal = 16.dp)) {
                         Row(Modifier.fillMaxWidth()) {
                             SummaryCell(Res.s(R.string.month_in), summary.income, CryoTheme.colors.income, Modifier.weight(1f))
-                            SummaryCell(Res.s(R.string.month_out), summary.expense, CryoTheme.colors.expense, Modifier.weight(1f))
+                            SummaryCell(Res.s(R.string.month_out), summary.expense, MaterialTheme.colorScheme.onSurface, Modifier.weight(1f))
                             SummaryCell(
                                 Res.s(R.string.txs_resultado), summary.result,
                                 if (summary.result >= 0) CryoTheme.colors.income else CryoTheme.colors.expense, Modifier.weight(1f), signed = true,
