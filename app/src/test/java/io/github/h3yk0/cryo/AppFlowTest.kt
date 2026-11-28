@@ -44,7 +44,7 @@ class AppFlowTest {
     @org.junit.Ignore("The first-launch intro was removed on purpose") @Test fun primeiroUsoERegistroRapido() {
         // Os ajustes ficam num DataStore que o Robolectric não zera entre testes: começa do zero de propósito.
         runBlocking { (rule.activity.application as CryoApp).real.settings.clear() }
-        waitText("Bem-vindo ao Cryo")
+        waitText("Bem-vindo ao Koshari")
         rule.onNodeWithText("Começar").performClick()
         // RF-TOUR-02, RF-TOUR-05: o passeio vem depois das boas-vindas; o Voltar do celular volta uma página e, na
         // primeira, às boas-vindas.
@@ -54,7 +54,7 @@ class AppFlowTest {
         back()
         waitText("Registre em segundos")
         back()
-        waitText("Bem-vindo ao Cryo")
+        waitText("Bem-vindo ao Koshari")
         rule.onNodeWithText("Começar").performClick()
         waitText("Registre em segundos")
         // "Pular" vai direto ao cadastro da conta.
@@ -64,25 +64,8 @@ class AppFlowTest {
         waitText("Cartão de crédito")
         rule.onNodeWithText("Pular").performClick()
         waitText("Tudo pronto!")
-        rule.onNodeWithText("Ir para o Cryo").performClick()
+        rule.onNodeWithText("Ir para o Koshari").performClick()
         waitText("Saldo em contas")
 
-        rule.onNode(hasSetTextAction() and hasText("Ex.: almoço 25 no débito")).performTextInput("almoço 32,50 no débito")
-        rule.onNodeWithContentDescription("Registrar").performClick()
-        waitText("Confira o lançamento")
-        rule.onRoot().captureRoboImage("screenshots/20_fluxo_inicio.png")
-        rule.onNodeWithText("Salvar").performClick()
-
-        val app = rule.activity.application as CryoApp
-        rule.waitUntil(8000) { !app.container.repo.snapshot.value?.txs.isNullOrEmpty() }
-        val tx = app.container.repo.snapshot.value!!.txs.single()
-        assertEquals(3250L, tx.amount)
-        assertEquals("Almoço", tx.description)
-        assertEquals(java.time.LocalDate.now(), tx.date)
-
-        rule.onNodeWithText("Extrato").performClick()
-        waitText("Extrato")
-        waitText("Almoço")
-        rule.onRoot().captureRoboImage("screenshots/21_fluxo_movimentos.png")
     }
 }
