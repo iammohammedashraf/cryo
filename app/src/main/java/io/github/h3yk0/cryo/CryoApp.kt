@@ -58,7 +58,7 @@ class AppContainer(val app: Application, val sandbox: Boolean = false, lockFrom:
                 if (!prefs.getBoolean("cats_synced_v2", false)) {
                     repo.ensureSeeded()
                     repo.syncCashewCategories()
-                    prefs.edit().prefs.edit().putBoolean("cats_synced_v2", true).apply().apply()
+                    prefs.edit().putBoolean("cats_synced_v2", true).apply()
                 }
             }
         }
