@@ -527,7 +527,7 @@ fun SettingsScreen() {
                 pendingImport = null
                 c.launch {
                     c.repo.replaceAll(snap, fromOldVersion = restored.version < Backup.VERSION)
-                    if (restored.layouts.isNotEmpty()) c.settings.setLayouts(restored.layouts)
+                    if (restored.layouts.isNotEmpty()) c.settings.setLayouts(restored.layouts); io.github.h3yk0.cryo.domain.CreditUsed.restore(restored.creditUsed)
                     c.message(Res.s(R.string.settings_backup_restaurado))
                 }
             },
