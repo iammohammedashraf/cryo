@@ -70,7 +70,7 @@ fun Gam3yaRow(l: Ledger) {
                 CryoButton(
                     onClick = {
                         val start = startDate.year * 100 + startDate.monthValue
-                        val bills = Gam3ya.bills(name.trim().ifEmpty { "Gam3ya" }, monthly, m, t, start, d)
+                        val bills = Gam3ya.bills(name.trim().ifEmpty { "Gam3ya" }, monthly, m, t, start, d, p)
                         c.launch { bills.forEach { b -> c.repo.saveBill(b) } }
                         open = false
                     },
