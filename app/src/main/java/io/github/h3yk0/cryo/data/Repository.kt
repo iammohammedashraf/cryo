@@ -228,6 +228,7 @@ class FinanceRepository(private val db: CryoDatabase, scope: CoroutineScope) {
     suspend fun syncCashewCategories() = db.withTransaction {
         val all = dao.categoriesOnce()
         val touched = HashSet<Long>()
+        val usedEarly = dao.budgetsOnce().map { it.categoryId }.toSet() + dao.billsOnce().map { it.categoryId }.toSet()
         val ids = HashMap<String, Long>()
         CashewCategories.specs.forEachIndexed { i, s ->
             val kind = if (s.income) CategoryKind.INCOME else CategoryKind.EXPENSE
