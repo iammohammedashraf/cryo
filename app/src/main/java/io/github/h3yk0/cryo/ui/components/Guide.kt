@@ -146,7 +146,7 @@ fun Lesson.titleRes(): Int = when (this) {
 @StringRes
 fun Lesson.textRes(): Int = when (this) {
     Lesson.PHRASE -> R.string.lesson_phrase_x
-    Lesson.VOICE -> R.string.lesson_voice_x
+    // voice lesson removed in 3.6.0
     Lesson.EDIT -> R.string.lesson_edit_x
     Lesson.CATEGORIES -> R.string.lesson_categories_x
     Lesson.CARD -> R.string.lesson_card_x
