@@ -109,7 +109,7 @@ class Screens18Test {
 
     @Config(qualifiers = "+w393dp-h1200dp-xxhdpi")
     @Test fun orcamentosComOFechamentoDoMes() {
-        show { PlanScreen(0) }
+        show { PlanScreen(1) }
         // RF-ORC-11: no bloco de cada categoria, a frase curta do fechamento (RF-PRV-06).
         waitText("Fecha o mês perto de")
         captureScreenRoboImage("screenshots/83_orcamentos_fechamento.png")
