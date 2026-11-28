@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Textos do Cryo em espanhol (PRD: RF-LNG-01, TXT-09). Mesmas chaves e marcadores de values/strings.xml
+    Textos do Koshari em espanhol (PRD: RF-LNG-01, TXT-09). Mesmas chaves e marcadores de values/strings.xml
     (a base, em português do Brasil); PrdConformanceTest confere.
 -->
 <resources>
@@ -54,7 +54,7 @@
     <string name="home_goals">Metas y apartados</string>
     <string name="goal_progress">%1$s de %2$s</string>
     <string name="home_recent">Últimos movimientos</string>
-    <string name="home_empty_hint">Empieza por el registro rápido: toca el micrófono y di, por ejemplo, “almuerzo 25 con débito”. Cryo entiende el importe, la categoría y la cuenta. Tú solo revisas y guardas.</string>
+    <string name="home_empty_hint">Empieza con el registro rápido: escribe, por ejemplo, «almuerzo 25 con débito». Koshari entiende el importe, la categoría y la cuenta. Solo revisas y guardas.</string>
     <string name="month_in">Entró</string>
     <string name="month_out">Salió</string>
     <string name="month_end">Fin de mes</string>
@@ -268,7 +268,7 @@
     <string name="debt_proxima">Próxima: %1$s</string>
     <string name="debt_organize_suas_dividas">Organiza tus deudas</string>
     <string name="debt_cadastre_emprestimos_financiamentos_acordos">Registra préstamos, financiamientos, acuerdos o dinero que le debes a alguien.\u0020</string>
-    <string name="debt_cryo_mostra_quanto_falta">Cryo muestra cuánto falta, te recuerda los vencimientos y te dice cuándo quedas libre.</string>
+    <string name="debt_cryo_mostra_quanto_falta">Koshari muestra cuánto falta, te recuerda los vencimientos y te dice cuándo quedas libre.</string>
     <string name="debt_cadastrar_divida">Registrar deuda</string>
     <string name="debt_aberto">Pendiente</string>
     <string name="debt_nenhuma_divida_aberto_muito">Ninguna deuda pendiente. ¡Muy bien!</string>
@@ -426,7 +426,7 @@
     <string name="plan_restam_cerca_por_dia">Quedan %1$s · unos %2$s al día</string>
     <string name="plan_voce_passou_total_planejado">Te pasaste %1$s del total planificado</string>
     <string name="plan_defina_limites_por_categoria">Define límites por categoría</string>
-    <string name="plan_cryo_avisa_quando_voce" formatted="false">Cryo te avisa cuando llegues al 80% y cuando superes el límite.</string>
+    <string name="plan_cryo_avisa_quando_voce" formatted="false">Koshari te avisa cuando llegues al 80% y cuando superes el límite.</string>
     <string name="plan_sugestoes_pela_sua_media">Sugerencias según tu gasto medio</string>
     <string name="plan_orcamento_salvo">Presupuesto guardado</string>
     <string name="plan_orcamento_removido">Presupuesto eliminado</string>
@@ -438,7 +438,7 @@
     <string name="plan_salvar_orcamento">Guardar presupuesto</string>
     <string name="plan_remover_orcamento">Quitar presupuesto</string>
     <string name="plan_nenhuma_conta_fixa">Ningún pago fijo</string>
-    <string name="plan_cadastre_aluguel_internet_assinaturas">Registra el alquiler, internet, suscripciones y también tu sueldo. Cryo te recuerda los vencimientos y los usa en la previsión del mes.</string>
+    <string name="plan_cadastre_aluguel_internet_assinaturas">Registra el alquiler, internet, suscripciones y también tu sueldo. Koshari te recuerda los vencimientos y los usa en la previsión del mes.</string>
     <string name="plan_pagas">%1$s de %2$s pagados</string>
     <string name="plan_parcelas_dividas">Cuotas de deudas</string>
     <string name="plan_recebidos">%1$s de %2$s recibidos</string>
@@ -478,7 +478,7 @@
     <string name="plan_apagar">¿Borrar %1$s?</string>
     <string name="plan_conta_fixa_apagada">Pago fijo borrado</string>
     <string name="plan_crie_sua_primeira_meta">Crea tu primera meta</string>
-    <string name="plan_viagem_reserva_emergencia_celular">Un viaje, un fondo de emergencia, un móvil nuevo... Define el importe y el plazo, y Cryo te dice cuánto ahorrar al mes.</string>
+    <string name="plan_viagem_reserva_emergencia_celular">Un viaje, un fondo de emergencia, un móvil nuevo... Define el importe y el plazo, y Koshari te dice cuánto ahorrar al mes.</string>
     <string name="plan_nenhuma_meta_ativa">Ninguna meta activa</string>
     <string name="plan_suas_metas_arquivadas_continuam">Tus metas archivadas siguen guardadas en el archivo, justo abajo. Crea una meta nueva cuando quieras.</string>
     <string name="plan_guardado_metas">Ahorrado en metas</string>
@@ -582,10 +582,10 @@
     <string name="locale_language_title">Idioma</string>
     <string name="locale_language_device">Del móvil</string>
     <string name="locale_currency_title">Moneda</string>
-    <string name="locale_currency_hint">Todos los importes de Cryo se muestran en esta moneda.</string>
+    <string name="locale_currency_hint">Todos los importes de Koshari se muestran en esta moneda.</string>
     <string name="locale_currency_device">Del país del móvil</string>
     <string name="locale_currency_confirm_title">¿Cambiar la moneda?</string>
-    <string name="locale_currency_confirm_text">Los importes que ya registraste mantienen los mismos números: solo cambian el símbolo y la forma de escribirlos. Cryo no convierte entre monedas, porque funciona sin internet y no tiene el tipo de cambio.</string>
+    <string name="locale_currency_confirm_text">Los importes que ya registraste mantienen los mismos números: solo cambian el símbolo y la forma de escribirlos. Koshari no convierte entre monedas, porque funciona sin internet y no tiene el tipo de cambio.</string>
     <string name="locale_currency_confirm_button">Cambiar la moneda</string>
     <string name="settings_hide_values_hint">Muestra %1$s en lugar de los números</string>
     <plurals name="category_keywords">
@@ -610,7 +610,7 @@
     <string name="settings_automatico">Automático</string>
     <string name="settings_cores_papel_parede_material">Colores del fondo de pantalla (Material You)</string>
     <string name="settings_app_combina_com_cores">La app combina con los colores de tu móvil</string>
-    <string name="settings_cores_papel_parede_precisam">Los colores del fondo de pantalla necesitan Android 12 o más reciente. Usando la paleta de Cryo.</string>
+    <string name="settings_cores_papel_parede_precisam">Los colores del fondo de pantalla necesitan Android 12 o más reciente. Usando la paleta de Koshari.</string>
     <string name="settings_privacidade_seguranca">Privacidad y seguridad</string>
     <string name="settings_bloquear_com_digital_ou">Bloquear con huella o contraseña</string>
     <string name="settings_cadastre_digital_rosto_ou">Primero configura una huella, el rostro o un bloqueo de pantalla en Android</string>
@@ -644,10 +644,10 @@
     <string name="settings_licenca">Licencia</string>
     <string name="settings_modo_desenvolvedor_ja_esta">El modo desarrollador ya está activado</string>
     <string name="settings_modo_desenvolvedor_ligado">Modo desarrollador activado</string>
-    <string name="settings_cryo">Cryo %1$s</string>
+    <string name="settings_cryo">Koshari %1$s</string>
     <string name="settings_mais_toques_para_modo">%1$s toques más para el modo desarrollador</string>
     <string name="settings_mais_toque_para_modo">1 toque más para el modo desarrollador</string>
-    <string name="settings_organizacao_financeira_com_registro">Finanzas personales con registro por voz, previsión del mes y flujo del dinero. Funciona sin internet, sin anuncios y sin rastreo.</string>
+    <string name="settings_organizacao_financeira_com_registro">Finanzas personales con registro rápido, previsión del mes y flujo del dinero. Funciona sin internet, sin anuncios y sin rastreo.</string>
     <string name="settings_2026_hanry_franco_este">© 2026 Hanry Franco. Este programa es software libre: puedes redistribuirlo y modificarlo bajo los términos de la GNU AGPL, versión 3 o posterior. Se distribuye sin ninguna garantía.</string>
     <string name="settings_como_quer_ser_chamado">¿Cómo quieres que te llamen?</string>
     <string name="settings_restaurar_backup">¿Restaurar la copia?</string>
@@ -664,17 +664,17 @@
     <string name="settings_nova_categoria">Nueva categoría</string>
     <string name="settings_palavras_chave_registro_rapido">Palabras clave del registro rápido</string>
     <string name="settings_ex_padaria_lanche_cafe">Ej.: panadería, merienda, café</string>
-    <string name="settings_quando_voce_digitar_ou">Cuando escribas o digas una de estas palabras, Cryo elige esta categoría. Sepáralas con comas.</string>
+    <string name="settings_quando_voce_digitar_ou">Cuando escribas o digas una de estas palabras, Koshari elige esta categoría. Sepáralas con comas.</string>
     <string name="settings_se_ela_ja_foi">Si ya se usó, solo se archivará para no desordenar el historial.</string>
     <string name="settings_apagar_categoria">¿Borrar la categoría?</string>
     <string name="settings_categoria_arquivada">Categoría archivada</string>
     <string name="settings_categoria_apagada">Categoría borrada</string>
-    <string name="onboarding_bem_vindo_ao_cryo">Te damos la bienvenida a Cryo</string>
-    <string name="onboarding_seu_dinheiro_claro_como">Tu dinero, claro como el hielo.</string>
+    <string name="onboarding_bem_vindo_ao_cryo">Te damos la bienvenida a Koshari</string>
+    <string name="onboarding_seu_dinheiro_claro_como">Cada peso en su lugar.</string>
     <string name="onboarding_saiba_como_mes_vai">Sabe cómo va a terminar el mes</string>
     <string name="onboarding_seus_dados_sao_seus">Tus datos son tuyos</string>
     <string name="onboarding_como_quer_ser_chamado">¿Cómo quieres que te llamen? (opcional)</string>
-    <string name="onboarding_ja_uso_cryo_restaurar">Ya uso Cryo: restaurar una copia</string>
+    <string name="onboarding_ja_uso_cryo_restaurar">Ya uso Koshari: restaurar una copia</string>
     <string name="onboarding_sua_conta_principal">Tu cuenta principal</string>
     <string name="onboarding_onde_fica_maior_parte">¿Dónde está la mayor parte de tu dinero? Puede ser el banco o una billetera digital.</string>
     <string name="onboarding_ex_nubank_caixa_inter">Ej.: BBVA, Santander, Mercado Pago</string>
@@ -683,25 +683,25 @@
     <string name="onboarding_cria_carteira_para_gastos">Crea una “Cartera” para gastos en efectivo</string>
     <string name="onboarding_tambem_uso_dinheiro_vivo">También uso efectivo</string>
     <string name="onboarding_cartao_credito">Tarjeta de crédito</string>
-    <string name="onboarding_com_cartao_cadastrado_cryo">Con la tarjeta registrada, Cryo separa las compras por factura y se ocupa de las cuotas por ti.</string>
+    <string name="onboarding_com_cartao_cadastrado_cryo">Con la tarjeta registrada, Koshari separa las compras por factura y se ocupa de las cuotas por ti.</string>
     <string name="onboarding_uso_cartao_credito">Uso tarjeta de crédito</string>
     <string name="onboarding_ex_nubank">Ej.: Visa</string>
     <string name="onboarding_para_ver_essas_datas">Puedes ver estas fechas en la app de tu banco. Puedes cambiarlas después.</string>
     <string name="onboarding_tudo_pronto">¡Todo listo!</string>
     <string name="onboarding_tela_inicial_toque_microfone">En la pantalla de inicio, toca el micrófono y di un gasto de tu día.</string>
     <string name="onboarding_experimente_registro_rapido">Prueba el registro rápido</string>
-    <string name="onboarding_cadastre_suas_contas_fixas">Registra tus pagos fijos en Planificar y Cryo te avisa antes de que venzan.</string>
+    <string name="onboarding_cadastre_suas_contas_fixas">Registra tus pagos fijos en Planificar y Koshari te avisa antes de que venzan.</string>
     <string name="onboarding_lembretes_contas">Recordatorios de pagos</string>
     <string name="onboarding_permitir_notificacoes">Permitir notificaciones</string>
     <string name="onboarding_voltar">Atrás</string>
     <string name="onboarding_comecar">Empezar</string>
     <string name="onboarding_pular">Omitir</string>
-    <string name="onboarding_ir_para_cryo">Ir a Cryo</string>
+    <string name="onboarding_ir_para_cryo">Ir a Koshari</string>
     <string name="onboarding_continuar">Continuar</string>
     <string name="onboarding_restaurar_este_backup">¿Restaurar esta copia?</string>
-    <string name="onboarding_dados_arquivo_entram_cryo">%1$s · %2$s. Los datos del archivo entran en Cryo y la presentación termina aquí.</string>
+    <string name="onboarding_dados_arquivo_entram_cryo">%1$s · %2$s. Los datos del archivo entran en Koshari y la presentación termina aquí.</string>
     <string name="onboarding_trocar">Cambiar</string>
-    <string name="onboarding_cryo_bloqueado">Cryo bloqueado</string>
+    <string name="onboarding_cryo_bloqueado">Koshari bloqueado</string>
     <string name="onboarding_use_sua_digital_rosto">Usa tu huella, tu rostro o la contraseña del móvil.</string>
     <string name="onboarding_desbloquear">Desbloquear</string>
     <string name="backup_hoje">hoy a las %1$s</string>
@@ -714,28 +714,28 @@
     <string name="backup_primeiro_ainda_vai_ser">%1$s · la primera todavía no se ha hecho</string>
     <string name="backup_nao_consegui_concluir_agora">No pude terminar ahora. Inténtalo de nuevo.</string>
     <string name="backup_nao_deu_para_usar">No se pudo usar esa carpeta. Prueba otra.</string>
-    <string name="backup_essa_nuvem_nao_deixa">Esa nube no deja que Cryo actualice el archivo después. Prueba otra nube o usa una carpeta del móvil.</string>
+    <string name="backup_essa_nuvem_nao_deixa">Esa nube no deja que Koshari actualice el archivo después. Prueba otra nube o usa una carpeta del móvil.</string>
     <string name="backup_este_celular_nao_tem">Este móvil no tiene el selector de archivos de Android.</string>
     <string name="backup_sem_permissao_aviso_nao">Sin permiso, el aviso no aparece. Puedes darlo en los ajustes de Android.</string>
     <string name="backup_copia_tudo_sem_voce">Una copia de todo, sin que tengas que acordarte</string>
-    <string name="backup_cryo_salva_seus_dados">Cryo guarda tus datos solo, en una carpeta del móvil, en la nube o en ambas. Sigue sin acceso a internet: quien sube el archivo a la nube es la app de la propia nube.</string>
+    <string name="backup_cryo_salva_seus_dados">Koshari guarda tus datos solo, en una carpeta del móvil, en la nube o en ambas. Sigue sin acceso a internet: quien sube el archivo a la nube es la app de la propia nube.</string>
     <string name="backup_fazer_backup_automatico">Hacer copia automática</string>
     <string name="backup_escolha_abaixo_onde_guardar">Elige abajo dónde guardar</string>
     <string name="backup_segundo_plano_mesmo_com">En segundo plano, incluso con la app cerrada</string>
-    <string name="backup_toque_aqui_permita_notificacoes">Toca aquí y permite las notificaciones, para que Cryo te avise si una copia no se guarda.</string>
+    <string name="backup_toque_aqui_permita_notificacoes">Toca aquí y permite las notificaciones, para que Koshari te avise si una copia no se guarda.</string>
     <string name="backup_com_que_frequencia">Con qué frecuencia</string>
-    <string name="backup_se_nada_mudou_desde">Si nada cambió desde la última copia, Cryo no graba otra igual.</string>
+    <string name="backup_se_nada_mudou_desde">Si nada cambió desde la última copia, Koshari no graba otra igual.</string>
     <string name="backup_celular">En el móvil</string>
     <string name="backup_nuvem_2">En la nube</string>
     <string name="backup_fazer_backup_agora">Hacer copia ahora</string>
     <string name="backup_salvando">Guardando...</string>
-    <string name="backup_para_voltar_backup_use">Para volver a una copia, usa Ajustes › Restaurar copia y elige el archivo. Si el móvil ahorra batería de forma estricta, la copia puede retrasarse un poco; abrir Cryo también hace la copia pendiente.</string>
+    <string name="backup_para_voltar_backup_use">Para volver a una copia, usa Ajustes › Restaurar copia y elige el archivo. Si el móvil ahorra batería de forma estricta, la copia puede retrasarse un poco; abrir Koshari también hace la copia pendiente.</string>
     <string name="backup_nao_consegui_restaurar_esse">No pude restaurar esa copia. No se cambió nada.</string>
     <string name="backup_usar_este_lugar">¿Usar este lugar?</string>
     <string name="backup_se_continuar_ele_sera">%1$s Si continúas, se reemplazará con los datos de este móvil.</string>
     <string name="backup_substituir">Reemplazar</string>
     <string name="backup_nenhuma_pasta_escolhida">Ninguna carpeta elegida</string>
-    <string name="backup_guarde_proprio_celular_ou">Guárdala en el propio móvil o en una carpeta que sincronice una app de nube. Consejo: en la pantalla que se abre, crea una carpeta llamada Cryo (por ejemplo, dentro de Documents) y toca \"Usar esta carpeta\".</string>
+    <string name="backup_guarde_proprio_celular_ou">Guárdala en el propio móvil o en una carpeta que sincronice una app de nube. Consejo: en la pantalla que se abre, crea una carpeta llamada Koshari (por ejemplo, dentro de Documents) y toca \"Usar esta carpeta\".</string>
     <string name="backup_escolher_pasta">Elegir carpeta</string>
     <string name="backup_como_guardar">Cómo guardar</string>
     <string name="backup_fica_so_copia_mais">Queda solo la copia más reciente, en el archivo %1$s</string>
@@ -753,7 +753,7 @@
     <string name="backup_tela_que_abrir_toque">En la pantalla que se abre, toca ☰ y elige la nube.</string>
     <string name="backup_escolha_pasta_toque_salvar">Elige la carpeta y toca Guardar.</string>
     <string name="backup_escolher_nuvem">Elegir en la nube</string>
-    <string name="backup_cada_backup_cryo_atualiza">En cada copia, Cryo actualiza este mismo archivo. La subida por internet la hace la app de la nube.</string>
+    <string name="backup_cada_backup_cryo_atualiza">En cada copia, Koshari actualiza este mismo archivo. La subida por internet la hace la app de la nube.</string>
     <string name="backup_parar_usar">Dejar de usar</string>
     <string name="backup_nao_salvou">No se guardó %1$s: %2$s</string>
     <string name="backup_nada_mudou_desde_entao">\u0020· nada cambió desde entonces</string>
@@ -764,7 +764,7 @@
     <string name="backup_ja_existe_backup_aqui">Ya hay una copia aquí</string>
     <string name="backup_este_arquivo">Este archivo</string>
     <string name="backup_esta_pasta">Esta carpeta</string>
-    <string name="backup_ja_tem_backup_cryo">\u0020ya tiene una copia de Cryo, con datos distintos de los de este móvil.</string>
+    <string name="backup_ja_tem_backup_cryo">\u0020ya tiene una copia de Koshari, con datos distintos de los de este móvil.</string>
     <string name="backup_salvo">\u0020· guardada %1$s</string>
     <string name="backup_backup">En la copia</string>
     <string name="backup_neste_celular_agora">En este móvil ahora</string>
@@ -781,7 +781,7 @@
     <string name="backup_nada_para_salvar_agora">Nada que guardar ahora</string>
     <string name="backup_nuvem">en la nube</string>
     <string name="backup_pasta">en la carpeta</string>
-    <string name="backup_backup_restaurado_daqui_para">Copia restaurada. De ahora en adelante, Cryo guarda %1$s.</string>
+    <string name="backup_backup_restaurado_daqui_para">Copia restaurada. De ahora en adelante, Koshari guarda %1$s.</string>
     <string name="backup_pronto_agora_backup_fica">¡Listo! Ahora la copia queda siempre en el archivo %1$s.</string>
     <string name="backup_pronto_primeiro_backup_ja">¡Listo! La primera copia ya está %1$s.</string>
     <string name="backup_lugar_escolhido_primeiro_backup">Lugar elegido. La primera copia se hace cuando tengas algo registrado.</string>
@@ -835,13 +835,10 @@
     <string name="tx_pagamento_qual_divida">¿Pago de qué deuda?</string>
     <string name="tx_nenhuma_divida_aberto_cadastre">Ninguna deuda pendiente. Regístrala en Cartera › Deudas para seguir cuánto falta pagar.</string>
     <string name="tx_nenhuma">Ninguna</string>
-    <string name="quick_este_aparelho_nao_tem">Este dispositivo no tiene reconocimiento de voz disponible</string>
     <string name="quick_ex_almoco_25_debito">Ej.: almuerzo 25 con débito</string>
     <string name="quick_registrar_falando">Registrar hablando</string>
     <string name="quick_confira_lancamento">Revisa el movimiento</string>
     <string name="quick_foi_isso_que_eu">Esto es lo que entendí. Ajusta lo que necesites y guarda.</string>
-    <string name="quick_escreva_ou_fale_seu">Escribe o habla a tu manera: “recibí 3000 de sueldo”, “tele 1200 en 10 cuotas con tarjeta”.</string>
-    <string name="quick_fale_por_exemplo">Di, por ejemplo: supermercado 120 con débito</string>
     <string name="common_valor_escondido">Importe oculto</string>
     <string name="common_transferencia">Transferencia</string>
     <string name="common_pagamento_fatura">Pago de la tarjeta</string>
@@ -863,7 +860,7 @@
     <string name="chart_dia_gastou">Día %1$s: gastaste %2$s</string>
     <string name="chart_menos">Menos</string>
     <string name="chart_mais">Más</string>
-    <string name="lock_desbloquear_cryo">Desbloquear Cryo</string>
+    <string name="lock_desbloquear_cryo">Desbloquear Koshari</string>
     <string name="lock_use_sua_digital_rosto">Usa tu huella, tu rostro o la contraseña del móvil</string>
     <string name="chart_flow_a11y">Flujo del dinero. Entradas: %1$s. Salidas: %2$s</string>
     <plurals name="import_button">
@@ -871,8 +868,8 @@
         <item quantity="other">Importar %d movimientos</item>
     </plurals>
     <plurals name="import_selected_duplicates">
-        <item quantity="one">%d fila marcada parece estar ya en Cryo y quedará duplicada si entra.</item>
-        <item quantity="other">%d filas marcadas parecen estar ya en Cryo y quedarán duplicadas si entran.</item>
+        <item quantity="one">%d fila marcada parece estar ya en Koshari y quedará duplicada si entra.</item>
+        <item quantity="other">%d filas marcadas parecen estar ya en Koshari y quedarán duplicadas si entran.</item>
     </plurals>
     <plurals name="import_flag_imported">
         <item quantity="one">%d ya importado</item>
@@ -893,8 +890,8 @@
         <item quantity="other">%d pagos de la factura marcados entrarán como crédito en la tarjeta, sin salir de ninguna cuenta. Si salieron de una cuenta tuya, toca cada fila y elige la cuenta.</item>
     </plurals>
     <plurals name="import_unpaired_account">
-        <item quantity="one">%d pago de tarjeta marcado entrará como gasto normal. Si las compras de esa tarjeta ya están en Cryo, el gasto cuenta dos veces: toca la fila y elige la tarjeta.</item>
-        <item quantity="other">%d pagos de tarjeta marcados entrarán como gastos normales. Si las compras de esas tarjetas ya están en Cryo, el gasto cuenta dos veces: toca cada fila y elige la tarjeta.</item>
+        <item quantity="one">%d pago de tarjeta marcado entrará como gasto normal. Si las compras de esa tarjeta ya están en Koshari, el gasto cuenta dos veces: toca la fila y elige la tarjeta.</item>
+        <item quantity="other">%d pagos de tarjeta marcados entrarán como gastos normales. Si las compras de esas tarjetas ya están en Koshari, el gasto cuenta dos veces: toca cada fila y elige la tarjeta.</item>
     </plurals>
     <plurals name="import_done_title">
         <item quantity="one">%d movimiento importado</item>
@@ -914,11 +911,11 @@
     <string name="import_continuar_conferindo">Seguir revisando</string>
     <string name="import_escolher_arquivo">Elegir archivo</string>
     <string name="import_traga_movimentacoes_seu_banco">Trae los movimientos de tu banco</string>
-    <string name="import_baixe_extrato_app_ou">Descarga el extracto en la app o en la web del banco y elige el archivo aquí. Antes de que algo entre en Cryo, revisas la lista: lo que ya esté registrado queda fuera.</string>
+    <string name="import_baixe_extrato_app_ou">Descarga el extracto en la app o en la web del banco y elige el archivo aquí. Antes de que algo entre en Koshari, revisas la lista: lo que ya esté registrado queda fuera.</string>
     <string name="import_ver_relatorio_leitura">Ver el informe de lectura</string>
-    <string name="import_formatos_que_cryo_le">Formatos que lee Cryo</string>
-    <string name="import_melhor_valores_exatos_cryo">El mejor: importes exactos, y Cryo reconoce lo que ya se importó.</string>
-    <string name="import_funciona_com_quase_todos">Funciona con casi todos los bancos. Si las columnas no quedan claras, Cryo pregunta.</string>
+    <string name="import_formatos_que_cryo_le">Formatos que lee Koshari</string>
+    <string name="import_melhor_valores_exatos_cryo">El mejor: importes exactos, y Koshari reconoce lo que ya se importó.</string>
+    <string name="import_funciona_com_quase_todos">Funciona con casi todos los bancos. Si las columnas no quedan claras, Koshari pregunta.</string>
     <string name="import_csv_ou_planilha_xlsx">CSV u hoja de cálculo (XLSX)</string>
     <string name="import_lido_pelo_texto_arquivo">Se lee por el texto del archivo. Revisa la lista con atención.</string>
     <string name="import_este_celular_nao_consegue">Este móvil no puede leer el texto de los PDF. Usa OFX, CSV o XLSX.</string>
@@ -937,10 +934,10 @@
     <string name="import_senha_pdf">Contraseña del PDF</string>
     <string name="import_mostrar_senha">Mostrar contraseña</string>
     <string name="import_esconder_senha">Ocultar contraseña</string>
-    <string name="import_senha_so_abre_arquivo">La contraseña solo abre el archivo ahora, aquí en el móvil. Cryo no la guarda.</string>
+    <string name="import_senha_so_abre_arquivo">La contraseña solo abre el archivo ahora, aquí en el móvil. Koshari no la guarda.</string>
     <string name="import_escolher_outro_arquivo">Elegir otro archivo</string>
     <string name="import_escolher_colunas">Elegir columnas</string>
-    <string name="import_cryo_nao_teve_certeza">Cryo no está seguro de dónde está cada dato en este archivo. Toca la columna correcta de cada uno.</string>
+    <string name="import_cryo_nao_teve_certeza">Koshari no está seguro de dónde está cada dato en este archivo. Toca la columna correcta de cada uno.</string>
     <string name="import_comeco_arquivo">Inicio del archivo</string>
     <string name="import_entradas_saidas">Entradas y salidas</string>
     <string name="import_coluna">Una columna</string>
@@ -957,7 +954,7 @@
     <string name="import_importando">Importando...</string>
     <string name="import_marque_que_quer_importar">Marca lo que quieres importar</string>
     <string name="import_para_onde_vao">A dónde van</string>
-    <string name="import_compras_vieram_com_valor">Las compras vinieron con importe positivo, así que Cryo ya cambió los signos. Si no es así: menú › Invertir entradas y salidas.</string>
+    <string name="import_compras_vieram_com_valor">Las compras vinieron con importe positivo, así que Koshari ya cambió los signos. Si no es así: menú › Invertir entradas y salidas.</string>
     <string name="import_arquivo">En el archivo: %1$s</string>
     <string name="import_qual_fatura">En qué factura</string>
     <string name="import_pela_data_cada_compra">Por la fecha de cada compra</string>
@@ -982,15 +979,15 @@
     <string name="import_importar_esta_movimentacao">Importar este movimiento</string>
     <string name="import_pronto">Listo</string>
     <string name="import_esta_movimentacao_ja_veio">Este movimiento ya vino en una importación anterior. Si lo importas de nuevo, quedará duplicado.</string>
-    <string name="import_parece_com_que_ja">Se parece a “%1$s”, del %2$s (%3$s), que ya está en Cryo%4$s.</string>
-    <string name="import_parece_com_algo_que">Se parece a algo que ya está en Cryo.</string>
-    <string name="import_parece_pagamento_fatura_cryo">Parece el pago de la factura. En Cryo, sale de una cuenta y entra en la tarjeta: di de qué cuenta salió. Si ya registraste este pago, deja esta fila desmarcada.</string>
+    <string name="import_parece_com_que_ja">Se parece a “%1$s”, del %2$s (%3$s), que ya está en Koshari%4$s.</string>
+    <string name="import_parece_com_algo_que">Se parece a algo que ya está en Koshari.</string>
+    <string name="import_parece_pagamento_fatura_cryo">Parece el pago de la factura. En Koshari, sale de una cuenta y entra en la tarjeta: di de qué cuenta salió. Si ya registraste este pago, deja esta fila desmarcada.</string>
     <string name="import_parece_pagamento_fatura_cartao">Parece el pago de una tarjeta. Para que el gasto no cuente dos veces (las compras ya están en la tarjeta), regístralo como pago de la tarjeta. Si ya registraste este pago, deja esta fila desmarcada.</string>
     <string name="import_conta">en la cuenta %1$s</string>
     <string name="import_cartao">en la tarjeta %1$s</string>
     <string name="import_importar_extrato">Importar extracto</string>
     <string name="import_importacao_desfeita">Importación deshecha</string>
-    <string name="import_nada_deste_arquivo_ficou">No quedó nada de este archivo en Cryo.</string>
+    <string name="import_nada_deste_arquivo_ficou">No quedó nada de este archivo en Koshari.</string>
     <string name="import_saldo_fim_extrato">Saldo al final del extracto</string>
     <string name="import_ver_conta">Ver la cuenta</string>
     <string name="import_ver_cartao">Ver la tarjeta</string>
@@ -999,18 +996,18 @@
     <string name="import_relatorio_leitura">Informe de lectura</string>
     <string name="import_nao_consegui_abrir_esse">No pude abrir este archivo. Intenta descargarlo de nuevo o elige otro.</string>
     <string name="import_arquivo_grande_demais_mais">El archivo es demasiado grande (más de 20 MB). Pide al banco un período más corto.</string>
-    <string name="import_este_extrato_exemplo_cryo">Este es un extracto de ejemplo de Cryo (inventado). Solo se puede importar en el modo de prueba.</string>
+    <string name="import_este_extrato_exemplo_cryo">Este es un extracto de ejemplo de Koshari (inventado). Solo se puede importar en el modo de prueba.</string>
     <string name="import_nenhuma_movimentacao_encontrada">No se encontraron movimientos</string>
     <string name="import_com_essas_colunas_nenhuma">Con estas columnas, ninguna fila se convirtió en movimiento. Revisa qué columna tiene la fecha y cuál tiene el importe.</string>
     <string name="import_nao_encontrei_movimentacoes_nesse">No encontré movimientos en este archivo.</string>
-    <string name="import_cryo_pediu_para_escolher">Cryo pidió elegir las columnas</string>
+    <string name="import_cryo_pediu_para_escolher">Koshari pidió elegir las columnas</string>
     <string name="import_crie_conta_ou_cartao">Crea una cuenta o una tarjeta en Cartera antes de importar.</string>
     <string name="import_nao_consegui_importar_nada">No pude importar. No se guardó nada.</string>
     <string name="import_nao_consegui_desfazer_tente">No pude deshacer. Inténtalo de nuevo.</string>
     <string name="dev_nao_consegui_preparar_modo">No pude preparar el modo de prueba. Inténtalo de nuevo.</string>
     <string name="dev_nao_deu_certo_tente">No salió bien. Inténtalo de nuevo.</string>
     <string name="dev_nao_consegui_salvar_arquivos">No pude guardar los archivos en esa carpeta</string>
-    <string name="dev_ferramentas_para_testar_cryo">Herramientas para probar Cryo y ayudar a mejorar la lectura de extractos, sin tocar tus datos reales.</string>
+    <string name="dev_ferramentas_para_testar_cryo">Herramientas para probar Koshari y ayudar a mejorar la lectura de extractos, sin tocar tus datos reales.</string>
     <string name="dev_modo_teste">Modo de prueba</string>
     <string name="dev_usar_dados_teste_2">Usar datos de prueba</string>
     <string name="dev_telas_passam_usar_outro">Las pantallas pasan a usar otra base de datos, con datos de ejemplo. Tus datos quedan guardados, tal como están, hasta que vuelvas.</string>
@@ -1030,7 +1027,7 @@
     <string name="dev_modo_teste_aceita_tambem">En el modo de prueba, también acepta el JSON de prueba</string>
     <string name="dev_formatos_json_teste_como">Formatos, JSON de prueba y cómo enviar un extracto anónimo</string>
     <string name="dev_este_celular">Este móvil</string>
-    <string name="dev_versao_cryo">Versión de Cryo</string>
+    <string name="dev_versao_cryo">Versión de Koshari</string>
     <string name="dev_api">%1$s (API %2$s)</string>
     <string name="dev_android">Android</string>
     <string name="dev_indisponivel_neste_android">no disponible en este Android</string>
@@ -1041,7 +1038,7 @@
     <string name="dev_desligar_modo_desenvolvedor">Desactivar el modo desarrollador</string>
     <string name="dev_modo_desenvolvedor_desligado">Modo desarrollador desactivado</string>
     <string name="dev_usar_dados_teste">¿Usar datos de prueba?</string>
-    <string name="dev_cryo_vai_mostrar_dados">Cryo va a mostrar datos de ejemplo en una base separada. Tus datos quedan guardados, sin ningún cambio, y vuelven cuando salgas del modo de prueba (desde la barra de la parte de abajo de la pantalla o aquí).</string>
+    <string name="dev_cryo_vai_mostrar_dados">Koshari va a mostrar datos de ejemplo en una base separada. Tus datos quedan guardados, sin ningún cambio, y vuelven cuando salgas del modo de prueba (desde la barra de la parte de abajo de la pantalla o aquí).</string>
     <string name="dev_entrar_modo_teste">Entrar en el modo de prueba</string>
     <string name="dev_tudo_que_esta_modo">Todo lo que hay en el modo de prueba se borra y se reemplaza por los ejemplos. Tus datos reales no cambian.</string>
     <string name="dev_recriar_dados_exemplo">¿Volver a crear los datos de ejemplo?</string>
@@ -1055,11 +1052,11 @@
     <string name="dev_compartilhar_relatorio">Compartir informe</string>
     <string name="dev_nenhum_app_para_compartilhar">Ninguna app para compartir</string>
     <string name="dev_nao_consegui_compartilhar_relatorio">No pude compartir el informe</string>
-    <string name="dev_relatorio_cryo">Informe de Cryo</string>
+    <string name="dev_relatorio_cryo">Informe de Koshari</string>
     <string name="dev_relatorio_copiado">Informe copiado</string>
     <string name="dev_nao_consegui_copiar_relatorio">No pude copiar el informe</string>
     <string name="dev_nenhuma_leitura_ainda">Todavía no hay lecturas</string>
-    <string name="dev_importe_extrato_volte_aqui">Importa un extracto y vuelve aquí para ver cómo leyó Cryo el archivo, línea por línea.</string>
+    <string name="dev_importe_extrato_volte_aqui">Importa un extracto y vuelve aquí para ver cómo leyó Koshari el archivo, línea por línea.</string>
     <string name="dev_completo">Completo</string>
     <string name="dev_anonimo">Anónimo</string>
     <string name="dev_letras_viram_x_numeros">Las letras se convierten en x y los números en 9, pero la forma de cada línea sigue igual. Esta es la versión que ayuda a corregir la lectura: envíala en un issue en el GitHub de Cryo.</string>
@@ -1112,7 +1109,7 @@
     <string name="reminder_parcela_toque_para_registrar">%1$s · cuota %2$s de %3$s · toca para registrar</string>
     <string name="backup_avisa_quando_backup_automatico">Avisa cuando la copia automática no puede guardar o te necesita</string>
     <string name="backup_backup_automatico_falhou">La copia automática %1$s falló</string>
-    <string name="backup_cryo_protegeu_seu_backup">Cryo protegió tu copia %1$s</string>
+    <string name="backup_cryo_protegeu_seu_backup">Koshari protegió tu copia %1$s</string>
     <string name="backup_sha_256">SHA-256</string>
     <string name="backup_nao_foi_possivel_abrir">No se pudo abrir el archivo</string>
     <string name="backup_pasta_indisponivel">Carpeta no disponible</string>
@@ -1121,7 +1118,7 @@
     <string name="backup_nao_foi_possivel_apagar">No se pudo borrar</string>
     <string name="backup_arquivo">el archivo</string>
     <string name="backup_pasta_3">la carpeta</string>
-    <string name="backup_cryo_perdeu_permissao_para">Cryo perdió el permiso para usar %1$s. Vuelve a elegirlo.</string>
+    <string name="backup_cryo_perdeu_permissao_para">Koshari perdió el permiso para usar %1$s. Vuelve a elegirlo.</string>
     <string name="backup_arquivo_nao_existe_mais">El archivo ya no existe. Vuelve a elegirlo.</string>
     <string name="backup_pasta_nao_existe_mais">La carpeta ya no existe. Elige otra.</string>
     <string name="backup_nao_consegui_gravar_sem">No pude grabar (sin espacio o la nube no respondió). Lo intentaré de nuevo más tarde.</string>
@@ -1145,7 +1142,7 @@
     <string name="importer_arquivo_grande_demais_para">El archivo es demasiado grande para este móvil.</string>
     <string name="importer_nao_consegui_ler_esse">No pude leer este archivo.</string>
     <string name="importer_arquivo_esta_vazio">El archivo está vacío.</string>
-    <string name="importer_este_arquivo_backup_cryo">Este archivo es una copia de Cryo. Para usarla, ve a Ajustes › Restaurar copia.</string>
+    <string name="importer_este_arquivo_backup_cryo">Este archivo es una copia de Koshari. Para usarla, ve a Ajustes › Restaurar copia.</string>
     <string name="importer_esse_arquivo_nao_parece">Este archivo no parece un extracto. Usa OFX, CSV, hoja de cálculo (XLSX) o PDF del banco.</string>
     <string name="importer_tabela_html_excel_muitos">Tabla en HTML (el \"Excel\" de muchos bancos)</string>
     <string name="importer_esse_arquivo_pagina_internet">Este archivo es una página web sin tabla de movimientos. Pide al banco el extracto en OFX, CSV o XLSX.</string>
@@ -1165,19 +1162,19 @@
     <string name="importer_formato_ofx">Formato OFX\u0020</string>
     <string name="importer_extrato_conta">Extracto de cuenta</string>
     <string name="importer_extrato_cartao_credito">Extracto de tarjeta de crédito</string>
-    <string name="importer_para_ler_pdf_cryo">Para leer PDF, Cryo necesita un Android más reciente. Pide al banco el extracto en OFX, CSV u hoja de cálculo (XLSX).</string>
+    <string name="importer_para_ler_pdf_cryo">Para leer PDF, Koshari necesita un Android más reciente. Pide al banco el extracto en OFX, CSV u hoja de cálculo (XLSX).</string>
     <string name="importer_nao_consegui_abrir_esse">No pude abrir este PDF. Puede estar dañado.</string>
-    <string name="importer_essa_planilha_nao_tem">Esta hoja de cálculo no tiene pestañas que Cryo pueda leer.</string>
+    <string name="importer_essa_planilha_nao_tem">Esta hoja de cálculo no tiene pestañas que Koshari pueda leer.</string>
     <string name="importer_essa_planilha_grande_demais">Esta hoja de cálculo es demasiado grande.</string>
     <string name="importer_nao_consegui_abrir_essa">No pude abrir esta hoja de cálculo. Puede estar dañada.</string>
     <string name="importer_json_precisa_ter_lista">El JSON tiene que tener la lista \"transactions\".</string>
-    <string name="importer_esse_json_nao_esta">Este JSON no está en el formato de pruebas de Cryo.</string>
+    <string name="importer_esse_json_nao_esta">Este JSON no está en el formato de pruebas de Koshari.</string>
     <string name="importer_esse_json_versao_mais">Este JSON es de una versión más nueva del formato de pruebas.</string>
     <string name="importer_nao_objeto">no es un objeto</string>
     <string name="importer_date_ausente_ou_invalida">\"date\" falta o no es válida (usa 2026-10-01)</string>
     <string name="importer_amount_ausente_ou_invalido">\"amount\" falta o no es válido</string>
-    <string name="importer_formato_testes_cryo_versao">Formato de pruebas de Cryo, versión %1$s</string>
-    <string name="importer_nao_encontrei_texto_nesse">No encontré texto en este PDF. Si es una foto o un escaneo, Cryo no puede leerlo.</string>
+    <string name="importer_formato_testes_cryo_versao">Formato de pruebas de Koshari, versión %1$s</string>
+    <string name="importer_nao_encontrei_texto_nesse">No encontré texto en este PDF. Si es una foto o un escaneo, Koshari no puede leerlo.</string>
     <string name="importer_sem_data_antes">sin fecha antes</string>
     <string name="importer_valor_sem_descricao">importe sin descripción</string>
     <string name="importer_linha_saldo_total_ou">línea de saldo, total o resumen</string>
@@ -1204,7 +1201,7 @@
     <string name="importer_mes_antes_do_dia">Fechas con el mes antes del día (como en EE. UU.)</string>
     <string name="importer_centavos_depois_virgula">Céntimos después de la coma</string>
     <string name="importer_parcela">\u0020- Cuota %1$s/%2$s</string>
-    <string name="report_relatorio_leitura_extrato_cryo">Informe de lectura de extracto · Cryo %1$s</string>
+    <string name="report_relatorio_leitura_extrato_cryo">Informe de lectura de extracto · Koshari %1$s</string>
     <string name="report_gerado">Generado el %1$s</string>
     <string name="report_versao_anonima_letras_viram">Versión anónima: las letras se convierten en x y los números en 9; la forma de cada línea sigue igual.</string>
     <string name="report_arquivo_2">Archivo: %1$s (%2$s)</string>
@@ -1354,27 +1351,27 @@
     <string name="tx_pagamento_divida_registrado">Pago de %1$s registrado en la deuda</string>
     <string name="tx_ex_almoco">Ej.: Almuerzo</string>
     <string name="backup_invalid_file">El archivo no es una copia válida.</string>
-    <string name="backup_not_cryo_file">Este archivo no es una copia de Cryo.</string>
-    <string name="backup_newer_version">Esta copia es de una versión más nueva de Cryo. Actualiza la app.</string>
-    <string name="backup_err_foreign">Esta carpeta ya tiene un archivo cryo-backup.json que no hizo este móvil. Para no borrarlo, Cryo no lo reemplazó. Toca Cambiar carpeta y elige esta misma carpeta para decidir qué hacer, o elige Guardar varias copias.</string>
-    <string name="backup_err_changed_folder">El archivo cryo-backup.json de la carpeta fue modificado por otro móvil o app después de la última copia. Para no borrar esa versión, Cryo no lo reemplazó. Toca Cambiar carpeta y elige esta misma carpeta para decidir qué hacer.</string>
-    <string name="backup_err_changed_cloud">El archivo de la nube fue modificado por otro móvil o app después de la última copia. Para no borrar esa versión, Cryo no lo reemplazó. Toca Cambiar y elige el mismo archivo para decidir qué hacer.</string>
+    <string name="backup_not_cryo_file">Este archivo no es una copia de Koshari.</string>
+    <string name="backup_newer_version">Esta copia es de una versión más nueva de Koshari. Actualiza la app.</string>
+    <string name="backup_err_foreign">Esta carpeta ya tiene un archivo cryo-backup.json que no hizo este móvil. Para no borrarlo, Koshari no lo reemplazó. Toca Cambiar carpeta y elige esta misma carpeta para decidir qué hacer, o elige Guardar varias copias.</string>
+    <string name="backup_err_changed_folder">El archivo cryo-backup.json de la carpeta fue modificado por otro móvil o app después de la última copia. Para no borrar esa versión, Koshari no lo reemplazó. Toca Cambiar carpeta y elige esta misma carpeta para decidir qué hacer.</string>
+    <string name="backup_err_changed_cloud">El archivo de la nube fue modificado por otro móvil o app después de la última copia. Para no borrar esa versión, Koshari no lo reemplazó. Toca Cambiar y elige el mismo archivo para decidir qué hacer.</string>
     <string name="backup_err_cant_read">No pude leer la copia que ya está en ese lugar (puede que la nube no tenga conexión).</string>
-    <string name="backup_err_newer">La copia que ya está en ese lugar es de una versión más nueva de Cryo.</string>
+    <string name="backup_err_newer">La copia que ya está en ese lugar es de una versión más nueva de Koshari.</string>
     <string name="backup_err_damaged">La copia que ya está en ese lugar parece estar dañada.</string>
-    <string name="backup_err_not_cryo">Esta carpeta ya tiene un archivo cryo-backup.json que no es una copia de Cryo.</string>
+    <string name="backup_err_not_cryo">Esta carpeta ya tiene un archivo cryo-backup.json que no es una copia de Koshari.</string>
     <string name="backup_err_cant_open_folder">No pude abrir esa carpeta. Inténtalo de nuevo o elige otra.</string>
-    <string name="backup_err_read_data">No pude leer los datos de Cryo ahora. Lo intentaré de nuevo más tarde.</string>
+    <string name="backup_err_read_data">No pude leer los datos de Koshari ahora. Lo intentaré de nuevo más tarde.</string>
     <string name="backup_err_cant_check">No pude abrir el archivo para revisarlo antes de grabar (puede que la nube no tenga conexión o que se haya borrado). Lo intentaré más tarde; si sigue así, vuelve a elegir el lugar.</string>
 
-    <!-- Como usar o Cryo (RF-TOUR) -->
-    <string name="tour_how_to_use">Cómo usar Cryo</string>
+    <!-- Como usar o Koshari (RF-TOUR) -->
+    <string name="tour_how_to_use">Cómo usar Koshari</string>
     <string name="tour_how_to_use_sub">Un recorrido rápido por la app, con animaciones</string>
     <string name="tour_1_title">Registra en segundos</string>
-    <string name="tour_1_text">Escribe o habla a tu manera. Cryo entiende el monto, la categoría y la cuenta: tú solo revisas y guardas.</string>
+    <string name="tour_1_text">Escríbelo a tu manera. Koshari entiende el importe, la categoría y la cuenta: solo revisas y guardas.</string>
     <string name="tour_1_phrase">almuerzo %1$s con débito</string>
     <string name="tour_1_lunch">Almuerzo</string>
-    <string name="tour_2_text">Al ritmo de tus gastos, Cryo muestra cuánto debería sobrar a fin de mes y cuánto puedes gastar por día.</string>
+    <string name="tour_2_text">Al ritmo de tus gastos, Koshari muestra cuánto debería sobrar a fin de mes y cuánto puedes gastar por día.</string>
     <string name="tour_2_per_day">Puedes gastar %1$s por día</string>
     <string name="tour_3_title">Tarjetas y cuotas sin sustos</string>
     <string name="tour_3_text">¿Compraste en cuotas? Cada cuota cae en la factura correcta y ves cuánto te queda del límite.</string>
@@ -1416,14 +1413,14 @@
     <string name="engine_goal_chance">%1$s de probabilidad en el plazo</string>
     <string name="engine_goal_eta">Al ritmo de %1$s al mes, llegas en %2$s</string>
     <string name="engine_health_how">Cómo se calcula la nota: 6 partes con pesos fijos (sobrante del mes 25, reserva 25, cuotas y deudas 20, tarjeta 10, cuentas al día 10, estabilidad 10), con tus últimos %1$d meses completos.</string>
-    <string name="engine_health_learning">Con unos 2 meses de movimientos, Cryo calcula tu nota.</string>
+    <string name="engine_health_learning">Con unos 2 meses de movimientos, Koshari calcula tu nota.</string>
     <string name="engine_health_learning_title">Todavía conociéndote</string>
     <string name="engine_health_not_advice">No es un consejo financiero: es un retrato de tu dinero, hecho solo con tus movimientos.</string>
     <string name="engine_health_title">Salud financiera</string>
     <string name="engine_health_weakest">Lo que más pesa ahora: %1$s</string>
     <string name="engine_inflation_change">Cambiar la inflación</string>
     <string name="engine_inflation_compare">Comparar con la inflación</string>
-    <string name="engine_inflation_help">Cryo no usa internet, así que no busca índices. Escribe la inflación de los últimos 12 meses de tu país (ej.: 4,5).</string>
+    <string name="engine_inflation_help">Koshari no usa internet, así que no busca índices. Escribe la inflación de los últimos 12 meses de tu país (ej.: 4,5).</string>
     <string name="engine_inflation_label">Inflación en 12 meses (%)</string>
     <string name="engine_inflation_remove">No comparar</string>
     <string name="engine_inflation_title">Inflación</string>
@@ -1453,13 +1450,13 @@
     <string name="engine_pill_variable">El monto varía</string>
     <string name="engine_plan_avalanche">Mayor interés primero</string>
     <string name="engine_plan_avalanche_why">Pagas menos intereses en total.</string>
-    <string name="engine_plan_empty">Cuando tengas deudas abiertas, Cryo te muestra aquí el mejor camino para pagarlas.</string>
+    <string name="engine_plan_empty">Cuando tengas deudas abiertas, Koshari te muestra aquí el mejor camino para pagarlas.</string>
     <string name="engine_plan_empty_title">Ninguna deuda abierta</string>
     <string name="engine_plan_extra">Extra por mes</string>
     <string name="engine_plan_free_in">Libre de deudas en</string>
     <string name="engine_plan_how">Interés incluido: la tasa que hace que las cuotas que faltan del contrato valgan el saldo de hoy. Si el saldo registrado ya incluye los intereses, aparecen como cero. El plan paga las cuotas de todas y pone el monto extra (y las cuotas de las que terminan) en la deuda de turno.</string>
     <string name="engine_plan_interest">Intereses hasta el final: %1$s</string>
-    <string name="engine_plan_intro">¿Cuánto puedes pagar de más cada mes? Cryo te muestra cuándo quedas libre y cuántos intereses te ahorras.</string>
+    <string name="engine_plan_intro">¿Cuánto puedes pagar de más cada mes? Koshari te muestra cuándo quedas libre y cuántos intereses te ahorras.</string>
     <string name="engine_plan_never">Al ritmo actual, las deudas no terminan. Aumenta el monto extra por mes.</string>
     <string name="engine_plan_order">Orden de pago</string>
     <string name="engine_plan_saved">Te ahorras %1$s en intereses</string>
@@ -1476,9 +1473,9 @@
     <string name="engine_rate_title">Interés incluido</string>
     <string name="engine_rate_unknown">Interés desconocido (sin cuotas fijas)</string>
     <string name="engine_recurring_detail">%1$s · %2$d veces · desde %3$s</string>
-    <string name="engine_recurring_empty">Cuando algo se repita en tus movimientos (sueldo, alquiler, suscripciones), Cryo lo encuentra solo y lo muestra aquí.</string>
+    <string name="engine_recurring_empty">Cuando algo se repita en tus movimientos (sueldo, alquiler, suscripciones), Koshari lo encuentra solo y lo muestra aquí.</string>
     <string name="engine_recurring_empty_title">Nada se repite todavía</string>
-    <string name="engine_recurring_how">Cryo encontró solo lo que se repite: misma descripción, monto parecido y fecha regular. Toca para convertirlo en cuenta fija u ocultarlo.</string>
+    <string name="engine_recurring_how">Koshari encontró solo lo que se repite: misma descripción, monto parecido y fecha regular. Toca para convertirlo en cuenta fija u ocultarlo.</string>
     <string name="engine_recurring_income_month">Ingresos recurrentes: %1$s al mes</string>
     <string name="engine_recurring_month">Gastos recurrentes: %1$s al mes</string>
     <string name="engine_recurring_next">%1$s · próxima: %2$s</string>
@@ -1490,7 +1487,7 @@
     <string name="engine_return_how">Cuenta cada aporte y retiro en su fecha (TIR), como hacen los bancos.</string>
     <string name="engine_return_portfolio">Tu cartera rinde %1$s al año</string>
     <string name="engine_return_title">Rendimiento real</string>
-    <string name="engine_return_wait">Con 30 días de historial, Cryo calcula cuánto rinde al año.</string>
+    <string name="engine_return_wait">Con 30 días de historial, Koshari calcula cuánto rinde al año.</string>
     <string name="engine_return_year">Rinde %1$s al año</string>
     <string name="engine_save">Guardar</string>
     <string name="engine_tightest_day">Día más ajustado: %1$s, con %2$s</string>
@@ -1514,12 +1511,12 @@
     </plurals>
     <string name="sec_wrong_password">Contraseña incorrecta (o el archivo fue modificado). Inténtalo de nuevo.</string>
     <string name="sec_password_needed">Esta copia está protegida con contraseña.</string>
-    <string name="sec_backup_locked_found">Aquí hay una copia de Cryo protegida con contraseña. Para restaurarla, usa Ajustes › Restaurar copia, que pide la contraseña.</string>
+    <string name="sec_backup_locked_found">Aquí hay una copia de Koshari protegida con contraseña. Para restaurarla, usa Ajustes › Restaurar copia, que pide la contraseña.</string>
     <string name="sec_protect_title">Proteger copias con contraseña</string>
     <string name="sec_protect_on">Las copias no se pueden leer sin la contraseña (AES-256)</string>
     <string name="sec_protect_off">Ahora las copias son archivos abiertos: guárdalas en un lugar seguro</string>
     <string name="sec_protect_sheet_title">Contraseña de las copias</string>
-    <string name="sec_protect_warning">Sin esta contraseña no hay forma de abrir las copias: ni Cryo puede recuperarlas. Anótala en un lugar seguro. En este teléfono, la copia automática la usa sola.</string>
+    <string name="sec_protect_warning">Sin esta contraseña no hay forma de abrir las copias: ni Koshari puede recuperarlas. Anótala en un lugar seguro. En este teléfono, la copia automática la usa sola.</string>
     <string name="sec_password">Contraseña</string>
     <string name="sec_password_again">Repite la contraseña</string>
     <string name="sec_password_short">Usa al menos %1$d caracteres</string>
@@ -1533,40 +1530,6 @@
     <string name="sec_open_help">Escribe la contraseña que se usó al proteger esta copia.</string>
     <string name="sec_open_button">Abrir</string>
     <string name="sec_opening">Abriendo…</string>
-    <string name="voice_preparing">Preparando…</string>
-    <string name="voice_listening">Escuchando…</string>
-    <string name="voice_thinking">Entendiendo…</string>
-    <string name="voice_done">Entendido</string>
-    <string name="voice_engine_whisper">Whisper · solo en el móvil</string>
-    <string name="voice_engine_phone">Reconocedor del móvil</string>
-    <string name="voice_hint">Habla como hablarías con alguien: \"súper 120 con tarjeta\"</string>
-    <string name="voice_finish">Listo</string>
-    <string name="voice_save">Guardar · %1$s</string>
-    <string name="voice_adjust">Ajustar</string>
-    <string name="voice_again">Hablar de nuevo</string>
-    <string name="voice_nothing">No oí nada. Habla cerca del micrófono e inténtalo de nuevo.</string>
-    <string name="voice_check">Falta algo (el importe o la cuenta). Toca Ajustar.</string>
-    <string name="voice_mic_desc">Micrófono: toca para terminar</string>
-    <string name="voice_mic_title">Usar el micrófono</string>
-    <string name="voice_mic_text">Para entender lo que dices, Cryo necesita el micrófono. El audio se queda en el móvil y se borra al momento: Cryo ni siquiera tiene internet.</string>
-    <string name="voice_mic_allow">Permitir micrófono</string>
-    <string name="voice_mic_denied">Sin el micrófono, Cryo usa la pantalla de voz del móvil.</string>
-    <string name="voice_mic_busy">No se pudo usar el micrófono. Puede que otra app lo esté usando.</string>
-    <string name="voice_prompt_example">Comida 12,50 con débito. Uber 18,90 con tarjeta. Supermercado 120 euros. Ayer, farmacia 45.</string>
-    <string name="settings_voice_title">Reconocimiento de voz</string>
-    <string name="settings_voice_whisper">Whisper, dentro de Cryo</string>
-    <string name="settings_voice_whisper_desc">Funciona sin internet y entiende los nombres de tus cuentas y tarjetas. Usa el procesador unos segundos.</string>
-    <string name="settings_voice_phone">Reconocedor del móvil</string>
-    <string name="settings_voice_phone_desc">El del sistema, en modo solo en el dispositivo si el móvil lo tiene.</string>
-    <string name="settings_voice_unsupported">Este móvil no puede usar Whisper: Cryo usa el reconocedor del móvil.</string>
-    <plurals name="voice_save_many">
-        <item quantity="one">Guardar %1$d movimiento · %2$s</item>
-        <item quantity="other">Guardar %1$d movimientos · %2$s</item>
-    </plurals>
-    <plurals name="voice_saved_many">
-        <item quantity="one">%1$d movimiento guardado</item>
-        <item quantity="other">%1$d movimientos guardados</item>
-    </plurals>
     <string name="goal_art_desc">Ilustración: %1$s</string>
     <string name="art_target">diana</string>
     <string name="art_house">casa</string>
@@ -1658,7 +1621,7 @@
     <string name="alert_week_more">%1$s más que lo normal. El %2$s fue el día más caro.</string>
     <string name="alert_week_d">Día más caro: %1$s.</string>
     <string name="alert_you">Tú</string>
-    <string name="alert_public_title">Cryo</string>
+    <string name="alert_public_title">Koshari</string>
     <string name="alert_public_text">Nuevo aviso. Desbloquea el móvil para verlo.</string>
     <string name="alert_action_paid">Ya pagué</string>
     <string name="alert_action_snooze">Recordar mañana</string>
@@ -1703,8 +1666,8 @@
     <string name="alert_ex_service">Streaming</string>
     <string name="alerts_settings_title">Avisos y sonidos</string>
     <string name="alerts_settings_sub">Recordatorio diario, tipos de aviso, tono y sonidos</string>
-    <string name="alerts_intro">Cryo solo habla cuando vale la pena: como máximo un aviso común al día, y las cuentas siempre en su día.</string>
-    <string name="alerts_no_permission">Las notificaciones de Cryo están desactivadas en este teléfono.</string>
+    <string name="alerts_intro">Koshari solo habla cuando vale la pena: como máximo un aviso común al día, y las cuentas siempre en su día.</string>
+    <string name="alerts_no_permission">Las notificaciones de Koshari están desactivadas en este teléfono.</string>
     <string name="alerts_allow">Permitir notificaciones</string>
     <string name="alerts_tone">Tono</string>
     <string name="alerts_tone_friend">Amigo</string>
@@ -1732,7 +1695,7 @@
     <string name="alerts_group_summaries">Resúmenes</string>
     <string name="alerts_group_summaries_desc">La semana el domingo y cómo cerró el mes</string>
     <string name="alerts_sounds">Sonidos</string>
-    <string name="alerts_sounds_on">Sonidos de Cryo</string>
+    <string name="alerts_sounds_on">Sonidos de Koshari</string>
     <string name="alerts_sounds_desc">Al guardar, al completar una meta y en los avisos. El modo silencio del teléfono siempre manda.</string>
     <string name="alerts_slots_note">Los avisos llegan en dos horarios: por la mañana (hacia las 9) y a la hora del recordatorio diario. Nunca de madrugada.</string>
     <string name="reminder_ask_title">¿Cuándo te recuerdo anotar?</string>
@@ -1741,7 +1704,6 @@
     <string name="reminder_ask_ok">Recordarme a las %1$s</string>
     <string name="reminder_ask_none">No quiero recordatorio</string>
     <string name="bar_type_title">Escribir el movimiento</string>
-    <string name="voice_dev_ms">%1$d ms</string>
     <string name="budget_month_title">Gastos de %1$s</string>
     <string name="budget_month_move">Reasignar</string>
     <string name="budget_month_no_budget">Sin presupuesto</string>
@@ -1776,9 +1738,6 @@
         <item quantity="one">Falta %1$d día para que acabe el mes</item>
         <item quantity="other">Faltan %1$d días para que acabe el mes</item>
     </plurals>
-    <string name="dev_voice">Voz</string>
-    <string name="dev_voice_flash">Atención rápida en Whisper (prueba)</string>
-    <string name="dev_voice_flash_desc" formatted="false">En el ordenador hizo el resultado ~20% más rápido, con el mismo texto. El tiempo aparece en la pantalla de voz. Desactívalo si la voz se traba o se equivoca.</string>
     <string name="sec_protection_unavailable">La protección con contraseña está activada, pero el almacén de claves de este teléfono no entregó la clave. No se guardó nada sin contraseña. En Ajustes, desactiva y vuelve a activar la protección de las copias.</string>
     <!-- 1.8: o previsor nas telas (RF-PRV-08) -->
     <string name="prv_model_profile">cómo suele ir cada día de la semana</string>
@@ -1789,7 +1748,7 @@
     <string name="prv_model_holt">la tendencia de las últimas semanas</string>
     <string name="prv_model_theta">las semanas, sin los altibajos</string>
     <string name="prv_inv_title">Si sigue como hasta ahora</string>
-    <string name="prv_inv_wait">Tras 6 actualizaciones del valor (una al mes, con “Actualizar valor”), Cryo muestra adónde puede llegar esta inversión.</string>
+    <string name="prv_inv_wait">Tras 6 actualizaciones del valor (una al mes, con “Actualizar valor”), Koshari muestra adónde puede llegar esta inversión.</string>
     <string name="prv_inv_month">La inversión en sí rindió %1$s al mes, en promedio (sin contar cuándo aportaste)</string>
     <string name="prv_inv_swing">Altibajos: %1$s al año · mayor caída: %2$s</string>
     <string name="prv_inv_contrib">Contando aportes de %1$s al mes, como vienes haciendo.</string>
@@ -1810,7 +1769,7 @@
     <string name="cfx_found_on">Lo encontré en el Extracto el %1$s · confirma</string>
     <string name="cfx_confirm">Confirmar</string>
     <string name="cfx_sheet_title">¿Es el pago?</string>
-    <string name="cfx_sheet_text">Cryo encontró en el Extracto movimientos que parecen pagos de tus cuentas fijas. Vincularlos no crea nada ni cambia importes.</string>
+    <string name="cfx_sheet_text">Koshari encontró en el Extracto movimientos que parecen pagos de tus cuentas fijas. Vincularlos no crea nada ni cambia importes.</string>
     <string name="cfx_yes">Es este</string>
     <string name="cfx_no">No es</string>
     <string name="cfx_merge">Unir</string>
@@ -1827,15 +1786,15 @@
         <item quantity="other">%1$d líneas parecen pagos de tus cuentas fijas: entran ya vinculadas</item>
     </plurals>
     <plurals name="cfx_card_title">
-        <item quantity="one">Cryo encontró %1$d movimiento que parece el pago de una cuenta fija</item>
-        <item quantity="other">Cryo encontró %1$d movimientos que parecen pagos de tus cuentas fijas</item>
+        <item quantity="one">Koshari encontró %1$d movimiento que parece el pago de una cuenta fija</item>
+        <item quantity="other">Koshari encontró %1$d movimientos que parecen pagos de tus cuentas fijas</item>
     </plurals>
     <!-- 1.9: perfil (RF-PRF) -->
     <string name="prf_title">Perfil</string>
     <string name="prf_open">Perfil y ajustes</string>
     <string name="prf_edit">Editar perfil</string>
     <string name="prf_all_settings">Todos los ajustes</string>
-    <string name="prf_all_settings_hint">Categorías, copias, voz, idioma y el resto</string>
+    <string name="prf_all_settings_hint">Categorías, copias, idioma y el resto</string>
     <string name="prf_lock">Bloqueo de la app</string>
     <string name="prf_on">Activado</string>
     <string name="prf_alerts_hint">El tono, el recordatorio del día y los sonidos</string>
@@ -1849,18 +1808,18 @@
     <string name="prf_emoji_label">Un emoji de tu teclado</string>
     <string name="prf_photo_pick">Elegir foto</string>
     <string name="prf_photo_remove">Quitar la foto</string>
-    <string name="prf_photo_hint">La foto se queda solo en este dispositivo: no entra en la copia y Cryo no pide permiso para ver tus fotos.</string>
+    <string name="prf_photo_hint">La foto se queda solo en este dispositivo: no entra en la copia y Koshari no pide permiso para ver tus fotos.</string>
     <string name="prf_photo_failed">No pude abrir esa foto</string>
     <string name="prf_color">Color</string>
-    <!-- 1.9: guia Aprender o Cryo (RF-GUI) -->
-    <string name="guide_tip">Consejo de Cryo</string>
+    <!-- 1.9: guia Aprender o Koshari (RF-GUI) -->
+    <string name="guide_tip">Consejo de Koshari</string>
     <string name="guide_show">Muéstrame</string>
     <string name="guide_later">Ahora no</string>
-    <string name="learn_title">Aprender Cryo</string>
+    <string name="learn_title">Aprender Koshari</string>
     <string name="learn_progress">Ya conoces %1$d de %2$d</string>
     <string name="learn_count">%1$d de %2$d</string>
-    <string name="learn_intro">Toca cualquier elemento y Cryo te muestra dónde está. Lo que ya usas aparece marcado.</string>
-    <string name="learn_tips">Consejos de Cryo</string>
+    <string name="learn_intro">Toca cualquier elemento y Koshari te muestra dónde está. Lo que ya usas aparece marcado.</string>
+    <string name="learn_tips">Consejos de Koshari</string>
     <string name="learn_tips_hint">Como máximo uno al día, solo de lo que aún no usas.</string>
     <string name="learn_level_start">Empezar</string>
     <string name="learn_level_organize">Organizar</string>
@@ -1869,9 +1828,7 @@
     <string name="learn_level_protect">Proteger</string>
     <string name="learn_level_beyond">Ir más allá</string>
     <string name="lesson_phrase_t">Anota escribiendo una frase</string>
-    <string name="lesson_phrase_x">Escribe como hablas, por ejemplo “almuerzo 32,50 débito”, y Cryo completa el resto.</string>
-    <string name="lesson_voice_t">Habla en vez de escribir</string>
-    <string name="lesson_voice_x">Toca el micrófono del centro de la barra y di el gasto. Mantenerlo pulsado abre el campo para escribir.</string>
+    <string name="lesson_phrase_x">Escribe como hablas, por ejemplo “almuerzo 32,50 débito”, y Koshari completa el resto.</string>
     <string name="lesson_edit_t">Corrige o borra un movimiento</string>
     <string name="lesson_edit_x">En el Extracto, toca cualquier movimiento para cambiar importe, fecha o categoría, o borrarlo.</string>
     <string name="lesson_categories_t">Categorías a tu manera</string>
@@ -1879,31 +1836,31 @@
     <string name="lesson_card_t">Tarjeta: la factura y su pago</string>
     <string name="lesson_card_x">Cada compra cae en la factura correcta. Al pagarla, regístralo desde la tarjeta en Cartera: el saldo y el límite se ajustan.</string>
     <string name="lesson_bills_t">Cuentas fijas con recordatorio</string>
-    <string name="lesson_bills_x">Registra alquiler, internet y suscripciones. Cryo avisa antes del vencimiento y ya las cuenta en la previsión del mes.</string>
+    <string name="lesson_bills_x">Registra alquiler, internet y suscripciones. Koshari avisa antes del vencimiento y ya las cuenta en la previsión del mes.</string>
     <string name="lesson_budgets_t">Un límite por categoría</string>
-    <string name="lesson_budgets_x">Di cuánto quieres gastar al mes en cada categoría. Cryo muestra cómo debería cerrar y avisa antes de pasarte.</string>
+    <string name="lesson_budgets_x">Di cuánto quieres gastar al mes en cada categoría. Koshari muestra cómo debería cerrar y avisa antes de pasarte.</string>
     <string name="lesson_month_t">El panel del mes</string>
     <string name="lesson_month_x">Mira todas las categorías a la vez y pasa límite de una a otra solo este mes, cuando una se apriete.</string>
     <string name="lesson_goals_t">Metas y huchas</string>
-    <string name="lesson_goals_x">Ponle nombre e importe a lo que quieres juntar. Cryo muestra cuánto falta y cuándo llegas.</string>
+    <string name="lesson_goals_x">Ponle nombre e importe a lo que quieres juntar. Koshari muestra cuánto falta y cuándo llegas.</string>
     <string name="lesson_debts_t">Deudas con plan para saldarlas</string>
-    <string name="lesson_debts_x">Préstamos y financiaciones quedan aparte. Cryo muestra el interés incluido y el mejor orden para saldarlos.</string>
+    <string name="lesson_debts_x">Préstamos y financiaciones quedan aparte. Koshari muestra el interés incluido y el mejor orden para saldarlos.</string>
     <string name="lesson_forecast_t">Cómo debería terminar el mes</string>
-    <string name="lesson_forecast_x">En Análisis, Cryo muestra cómo cierra el mes: ingresos menos gastos, solo con lo que ya pasó y lo que es fijo, línea por línea.</string>
+    <string name="lesson_forecast_x">En Análisis, Koshari muestra cómo cierra el mes: ingresos menos gastos, solo con lo que ya pasó y lo que es fijo, línea por línea.</string>
     <string name="lesson_health_t">Tu salud financiera</string>
     <string name="lesson_health_x">Una nota de 0 a 100 en seis partes, con lo que más pesa ahora y qué hacer para mejorar.</string>
     <string name="lesson_recurring_t">Lo que se repite cada mes</string>
-    <string name="lesson_recurring_x">Cryo descubre solo sueldo, alquiler y suscripciones, avisa cuando una sube y la convierte en cuenta fija con un toque.</string>
+    <string name="lesson_recurring_x">Koshari descubre solo sueldo, alquiler y suscripciones, avisa cuando una sube y la convierte en cuenta fija con un toque.</string>
     <string name="lesson_backup_t">Copia automática</string>
-    <string name="lesson_backup_x">Tus datos solo existen en este móvil. Elige una carpeta o tu nube y Cryo guarda una copia solo.</string>
+    <string name="lesson_backup_x">Tus datos solo existen en este móvil. Elige una carpeta o tu nube y Koshari guarda una copia solo.</string>
     <string name="lesson_lock_t">Bloquea la app</string>
-    <string name="lesson_lock_x">Con el bloqueo activado, Cryo pide huella, rostro o contraseña del móvil cada vez que se abre.</string>
+    <string name="lesson_lock_x">Con el bloqueo activado, Koshari pide huella, rostro o contraseña del móvil cada vez que se abre.</string>
     <string name="lesson_import_t">Importa el extracto del banco</string>
-    <string name="lesson_import_x">Descarga el extracto en la app del banco (OFX, CSV, hoja o PDF) y Cryo lo lee todo. Revisas antes de que entre.</string>
+    <string name="lesson_import_x">Descarga el extracto en la app del banco (OFX, CSV, hoja o PDF) y Koshari lo lee todo. Revisas antes de que entre.</string>
     <string name="lesson_shopping_t">Modo compras</string>
     <string name="lesson_shopping_x">Antes de ir de compras, di hasta cuánto quieres gastar. La notificación muestra en vivo cuánto llevas y cuánto queda.</string>
     <string name="lesson_invest_t">Actualiza el valor de tus inversiones</string>
-    <string name="lesson_invest_x">De vez en cuando, mira el valor en la app del banco y toca “Actualizar valor”. Con eso Cryo calcula cuánto rinde y adónde puede llegar.</string>
+    <string name="lesson_invest_x">De vez en cuando, mira el valor en la app del banco y toca “Actualizar valor”. Con eso Koshari calcula cuánto rinde y adónde puede llegar.</string>
     <!-- 1.9: guia (estado da lição para o leitor de tela) -->
     <string name="learn_done">Ya lo usas</string>
     <!-- 1.9: cartão (estorno à mão, escolher a fatura, ajustar o total) -->
@@ -1912,7 +1869,7 @@
     <string name="card_refund">Reembolso</string>
     <string name="card_adjust">Ajustar total</string>
     <string name="card_adjust_title">Ajustar el total de la factura</string>
-    <string name="card_adjust_hint">Escribe el total que aparece en la app del banco. Cryo registra la diferencia como un ajuste en esta factura; si cambias de idea, borra el ajuste.</string>
+    <string name="card_adjust_hint">Escribe el total que aparece en la app del banco. Koshari registra la diferencia como un ajuste en esta factura; si cambias de idea, borra el ajuste.</string>
     <string name="card_adjust_amount">Total en el banco</string>
     <string name="card_adjust_name">Ajuste de la factura</string>
     <string name="card_adjust_done">Factura ajustada a %1$s</string>
@@ -1928,7 +1885,7 @@
     <string name="proj_min_balance">Saldo mínimo previsto: %1$s, el %2$s</string>
     <string name="proj_min_hint">Puedes anticiparte: rescatar una inversión, aplazar un gasto grande o adelantar un ingreso.</string>
     <!-- 1.5: apoiar o projeto (Buy Me a Coffee) -->
-    <string name="settings_support">Apoyar a Cryo</string>
+    <string name="settings_support">Apoyar a Koshari</string>
     <string name="settings_support_sub">Invitar un café a quien hace la app (abre el navegador)</string>
     <!-- 1.5: contas fixas com ritmo, parcelas, juros e prazo (RF-CFX-09..12) -->
     <string name="bill_every">Con qué frecuencia</string>
@@ -1967,7 +1924,7 @@
     <string name="bill_in_on">Entra el día</string>
     <!-- 1.5: 'já paguei' ao criar a conta fixa -->
     <string name="bill_already_paid">Ya pagué el de %1$s</string>
-    <string name="bill_already_paid_hint">Cryo busca ese pago entre tus movimientos y solo crea uno si no lo encuentra.</string>
+    <string name="bill_already_paid_hint">Koshari busca ese pago entre tus movimientos y solo crea uno si no lo encuentra.</string>
     <!-- 1.5: apagar uma importação inteira e estornar uma movimentação -->
     <string name="imports_title">Importaciones hechas</string>
     <string name="imports_link">Ver las importaciones hechas</string>
@@ -1985,14 +1942,14 @@
         <item quantity="other">%1$d movimientos</item>
     </plurals>
     <!-- RF-IMP-24: conferir e acertar o saldo depois de importar -->
-    <string name="import_saldo_cryo_mesmo_dia">Saldo en Cryo el mismo día</string>
+    <string name="import_saldo_cryo_mesmo_dia">Saldo en Koshari el mismo día</string>
     <string name="import_saldo_confere">Coincide con el banco.</string>
-    <string name="import_saldo_diferenca">Diferencia de %1$s. Puede ser una línea del extracto que quedó fuera, un movimiento de Cryo que el banco no tiene o dinero que ya estaba en la cuenta. Si quieres, toca para que Cryo quede igual que el banco: ajusta el saldo inicial de la cuenta, sin crear ningún movimiento.</string>
+    <string name="import_saldo_diferenca">Diferencia de %1$s. Puede ser una línea del extracto que quedó fuera, un movimiento de Koshari que el banco no tiene o dinero que ya estaba en la cuenta. Si quieres, toca para que Koshari quede igual que el banco: ajusta el saldo inicial de la cuenta, sin crear ningún movimiento.</string>
     <string name="import_saldo_leitura_nao_fecha">Atención: lo leído no cuadra con el saldo inicial y el final del propio extracto (diferencia de %1$s). Revisa los movimientos importados antes de ajustar el saldo.</string>
     <string name="import_acertar_saldo">Ajustar el saldo</string>
     <string name="import_saldo_sem_no_arquivo">Este archivo no trae el saldo de la cuenta. Compara con la app del banco: si es diferente, solo indica el saldo de ahora.</string>
     <string name="import_informar_saldo">Indicar el saldo de ahora</string>
-    <string name="import_saldo_acertado_auto">Cryo ajustó el saldo inicial de esta cuenta en %1$s, para partir del mismo punto que el banco. No se creó ningún movimiento.</string>
+    <string name="import_saldo_acertado_auto">Koshari ajustó el saldo inicial de esta cuenta en %1$s, para partir del mismo punto que el banco. No se creó ningún movimiento.</string>
     <string name="import_desfazer_acerto">Deshacer el ajuste</string>
     <string name="import_saldo_antes_extrato">Saldo antes del extracto</string>
     <!-- RF-EXT-07 (busca com período e valor) e RF-FIX-11 (conta fixa paga por fora) -->
@@ -2000,49 +1957,13 @@
     <string name="txs_escopo_mes">Mes</string>
     <string name="txs_escopo_ano">Año</string>
     <string name="plan_fora_do_saldo">No cambiar el saldo de ninguna cuenta</string>
-    <string name="plan_fora_do_saldo_hint">Lo marca como hecho sin cambiar el saldo. Para lo que se pagó o recibió por fuera, con dinero que Cryo no sigue. Sigue contando en el resumen del mes.</string>
+    <string name="plan_fora_do_saldo_hint">Lo marca como hecho sin cambiar el saldo. Para lo que se pagó o recibió por fuera, con dinero que Koshari no sigue. Sigue contando en el resumen del mes.</string>
     <!-- RF-EXT-07: setas da busca por ano -->
     <string name="txs_ano_anterior">Año anterior</string>
     <string name="txs_proximo_ano">Año siguiente</string>
 
     <!-- 1.6: modelo de voz importado pela pessoa (RF-VOZ-15, ui/screens/VoiceModelUi.kt) -->
-    <string name="settings_voice_model">Modelo de voz</string>
     <string name="voice_mb">%1$s MB</string>
-    <string name="voice_model_base">Base (5 bits)</string>
-    <string name="voice_model_base8">Base (8 bits)</string>
-    <string name="voice_model_base8_desc">Un poco más preciso que el Base de 5 bits, un poco más lento.</string>
-    <string name="voice_model_base_desc">El equilibrio entre acierto y rapidez. El mismo que venía en Cryo hasta la 1.5.</string>
-    <string name="voice_model_checking">Comprobando el archivo…</string>
-    <string name="voice_model_choose_title">Modelos que Cryo acepta</string>
-    <string name="voice_model_damaged">El modelo de voz guardado dejó de coincidir con el original y se quitó. Elige el archivo de nuevo.</string>
-    <string name="voice_model_download">Descargar el modelo (%1$s)</string>
-    <string name="voice_model_download_official">Descargar del origen oficial</string>
-    <string name="voice_model_from_cryo">GitHub de Cryo</string>
-    <string name="voice_model_from_hf">Hugging Face</string>
-    <string name="voice_model_incomplete">El archivo está incompleto o dañado. Descárgalo de nuevo y elígelo otra vez.</string>
-    <string name="voice_model_installed">Instalado: %1$s · %2$s</string>
-    <string name="voice_model_license">Modelos Whisper (OpenAI) en formato whisper.cpp, licencia MIT. Cryo solo acepta el archivo oficial: comprueba el SHA-256 de cada uno.</string>
-    <string name="voice_model_needed_text">La voz de Cryo funciona sin internet, pero necesita un archivo de %1$s: el modelo Whisper. Descárgalo una vez con el navegador y elige el archivo aquí. Cryo comprueba que sea el archivo correcto y lo guarda.</string>
-    <string name="voice_model_needed_title">Descarga la voz de Cryo una vez</string>
-    <string name="voice_model_new_16">Novedad de la 1.6: el modelo de voz ya no viene dentro de la app. Así Cryo puede estar en F-Droid, y la app es mucho más pequeña.</string>
-    <string name="voice_model_no_space">Falta espacio en el teléfono: libera %1$s e inténtalo de nuevo.</string>
-    <string name="voice_model_none">Ningún modelo instalado. Mientras tanto, la voz usa el reconocedor del teléfono.</string>
-    <string name="voice_model_not_model">Este archivo no es uno de los modelos de voz que Cryo conoce.</string>
-    <string name="voice_model_ok">Listo: la voz de Cryo funciona sin internet.</string>
-    <string name="voice_model_pick">Ya lo descargué: elegir el archivo</string>
-    <string name="voice_model_recommended">Recomendado</string>
-    <string name="voice_model_remove">Quitar el modelo (libera %1$s)</string>
-    <string name="voice_model_removed">Modelo de voz quitado</string>
-    <string name="voice_model_small">Small (5 bits)</string>
-    <string name="voice_model_small8">Small (8 bits)</string>
-    <string name="voice_model_small8_desc">El más preciso de esta lista y el más pesado. Para teléfonos muy potentes.</string>
-    <string name="voice_model_small_desc">Acierta más, pero es bastante más lento. Para teléfonos potentes.</string>
-    <string name="voice_model_tiny">Tiny (5 bits)</string>
-    <string name="voice_model_tiny8">Tiny (8 bits)</string>
-    <string name="voice_model_tiny8_desc">Ligero, un poco más preciso que el Tiny de 5 bits.</string>
-    <string name="voice_model_tiny_desc">El más ligero y rápido. Se equivoca más con nombres y valores.</string>
-    <string name="voice_model_unreadable">No se pudo leer el archivo elegido. Inténtalo de nuevo.</string>
-    <string name="voice_model_use_phone">Ahora no: usar el reconocedor del teléfono</string>
 
     <!-- 1.6: o fim do mês que fecha (RF-PRV-10, ui/screens/InsightsScreen.kt) -->
 
@@ -2055,22 +1976,22 @@
     <string name="inc_base">Base del presupuesto</string>
     <string name="inc_fixed">Ingresos fijos</string>
     <string name="inc_fixed_costs_over">Tus cuentas fijas (%1$s al mes) ya superan la parte de lo esencial (%2$s).</string>
-    <string name="inc_fixed_hint">Sueldo y lo que entra cada mes. Cryo encontró %1$s en tus movimientos.</string>
+    <string name="inc_fixed_hint">Sueldo y lo que entra cada mes. Koshari encontró %1$s en tus movimientos.</string>
     <string name="inc_income">Tus ingresos al mes</string>
-    <string name="inc_intro">Cuenta cuánto ganas y Cryo sugiere cuánto gastar en cada categoría y cuánto ahorrar. Nada cambia hasta que toques “Usar estos límites”.</string>
+    <string name="inc_intro">Cuenta cuánto ganas y Koshari sugiere cuánto gastar en cada categoría y cuánto ahorrar. Nada cambia hasta que toques “Usar estos límites”.</string>
     <string name="inc_limit_hint">La sugerencia es solo un punto de partida: cámbiala a tu gusto.</string>
     <string name="inc_limits">Límites sugeridos por categoría</string>
-    <string name="inc_limits_none">Registra algunos gastos para que Cryo sugiera los límites de cada categoría.</string>
-    <string name="inc_need_income">Indica tus ingresos para que Cryo sugiera el presupuesto.</string>
+    <string name="inc_limits_none">Registra algunos gastos para que Koshari sugiera los límites de cada categoría.</string>
+    <string name="inc_need_income">Indica tus ingresos para que Koshari sugiera el presupuesto.</string>
     <string name="inc_needs">Esencial</string>
     <string name="inc_needs_short">Esencial</string>
-    <string name="inc_not_advice">Son tipos de inversión, no productos: Cryo no recomienda bancos ni inversiones concretas. Revisa las condiciones con calma antes de invertir.</string>
+    <string name="inc_not_advice">Son tipos de inversión, no productos: Koshari no recomienda bancos ni inversiones concretas. Revisa las condiciones con calma antes de invertir.</string>
     <string name="inc_reserve_done">El fondo de emergencia ya está completo (%1$s): ahora la parte de ahorro va a objetivos y largo plazo.</string>
     <plurals name="inc_reserve_progress">
         <item quantity="one">Fondo de emergencia: tienes %1$s de %2$s (6 meses de lo esencial). Ahorrando su parte, se completa en %3$d mes.</item>
         <item quantity="other">Fondo de emergencia: tienes %1$s de %2$s (6 meses de lo esencial). Ahorrando su parte, se completa en %3$d meses.</item>
     </plurals>
-    <string name="inc_reset">Usar lo que encontró Cryo</string>
+    <string name="inc_reset">Usar lo que encontró Koshari</string>
     <string name="inc_save_goals">Objetivos con plazo</string>
     <string name="inc_save_goals_desc">Para lo que quieres en 1 a 5 años: renta fija con vencimiento cerca de la fecha.</string>
     <string name="inc_save_long">Largo plazo</string>
@@ -2087,9 +2008,9 @@
     <string name="inc_typical">Sueles gastar %1$s al mes</string>
     <string name="inc_use_variable">Contar los ingresos variables</string>
     <string name="inc_variable">Ingresos variables que entran en el presupuesto</string>
-    <string name="inc_variable_none">Cryo todavía no vio ingresos variables en los últimos meses.</string>
+    <string name="inc_variable_none">Koshari todavía no vio ingresos variables en los últimos meses.</string>
     <string name="inc_variable_range">En los últimos meses fue de %1$s a %2$s (media %3$s).</string>
-    <string name="inc_variable_warning">Cambia de un mes a otro: Cryo sugiere contar el mes más flojo. Si un mes entra menos, el presupuesto se ajusta.</string>
+    <string name="inc_variable_warning">Cambia de un mes a otro: Koshari sugiere contar el mes más flojo. Si un mes entra menos, el presupuesto se ajusta.</string>
     <string name="inc_wants">Estilo de vida</string>
     <string name="inc_wants_short">Estilo de vida</string>
     <string name="plan_by_income_title">Planificar por tus ingresos</string>
@@ -2155,7 +2076,7 @@
     <string name="inbox_open_count">Abrir los avisos: %1$s nuevos</string>
     <string name="inbox_group_attention">Necesita atención</string>
     <string name="inbox_group_soon">En los próximos días</string>
-    <string name="inbox_group_insights">Cryo se dio cuenta</string>
+    <string name="inbox_group_insights">Koshari se dio cuenta</string>
     <string name="inbox_empty_title">Todo al día</string>
     <string name="inbox_empty_text">Cuando algo necesite tu atención (un pago por vencer, un presupuesto al límite), aparece aquí.</string>
     <string name="inbox_month_negative">Por lo que ya es seguro, el mes cierra en negativo: %1$s</string>
@@ -2188,10 +2109,6 @@
     <string name="settings_group_entries">Registros</string>
     <string name="settings_main_account">Cuenta principal</string>
     <string name="settings_main_account_none">Ninguna: eliges al registrar</string>
-    <string name="settings_group_voice">Voz</string>
-    <string name="settings_voice_sub_whisper">Whisper · %1$s</string>
-    <string name="settings_voice_sub_whisper_none">Whisper · falta el modelo de voz</string>
-    <string name="settings_voice_sub_unsupported">Este celular no ejecuta Whisper</string>
     <string name="settings_data_where">Dónde quedan tus datos</string>
     <string name="budget_general">General</string>
     <string name="budget_general_title">Presupuesto general</string>
@@ -2216,7 +2133,7 @@
     <string name="bills_received_group">Ya recibidas: %1$d</string>
     <string name="bills_debts_paid_group">Cuotas pagadas: %1$d</string>
     <string name="bills_skipped_group">Saltadas este mes: %1$d</string>
-    <string name="bills_recurring_sub">Suscripciones y pagos que Cryo encontró solo</string>
+    <string name="bills_recurring_sub">Suscripciones y pagos que Koshari encontró solo</string>
     <string name="goal_tile_of">de %1$s</string>
     <string name="goal_sheet_progress">%1$s de %2$s ahorrados</string>
     <string name="insights_flow_view_bars">Barras</string>
@@ -2227,7 +2144,7 @@
     <string name="lock_again_1">Después de 1 minuto</string>
     <string name="lock_again_5">Después de 5 minutos</string>
     <string name="lock_again_15">Después de 15 minutos</string>
-    <string name="lock_again_hint">Cuánto tiempo puedes estar fuera de Cryo antes de que te pida desbloquearlo otra vez. “Inmediatamente” lo pide cada vez que vuelves, incluso después de apagar la pantalla.</string>
+    <string name="lock_again_hint">Cuánto tiempo puedes estar fuera de Koshari antes de que te pida desbloquearlo otra vez. “Inmediatamente” lo pide cada vez que vuelves, incluso después de apagar la pantalla.</string>
     <string name="privacy_title">Modo privacidad</string>
     <string name="privacy_sub">Impide capturas y grabaciones de pantalla: salen en negro, como en las apps de los bancos.</string>
     <string name="privacy_sub_old">En Android 12 o anterior, esta protección ya viene activada con el bloqueo.</string>
@@ -2253,12 +2170,12 @@
     <string name="org_block_skipped">Saltadas este mes</string>
     <string name="org_block_goals_total">Cuánto has ahorrado</string>
     <string name="org_block_goals_archived">Metas archivadas</string>
-    <string name="widget_description">Tus números de Cryo en la pantalla de inicio, del tamaño que quieras.</string>
+    <string name="widget_description">Tus números de Koshari en la pantalla de inicio, del tamaño que quieras.</string>
     <string name="widget_per_day">%1$s por día</string>
     <string name="widget_left_of">de %1$s</string>
-    <string name="widget_no_general">Define el presupuesto general en Cryo.</string>
+    <string name="widget_no_general">Define el presupuesto general en Koshari.</string>
     <string name="widget_no_bills">No hay pagos fijos por vencer.</string>
-    <string name="widget_empty">Abre Cryo para empezar.</string>
+    <string name="widget_empty">Abre Koshari para empezar.</string>
     <string name="widget_entry">Registrar</string>
     <string name="widget_config_title">Editar el widget</string>
     <string name="widget_config_hint">Elige el número grande y lo que aparece debajo. El widget se ajusta a su tamaño.</string>
@@ -2269,4 +2186,25 @@
     <string name="widget_line_entry">Botón Registrar</string>
     <string name="widget_privacy_note">El widget muestra los valores aunque el bloqueo esté activado: queda a la vista en la pantalla de inicio.</string>
     <string name="widget_save">Guardar</string>
+    <string name="cat_more">Más…</string>
+    <string name="plan_tab_upcoming">Upcoming</string>
+    <string name="plan_tab_commitments">Commitments</string>
+    <string name="commit_i_owe">I owe</string>
+    <string name="commit_debts_sub">%1$d open</string>
+    <string name="commit_payoff">Debt payoff plan</string>
+    <string name="commit_payoff_sub">What is left and when it ends</string>
+    <string name="commit_recurring">Subscriptions and recurring</string>
+    <string name="commit_recurring_sub">Spending that repeats every month</string>
+    <string name="commit_gam3ya">Gam3ya</string>
+    <string name="commit_gam3ya_sub">Savings circle: the payments go into your bills.</string>
+    <string name="commit_owed_to_me">Owed to me</string>
+    <string name="commit_receivables">To receive this month</string>
+    <string name="commit_receivables_sub">%1$d to receive</string>
+    <string name="upcoming_safe">Safe to spend</string>
+    <string name="upcoming_cards">Card statements</string>
+    <string name="home_upcoming">Next bill</string>
+    <string name="cat_manage">Manage categories</string>
+    <string name="settings_new_account">New account</string>
+    <string name="settings_new_card">New card</string>
+    <string name="txs_import">Import statement</string>
 </resources>
