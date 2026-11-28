@@ -2,6 +2,12 @@
 
 [English](../CHANGELOG.md) · **Português**
 
+## 3.4.0 — Visual novo
+
+- Ícones em quadrados arredondados e coloridos.
+- Lista de categorias com etiquetas: lançamentos do mês, total e parte da categoria pai.
+- Barra de baixo flutuante.
+
 ## 3.3.0 — Ordem, fundo preto, escolher parcelas
 
 - Setas para reordenar categorias e contas.
