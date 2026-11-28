@@ -21,7 +21,7 @@ import org.junit.Test
 import java.lang.reflect.Modifier
 import java.time.LocalDate
 
-/** RF-GUI-01..04: as regras do guia "Aprender o Cryo", com dados e datas inventados (JVM puro, sem Android). */
+/** RF-GUI-01..04: as regras do guia "Aprender o Koshari", com dados e datas inventados (JVM puro, sem Android). */
 class GuidePlannerTest {
     private val day = LocalDate.of(2026, 11, 10)
 
