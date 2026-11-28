@@ -158,7 +158,7 @@ object GuidePlanner {
         fun n(key: String) = g.counts[key] ?: 0
         return when (l) {
             Lesson.PHRASE -> n(GuideCount.PHRASE) > 0
-            Lesson.VOICE -> n(GuideCount.VOICE) > 0
+            // (voice lesson removed in 3.6.0)
             Lesson.EDIT -> n(GuideCount.EDIT) > 0
             Lesson.CATEGORIES -> n(GuideCount.CATEGORIES) > 0
             Lesson.CARD -> f.cardPayments > 0
