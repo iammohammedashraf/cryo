@@ -878,6 +878,7 @@ fun CardDetailScreen(id: Long) {
             }
         }
     }
+    openPurchase?.let { p -> PurchaseSheet(p, l, onEdit = { x -> openPurchase = null; nav.go(Routes.txEdit(x.id)) }, onDismiss = { openPurchase = null }) }
     if (adjusting) {
         MoneyActionSheet(
             title = Res.s(R.string.card_adjust_title), subtitle = Res.s(R.string.card_adjust_hint),
