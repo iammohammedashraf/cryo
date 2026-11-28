@@ -170,7 +170,17 @@ object Backup {
         val layouts = runCatching {
             root.optJSONObject("layout")?.let { o -> o.keys().asSequence().associateWith { k -> o.optString(k) } }.orEmpty()
         }.getOrDefault(emptyMap()).let { io.github.h3yk0.cryo.domain.Layouts.clean(it) }
-        return Restored(snapshot, version, root.optLong("exportedAt", 0L).takeIf { it > 0 }, root.optBoolean("testMode", false), layouts)
+        // Fix 6: the "credit used" choices travel in the backup; old backups do not have them and leave the current ones alone.
+        val creditUsed = runCatching {
+            root.optJSONObject("creditUsed")?.let { o ->
+                val adj = o.optJSONObject("adjust")
+                io.github.h3yk0.cryo.domain.CreditSettings(
+                    o.optBoolean("billedOnly", false),
+                    adj?.keys()?.asSequence()?.mapNotNull { k -> k.toLongOrNull()?.let { it to adj.optLong(k, 0L) } }?.toMap().orEmpty(),
+                )
+            }
+        }.getOrNull()
+        return Restored(snapshot, version, root.optLong("exportedAt", 0L).takeIf { it > 0 }, root.optBoolean("testMode", false), layouts, creditUsed)
     }
 
     private fun money(v: Long, signed: Boolean = false): Long {
