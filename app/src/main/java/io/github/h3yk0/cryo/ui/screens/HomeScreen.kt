@@ -303,7 +303,7 @@ private fun MonthCard(l: Ledger, income: Long, expense: Long, end: io.github.h3y
             Spacer(Modifier.height(10.dp))
             Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min)) {
                 Stat(stringResource(R.string.month_in), income, CryoTheme.colors.income, Icons.AutoMirrored.Rounded.TrendingUp, Modifier.weight(1f))
-                Stat(stringResource(R.string.month_out), expense, CryoTheme.colors.expense, Icons.AutoMirrored.Rounded.TrendingDown, Modifier.weight(1f))
+                Stat(stringResource(R.string.month_out), expense, MaterialTheme.colorScheme.onSurfaceVariant, Icons.AutoMirrored.Rounded.TrendingDown, Modifier.weight(1f))
                 Stat(stringResource(R.string.month_end), end.total, tone.accent, Icons.Rounded.AutoAwesome, Modifier.weight(1f))
             }
             Spacer(Modifier.height(10.dp))
