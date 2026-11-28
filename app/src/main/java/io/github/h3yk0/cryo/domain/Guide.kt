@@ -42,7 +42,7 @@ enum class Lesson(val level: GuideLevel, val place: GuidePlace?, val spot: Boole
 /** As únicas coisas que o guia conta por conta própria (RF-GUI-01): o que não dá para deduzir dos dados. */
 object GuideCount {
     const val PHRASE = "phrase"
-    const val VOICE = "voice"
+    // (voice counter removed in 3.6.0)
     const val EDIT = "edit"
     const val CATEGORIES = "categories"
     const val MONTH = "month"
