@@ -143,11 +143,14 @@ fun TxEditorScreen(
                             onDone()
                         },
                         enabled = problem == null,
-                        modifier = Modifier.fillMaxWidth().height(56.dp),
+                        modifier = Modifier.fillMaxWidth().height(52.dp),
                     ) {
                         Icon(Icons.Rounded.Check, null)
                         Spacer(Modifier.width(8.dp))
-                        Text(if (draft.isEditing) Res.s(R.string.tx_salvar_alteracoes) else Res.s(R.string.wallet_salvar))
+                        Text(
+                            (if (draft.isEditing) Res.s(R.string.tx_salvar_alteracoes) else Res.s(R.string.wallet_salvar)) +
+                                if (draft.amount > 0) " \u00B7 " + io.github.h3yk0.cryo.domain.Money.format(draft.amount) else "",
+                        )
                     }
                 }
             }
