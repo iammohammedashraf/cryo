@@ -837,7 +837,7 @@
     <string name="tx_nenhuma">None</string>
     <string name="quick_este_aparelho_nao_tem">Voice recognition isn\'t available on this device</string>
     <string name="quick_ex_almoco_25_debito">E.g.: lunch 25 on debit</string>
-    <string name="quick_registrar_falando">Record by speaking</string>
+    <string name="quick_registrar_falando">Quick entry</string>
     <string name="quick_confira_lancamento">Check the entry</string>
     <string name="quick_foi_isso_que_eu">This is what I understood. Adjust what you need and save.</string>
     <string name="quick_escreva_ou_fale_seu">Type or say it your way: “got 3000 salary”, “tv 1200 in 10 installments on credit card”.</string>
