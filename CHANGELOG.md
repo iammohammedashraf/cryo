@@ -2,6 +2,12 @@
 
 **English** · [Português](docs/CHANGELOG.pt-BR.md)
 
+## 3.4.0 — New look
+
+- Rounded, tinted icon tiles for categories, accounts and cards.
+- Categories list shows small chips: transactions this month, month total, and for a sub-category its share of the parent. Sub-categories use the parent color.
+- The bottom bar now floats as a rounded pill.
+
 ## 3.3.0 — Reordering, black look, pick installments
 
 - Up and down arrows to reorder categories (within their level) and accounts.
