@@ -56,7 +56,7 @@ enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
 data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val dynamicColor: Boolean = true,
+    val dynamicColor: Boolean = false,
     val lockEnabled: Boolean = false,
     val hideValues: Boolean = false,
     val defaultAccountId: Long? = null,
