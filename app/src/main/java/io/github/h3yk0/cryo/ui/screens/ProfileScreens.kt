@@ -133,22 +133,9 @@ fun ProfileScreen() {
             item {
                 SettingsGroup {
                     SettingLink(
-                        Icons.Rounded.Backup, Res.s(R.string.settings_backup_automatico),
-                        autoBackup?.let { autoBackupSummary(it) } ?: Res.s(R.string.alerts_off), warning = autoBackup?.hasProblem == true,
-                    ) { nav.go(Routes.AUTO_BACKUP) }
-                    SettingLink(
                         Icons.Rounded.Lock, Res.s(R.string.prf_lock),
                         Res.s(if (lock?.lockEnabled ?: s.lockEnabled) R.string.prf_on else R.string.alerts_off),
                     ) { nav.go(Routes.SETTINGS) }
-                    SettingLink(Icons.Rounded.Notifications, Res.s(R.string.alerts_settings_title), Res.s(R.string.prf_alerts_hint)) { nav.go(Routes.ALERT_SETTINGS) }
-                    SettingLink(Icons.Rounded.UploadFile, Res.s(R.string.import_importar_extrato), Res.s(R.string.settings_ofx_csv_planilha_ou)) { nav.go(Routes.import()) }
-                }
-            }
-            item {
-                SettingsGroup {
-                    // RF-GUI-06: "Aprender o Cryo", com quanto a pessoa já conhece.
-                    SettingLink(Icons.Rounded.AutoStories, Res.s(R.string.learn_title), Res.s(R.string.learn_count, GuidePlanner.progress(guide.first, guide.second), GuidePlanner.total)) { nav.go(Routes.LEARN) }
-                    SettingLink(Icons.Rounded.School, Res.s(R.string.tour_how_to_use), Res.s(R.string.prf_tour_hint)) { nav.go(Routes.TOUR) }
                 }
             }
         }
